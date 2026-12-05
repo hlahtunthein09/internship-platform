@@ -3,7 +3,7 @@
 **Version:** 0.3 — Approved product/stack baseline + proposed rapid technical design  
 **Date:** 2026-12-03 (Asia/Bangkok)  
 **Method:** RRAD v1.0, Hackathon Mode (simulation)  
-**Status:** PD-01 through PD-08 approved in discussion; Stage 2 product scope approved; TS-01 through TS-06 approved; Stage 3 stack selection complete; TD-01–TD-07 proposed; plan review/approval and feasibility verification pending.  
+**Status:** PD-01 through PD-08 and TS-01 through TS-06 approved; TD-01–TD-07 approved by PO on 2026-12-05 for the controlled hackathon practice project. VS-01 accepted with practice-scope limitations; VS-02 only authorized next. Translation-provider feasibility verification deferred to VS-04; approval is not evidence of executed checks.  
 **Working name:** Student Internship Platform (not final branding).
 
 This document consolidates the research conversation and explicit Product Owner decisions. It is not an implementation authorization, a university policy statement, or a claim of verified functionality. Latest explicit PO decisions override this baseline; record changes here. Preserve the full product vision separately from the hackathon delivery contract.
@@ -186,13 +186,13 @@ Every gate below remains `NOT_RUN`; selection of checkboxes in chat is not execu
 - Define API/service boundaries, deployment strategy and bounded vertical slices; map AC-01–AC-08 to tests.
 - Confirm remaining usable time and team ownership; prepare BUILD.md and AGENTS.md, independent plan review and explicit implementation authorization. A narrowly authorized feasibility spike may precede feature implementation. All actual verification remains NOT_RUN.
 
-### D4. Proposed architecture and technical decisions (TD-01–TD-07)
+### D4. Approved architecture and technical decisions (TD-01–TD-07)
 
-Status: **PROPOSED / NOT_RUN**. Prepared by the architect under the PO's 30-minute remaining design timebox; not yet PO-approved. No change to approved PD/TS decisions is authorized by this draft. The 30 minutes is interpreted as design time, not confirmed implementation time. If it is the entire remaining event budget, stop and ask the PO to approve a sharply reduced demonstration; do not promise the full P0. Actual remaining build time and team capacity are unknown.
+Status: **APPROVED for the controlled hackathon practice project** by explicit PO instruction on 2026-12-05. VS-02 only is authorized, targeting 25 minutes; VS-01 is completed with accepted practice-scope limitations and must not be reopened. Translation-provider feasibility verification is deferred to VS-04. Approval does not imply integration PASS or public-release readiness.
 
 **TD-01 — Modular monolith.** One Next.js App Router application with server-rendered reads, interactive client components where required, thin route handlers and feature-local server services. Supabase handles authentication and storage; Google Translation v2 is called server-side only. No separate backend, ORM, queues, Redis, external job aggregation or new AI capabilities. Keep database/API boundaries explicit; no generic framework or speculative abstraction.
 
-**TD-02 — Repository and access boundaries.** `src/app/[locale]/` (discover, companies, account, admin; support/prepare when scheduled), `src/app/api/` (thin JSON handlers), `src/features/{discovery,companies,moderation,translation,support,preparation}/` (only create implemented features), `src/lib/{supabase,auth,validation}/`, `src/components/ui/`, `src/i18n/`, `messages/{en,my,th}.json`, `src/proxy.ts`, `supabase/migrations/`, `supabase/seed.sql`, `tests/`. Use `server-only` for privileged clients/services. Server Components call the same service functions as HTTP handlers, not loopback HTTP. Browser uses the publishable key for Auth only; no direct community data access is required. Keep auth callback and API routes outside locale redirects; combine Supabase session refresh and next-intl response/cookie handling. Locale URLs `/en`, `/my`, `/th`; English default. Keep auth/private responses uncached; do not statically cache or share responses containing user data. No browser automation required.
+**TD-02 — Repository and access boundaries.** Retain existing root `app/`, `app/api/`, `lib/features/`, `lib/supabase/`, `components/`, `messages/{en,my,th}.json` and cookie-based localization. PO explicitly declined restructuring into `src/` or locale-prefixed routes on 2026-12-05. Create only implemented features. Use `server-only` for privileged clients/services. Server Components call the same service functions as HTTP handlers, not loopback HTTP. Browser uses the publishable key for Auth only; no direct community data access is required. Preserve existing Supabase session refresh, protected-route and next-intl cookie behavior; English default. Keep auth/private responses uncached; do not statically cache or share responses containing user data. No browser automation authorized.
 
 ### D5. TD-03 — Minimal relational schema proposal
 
@@ -255,9 +255,11 @@ Seed curated platform links with checked date/source; seed fictional companies, 
 
 ### D9. TD-07 — Deployment, implementation order and gates
 
+**Execution-governance decision (PO-approved, 2026-12-05):** AGENTS.md's authorized integration sequence is authoritative. Independent review and one explicit bounded PO authorization permit the implementation agent to confirm account access and linked practice project `hbmtgkpmmcttbdglqyqh`, inspect/dry-run pending migrations, apply only authorized migrations, execute reviewed seeds, verify database/application behavior and return evidence. Human approval does not require human command execution or repeated approval for each routine command within that authorization. Reuse the persistent default Supabase CLI login; use explicit remote targeting and CLI-compatible plain PostgreSQL SQL. Never relink/switch accounts automatically, introduce unnecessary clients/authentication wrappers, expose credentials, or execute destructive/unreviewed changes. Historical feasibility text below does not reopen completed gates; active task records own current results. This governance correction authorizes no database operation itself.
+
 Official starter and existing stack only. FG-01–FG-09 remain NOT_RUN. Before broad feature coding, obtain explicit authorization for bounded scaffold/risk spike and plan review; first probe install/build + auth/locale + DB connectivity + real Translation API request, then privacy/cache tests when first slice exists. Check Vercel eligibility and local fallback early. No fabricated test results. Exact package versions frozen after installation; use lockfile. Secrets env example lists names only (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `GOOGLE_TRANSLATION_API_KEY` or selected verified service-account env; quota knobs). GitHub CI: npm ci, typecheck, lint, unit tests, build; secrets only in authorized integration environment; no production credentials for PR tests. Manual UI smoke + HTTP/RLS tests, no automated browser requirement.
 
-Build by vertical slices: foundation/spike → discover/read → authenticated submission + pre-moderation → real translation/cache → verification/freeze → P1/P2 only if time allows. See BUILD.md for estimates, dependencies and tests; not a guarantee. If only 30 minutes total remain, do NOT attempt full P0 or claim working demo; get explicit smaller scope approval. If any core gate fails, stop after two attempts/15 min without progress; document blocker and ask PO to approve cut/fallback (translation failure cannot count as AC-05/06 PASS). Keep controlled demo synthetic until public release readiness. No implementation authorization implied.
+Build by vertical slices: foundation/spike → discover/read → authenticated submission + pre-moderation → real translation/cache → verification/freeze → P1/P2 only if time allows. See BUILD.md for estimates, dependencies and tests; not a guarantee. If only 30 minutes total remain, do NOT attempt full P0 or claim working demo; get explicit smaller scope approval. On failure, stop the affected operation and classify the blocker per AGENTS.md; continue independent authorized work where safe. No retry without explicit PO authorization; stop task-wide after 15 minutes without meaningful progress and propose a cut/fallback. Translation failure cannot count as AC-05/06 PASS. Keep controlled demo synthetic until public release readiness. No implementation authorization implied.
 
 ### D10. Decision-relevant external sources (checked 2026-12-03)
 
@@ -267,21 +269,21 @@ Build by vertical slices: foundation/spike → discover/read → authenticated s
 - [Supabase SSR](https://supabase.com/docs/guides/auth/server-side/creating-a-client), [next-intl proxy](https://next-intl.dev/docs/routing/middleware): cookie refresh/verified identity and middleware composition require actual integration tests.
 - [Google Translation overview](https://docs.cloud.google.com/translate/docs/api-overview), [translate text](https://docs.cloud.google.com/translate/docs/translate-text), [quotas](https://docs.cloud.google.com/translate/quotas), [data usage](https://docs.cloud.google.com/translate/data-usage): Basic v2 supports NMT/plain text, quotas and provider privacy terms; no measured quality/cost here.
 
-### D11. Proposed decisions requiring one batch PO review
+### D11. PO-approved technical decisions — 2026-12-05
 
 | ID | Recommendation | Status |
 |---|---|---|
-| TD-01 | Modular monolith + managed services | PROPOSED |
-| TD-02 | Feature-local server services, thin routes, server-only boundary | PROPOSED |
-| TD-03 | Minimal relational SQL schema, P0 first, no speculative tables | PROPOSED |
-| TD-04 | Server-mediated access with explicit grants/RLS; minimum pre-approval gate P0, full reporting P1/release gate | PROPOSED |
-| TD-05 | Version-keyed translation cache, public source only, persistent quota, core en/my/th dictionaries | PROPOSED |
-| TD-06 | Bounded JSON service/API contracts and safe DTOs | PROPOSED |
-| TD-07 | Synthetic controlled demo, early feasibility spike, vertical slices, conditional hosting | PROPOSED |
+| TD-01 | Modular monolith + managed services | APPROVED — practice scope |
+| TD-02 | Feature-local server services, thin routes, server-only boundary; existing root layout and cookie locale structure retained | APPROVED — practice scope |
+| TD-03 | Minimal relational SQL schema, P0 first, no speculative tables | APPROVED — practice scope |
+| TD-04 | Server-mediated access with explicit grants/RLS; minimum pre-approval gate P0, full reporting P1/release gate | APPROVED — practice scope |
+| TD-05 | Version-keyed translation cache, public source only, persistent quota, core en/my/th dictionaries; provider feasibility deferred to VS-04 | APPROVED — practice scope |
+| TD-06 | Bounded JSON service/API contracts and safe DTOs | APPROVED — practice scope |
+| TD-07 | Synthetic controlled demo, early feasibility spike, vertical slices, conditional hosting | APPROVED — practice scope |
 
-Independent plan review, PO approval, feasibility execution and implementation all pending. No approved PD/TS choice overwritten. The above design deliberately trades database-enforced per-user RLS for server-side per-user authorization on privileged operations; direct Data API deny-by-default is still enforced and must be tested. This tradeoff is material and needs PO review.
+Explicit PO authorization approves these decisions for the controlled practice project and VS-02 only. Feasibility and acceptance results remain evidence-dependent. Server-side authorization on privileged operations and direct Data API deny-by-default remain mandatory; no public-release approval is granted.
 
-**Approval discrepancy (for explicit PO confirmation, 2026-12-05):** BUILD.md's VS-01 bounded-correction evidence entry records TD-01–TD-07 as **APPROVED** (PO decision during that review), while this document still marks them **PROPOSED**. PROJECT.md is the canonical technical-decision document. No approval is inferred here; the discrepancy is reported for explicit PO resolution — confirm the status and update the owning document.
+**Approval discrepancy resolved (explicit PO instruction, 2026-12-05):** TD-01–TD-07 are approved for the controlled hackathon practice project. This canonical record reflects the latest PO decision; older evidence remains historical.
 
 **Design direction (PO-confirmed, deferred; not scope authorization, 2026-12-05):** The PO confirmed the intended final product should resemble a community-driven social media platform rather than a conventional resource directory — community-centered feed, senior internship experience posts, community questions/discussions, internship discovery and company knowledge sections, instant category filtering without a separate submit action, and a responsive social-platform-style layout. The PO prefers completing core functionality before UI redesign. This is recorded as a deferred UX improvement and does **not** authorize likes, follows, bookmarks, messaging, or other unapproved features.
 
@@ -304,6 +306,6 @@ Independent plan review, PO approval, feasibility execution and implementation a
 | TS-05 | Node.js 24 LTS, npm, ESLint, Prettier, Vitest, Supabase CLI, GitHub Actions, Vercel; HTTP/database/manual verification. | APPROVED |
 | TS-06 | Compatibility policy and stack V1.0; exact version freeze after scaffold checks. | APPROVED |
 
-Approval source: explicit PO responses in the project discussion on 2026-12-02 and 2026-12-03. Product scope and stack selection are approved; detailed architecture and implementation plan are not. The author has organized research, grouped acceptance behavior and assigned feasibility gate identifiers for handoff, not added a new PO decision. Resolve the priority/moderation overlap noted in C2 at the next gate.
+Approval source: explicit PO responses on 2026-12-02 and 2026-12-03 for product/stack, and the 2026-12-05 VS-02 authorization for TD-01–TD-07 in practice scope. Minimum pre-approval for experiences is retained. Only VS-02 implementation is currently authorized; later slices require separate authorization.
 
-**Next action:** Stage 4 — independent review of proposed TD-01–TD-07 and BUILD.md; confirm remaining build time and owners; obtain PO approval of technical decisions and explicit authorization for the bounded spike/implementation. No code, deployment, or testing has been performed.
+**Next action:** VS-02 company read slice under its task record and explicit PO authorization. Retain accepted VS-01; do not begin VS-03. Translation-provider feasibility is deferred to VS-04. Consult task records for actual implementation and verification evidence.
