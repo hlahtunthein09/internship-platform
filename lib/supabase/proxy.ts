@@ -49,8 +49,10 @@ export async function updateSession(request: NextRequest) {
 
   // Public routes accessible without authentication.
   // Guests can browse discovery content; mutations require auth (handled per-route).
-  const PUBLIC_PATH_PREFIXES = ["/", "/resources", "/auth", "/login"];
-  const isPublic = PUBLIC_PATH_PREFIXES.some(
+  const PUBLIC_PATH_PREFIXES = ["/", "/resources", "/companies", "/auth", "/login"];
+  const isPublicCompanyRead = ["GET", "HEAD"].includes(request.method) &&
+    /^\/api\/companies(?:\/[^/]+)?\/?$/.test(request.nextUrl.pathname);
+  const isPublic = isPublicCompanyRead || PUBLIC_PATH_PREFIXES.some(
     (prefix) =>
       request.nextUrl.pathname === prefix ||
       request.nextUrl.pathname.startsWith(prefix + "/"),

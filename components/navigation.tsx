@@ -19,6 +19,12 @@ export async function Navigation() {
           >
             {t("resources")}
           </Link>
+          <Link
+            href="/companies"
+            className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+          >
+            {t("companies")}
+          </Link>
         </div>
         <div className="flex items-center gap-3">
           <ThemeSwitcher />

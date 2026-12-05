@@ -2,6 +2,7 @@
   "nav": {
     "home": "Home",
     "resources": "Resources",
+    "companies": "Companies",
     "login": "Sign In",
     "logout": "Sign Out",
     "brand": "Internship Platform"
