@@ -1,6 +1,6 @@
 -- VS-01 seed: 5 published discovery resources
 -- Synthetic/curated public links with checked dates. No student data.
--- Skips conflicts (idempotent).
+-- Idempotent: ON CONFLICT (source_url) DO NOTHING — safe to re-run.
 
 insert into public.resources (title, description, category, source_url, source_checked_at, is_published)
 values
@@ -44,4 +44,4 @@ values
     '2026-12-05',
     true
   )
-on conflict do nothing;
+on conflict (source_url) do nothing;

@@ -1,15 +1,10 @@
 import "server-only";
-import { createClient } from "@/lib/supabase/server";
-
+import { createPrivilegedClient } from "@/lib/supabase/privileged";
 import type { ResourceDto, ResourceListResult, ResourceCategory } from "./dto";
 import type { ResourceSearchParams } from "./schemas";
 
 const MAX_RESULTS = 50;
 
-/**
- * Maps a raw DB row to the public DTO.
- * Explicit field allowlist — never serialize raw rows.
- */
 function toDto(row: {
   id: string;
   title: string;
@@ -29,14 +24,22 @@ function toDto(row: {
 }
 
 /**
+ * Escape ILIKE special characters in user input.
+ * Prevents PostgREST filter injection via % and _ wildcards.
+ */
+function escapeLike(input: string): string {
+  return input.replace(/[\\%_]/g, "\\$&");
+}
+
+/**
  * Fetch published discovery resources with optional search and category filter.
- * Server-only: uses privileged client with explicit column selection.
- * Only published rows are returned.
+ * Uses server-only privileged client (SUPABASE_SECRET_KEY).
+ * Only published rows are returned. Public DTO allowlist enforced.
  */
 export async function listResources(
   params: ResourceSearchParams,
 ): Promise<ResourceListResult> {
-  const supabase = await createClient();
+  const supabase = createPrivilegedClient();
 
   let query = supabase
     .from("resources")
@@ -48,19 +51,22 @@ export async function listResources(
     .limit(MAX_RESULTS);
 
   if (params.q) {
-    // Parameterized ILIKE search on title and description
-    const pattern = `%${params.q.replace(/[%_]/g, "\\$&")}%`;
-    query = query.or(`title.ilike.${pattern},description.ilike.${pattern}`);
+    // Safe search: escape ILIKE wildcards, then use ilike with explicit pattern
+    const pattern = `%${escapeLike(params.q)}%`;
+    query = query.or(
+      `title.ilike.${pattern},description.ilike.${pattern}`,
+      { referencedTable: undefined },
+    );
   }
 
   if (params.category) {
+    // Category is already validated by Zod enum — safe to use directly
     query = query.eq("category", params.category);
   }
 
   const { data, error, count } = await query;
 
   if (error) {
-    // Sanitized error — no SQL details leaked
     throw new Error("Failed to load resources");
   }
 

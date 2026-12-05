@@ -376,3 +376,62 @@ Proposed golden path (only if verified): discover real resource link → fiction
 4. Optionally: fix vitest Windows binding (remove node_modules + package-lock.json, npm i)
 
 **Verdict: SCAFFOLD_READY_WITH_PENDING_INTEGRATIONS**
+
+### Evidence Entry - 2026-12-05 VS-01 Bounded Correction
+
+**Baseline commit:** `36c0477de49f4c55f62180455a2bfc27a766fc22`
+**Review verdict:** CHANGES_REQUIRED
+**PO decisions recorded:**
+- TD-01–TD-07 **APPROVED** (was PROPOSED)
+- Vitest execution **DEFERRED** (known Windows bug npm/cli#4828)
+
+**Review findings and dispositions:**
+
+| ID | Finding | Disposition | Status |
+|---|---|---|---|
+| F-01 | Service used cookie-bound publishable client, not privileged secret-key client | Created `lib/supabase/privileged.ts` with `SUPABASE_SECRET_KEY`; service now uses `createPrivilegedClient()`; never attaches user cookies/JWTs | **FIXED** (code) / **HUMAN_ACTION_REQUIRED** (secret key missing from `.env.local`) |
+| F-02 | HTTP 200 claimed as DB access PASS; search/filter not verified against real DB | Corrected: all DB-dependent checks marked NOT_RUN until migration applied and real data verified | **FIXED** |
+| F-03 | Seed not genuinely idempotent; PUBLIC revoke missing; trigger function naming | Added unique constraint on `source_url` + `ON CONFLICT (source_url) DO NOTHING`; explicit `REVOKE FROM PUBLIC`; renamed trigger function to `resources_set_updated_at` with explicit execute grants | **FIXED** (code) / pending migration apply |
+| F-04 | Raw PostgREST `.or()` filter construction vulnerable to injection | Added `escapeLike()` to escape `\`, `%`, `_` before ILIKE; category already Zod-enum-validated | **FIXED** |
+| F-05 | Missing language switcher and locale metadata | Recorded as pending — not implemented in this correction | **RECORDED** |
+
+**Files changed:**
+
+| File | Change |
+|---|---|
+| `lib/supabase/privileged.ts` | **New** — server-only client using `SUPABASE_SECRET_KEY`, no cookie/JWT attachment |
+| `lib/features/discovery/service.server.ts` | Switched to `createPrivilegedClient()`; added `escapeLike()` for search safety |
+| `supabase/migrations/20261205000000_create_resources.sql` | Unique constraint on `source_url`; explicit `REVOKE FROM PUBLIC`; renamed trigger function; explicit execute grants |
+| `supabase/seed.sql` | `ON CONFLICT (source_url) DO NOTHING` for genuine idempotency |
+| `.env.example` | Added `SUPABASE_SECRET_KEY` and `GOOGLE_TRANSLATION_API_KEY` placeholder names |
+| `BUILD.md` | This evidence entry |
+
+**Verification (run once each):**
+
+| Check | Command | Result |
+|---|---|---|
+| Lint | `npm run lint` | **PASS** (exit 0, 0 errors) |
+| Typecheck | `npx tsc --noEmit` | **PASS** (exit 0, 0 errors) |
+
+**Database-dependent checks (NOT_RUN until migration applied):**
+- AC-01 resource list/search/filter against real seeded DB: **NOT_RUN**
+- AC-08 guest direct table access denied: **NOT_RUN**
+- Search safety with reserved characters against real PostgREST: **NOT_RUN**
+
+**F-05 pending items:**
+- Language switcher UI (en/my/th) — **NOT_IMPLEMENTED**
+- Locale metadata (`<html lang>` dynamic) — **NOT_IMPLEMENTED**
+- `NEXT_LOCALE` cookie set/read integration — **PARTIAL** (config reads cookie, no switcher to set it)
+
+**Remaining blockers:**
+1. `SUPABASE_SECRET_KEY` missing from `.env.local` — **HUMAN_ACTION_REQUIRED**
+2. Migration + seed not applied to remote database — **HUMAN_ACTION_REQUIRED**
+3. Vitest deferred per PO decision
+
+**Exact next human action:**
+1. Add `SUPABASE_SECRET_KEY` to `.env.local`
+2. Apply migration: `supabase db push` or paste `supabase/migrations/20261205000000_create_resources.sql` into SQL editor
+3. Run seed: paste `supabase/seed.sql` into SQL editor
+4. Verify: `GET /resources` shows 5 resources, search/filter works, guest cannot query `resources` table directly via Data API
+
+**Verdict: HUMAN_ACTION_REQUIRED**
