@@ -52,7 +52,10 @@ export async function updateSession(request: NextRequest) {
   const PUBLIC_PATH_PREFIXES = ["/", "/resources", "/companies", "/auth", "/login"];
   const isPublicCompanyRead = ["GET", "HEAD"].includes(request.method) &&
     /^\/api\/companies(?:\/[^/]+)?\/?$/.test(request.nextUrl.pathname);
-  const isPublic = isPublicCompanyRead || PUBLIC_PATH_PREFIXES.some(
+  // Feature APIs own their verified-session gates and return JSON 401/403 rather
+  // than browser redirects. This bypasses only the proxy redirect, never services.
+  const isContributionApi = /^\/api\/(?:companies\/[^/]+\/experiences|(?:me|admin)\/experiences(?:\/[^/]+)?)\/?$/.test(request.nextUrl.pathname);
+  const isPublic = isPublicCompanyRead || isContributionApi || PUBLIC_PATH_PREFIXES.some(
     (prefix) =>
       request.nextUrl.pathname === prefix ||
       request.nextUrl.pathname.startsWith(prefix + "/"),

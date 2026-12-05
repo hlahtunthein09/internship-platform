@@ -3,7 +3,7 @@
 **Version:** 0.3 — Approved product/stack baseline + proposed rapid technical design  
 **Date:** 2026-12-03 (Asia/Bangkok)  
 **Method:** RRAD v1.0, Hackathon Mode (simulation)  
-**Status:** PD-01 through PD-08 and TS-01 through TS-06 approved; TD-01–TD-07 approved by PO on 2026-12-05 for the controlled hackathon practice project. VS-01 accepted with practice-scope limitations; VS-02 only authorized next. Translation-provider feasibility verification deferred to VS-04; approval is not evidence of executed checks.  
+**Status:** PD-01 through PD-08 and TS-01 through TS-06 approved; TD-01–TD-07 approved by PO on 2026-12-05 for the controlled hackathon practice project. VS-01 and VS-02 accepted for the controlled prototype; VS-03 authorized. Translation-provider feasibility verification deferred to VS-04; approval is not evidence of executed checks.
 **Working name:** Student Internship Platform (not final branding).
 
 This document consolidates the research conversation and explicit Product Owner decisions. It is not an implementation authorization, a university policy statement, or a claim of verified functionality. Latest explicit PO decisions override this baseline; record changes here. Preserve the full product vision separately from the hackathon delivery contract.

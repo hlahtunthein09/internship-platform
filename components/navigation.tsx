@@ -27,6 +27,7 @@ export async function Navigation() {
           </Link>
         </div>
         <div className="flex items-center gap-3">
+          <Link href="/my/experiences" className="text-sm underline">{t("myExperiences")}</Link>
           <ThemeSwitcher />
           <AuthButton />
         </div>

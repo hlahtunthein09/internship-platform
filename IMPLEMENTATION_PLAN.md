@@ -5,9 +5,9 @@
 **Repository:** `hlahtunthein09/internship-platform`  
 **Workspace:** `D:\Hackathon\internship_platform`  
 **Readiness:** CONDITIONAL GO for feature development; not a production-release approval.  
-**Original first slice (historical):** VS-01, now COMPLETED. Current active slice: VS-02, integration pending; no VS-03 authorization.
+**Original first slice (historical):** VS-01, now COMPLETED. Current active slice: VS-03; VS-02 accepted for the controlled prototype.
 
-Follow AGENTS.md for the implementation cycle and authorized autonomy. PROJECT.md is the product specification and the registry tracks current progress. Read relevant active-feature sections only; historical reports are references. VS-02 is authorized through synthetic integration and acceptance review; VS-03 awaits acceptance.
+Follow AGENTS.md for the implementation cycle and authorized autonomy. PROJECT.md is the product specification and the registry tracks current progress. Read relevant active-feature sections only; historical reports are references. VS-02 is accepted for the controlled prototype; VS-03 contribution/moderation is authorized.
 
 ## 1. Source of truth and starting evidence
 
@@ -136,7 +136,7 @@ Add verified support guidelines/contact directory with source/date and unknowns;
 
 ## 6. Feature implementation and verification
 
-Follow AGENTS.md. For VS-02: replace manual experience seeding with Node/SDK Auth resolution and plain transactional SQL; review before executing the authorized synthetic seed; start the app and verify company/experience visibility, attribution/privacy and discovery. Run focused tests, lint and type checking. Update the existing record/registry for PO acceptance. No VS-03 or commit/push.
+Follow AGENTS.md. VS-02 is accepted. For active VS-03, implement verified-session submission, owner status and minimal moderation with atomic database transitions; review database changes before execution; verify using dedicated synthetic identities and focused tests. Keep presentation separate from services/API contracts. Update the record/registry for review; no commit/push without authorization.
 
 ## 7. P0 acceptance matrix (from PROJECT.md)
 

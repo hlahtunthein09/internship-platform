@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { getCompany } from "@/lib/features/companies/service.server";
 import { companyIdSchema } from "@/lib/features/companies/schemas";
 import { ExperienceCard } from "@/components/companies/experience-card";
@@ -13,6 +14,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ id: st
   }
   if (!result) notFound();
   const { company, experiences, experienceTotal } = result;
+  const contributionText = await getTranslations("contributions");
   const links = [["Website", company.websiteUrl], ["Careers", company.careersUrl], ["Source", company.sourceUrl]];
   return (
     <>
@@ -27,6 +29,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ id: st
       </header>
       <section aria-labelledby="experiences-heading">
         <h2 id="experiences-heading" className="text-xl font-semibold mb-2">Senior experiences</h2>
+        <p className="mb-4"><Link href={`/companies/${company.id}/contribute`} className="underline">{contributionText("shareLink")}</Link></p>
         <p className="text-sm text-muted-foreground mb-5">Original student-reported accounts. Narratives can identify people even when names are withheld; these are synthetic demo examples.</p>
         {experiences.length === 0 ? <p>No approved experiences are available for this company.</p> : <>
           <p className="text-sm text-muted-foreground mb-4">Showing {experiences.length} of {experienceTotal} experiences.</p>

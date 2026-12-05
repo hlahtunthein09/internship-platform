@@ -5,7 +5,8 @@
     "companies": "Companies",
     "login": "Sign In",
     "logout": "Sign Out",
-    "brand": "Internship Platform"
+    "brand": "Internship Platform",
+    "myExperiences": "My experiences"
   },
   "home": {
     "title": "Find Your Next Internship Step",
@@ -34,5 +35,61 @@
   "footer": {
     "disclaimer": "Resources are curated for discovery purposes. Verify all information with official sources.",
     "synthetic": "This is a controlled demo with synthetic data."
+  },
+  "contributions": {
+    "myTitle": "My experiences",
+    "adminTitle": "Experience moderation",
+    "browse": "Browse companies to contribute",
+    "adminLink": "Admin review (authorized admins only)",
+    "back": "Back to company",
+    "shareTitle": "Share an experience: {company}",
+    "shareLink": "Share an experience (sign in required)",
+    "notice": "Share synthetic demo content only. Do not include confidential information or identify other people. Anonymous posts hide your name publicly; authorized operators can access identity, and the narrative may identify you. Every submission needs admin approval.",
+    "body": "Experience",
+    "language": "Original language",
+    "period": "Coarse period (optional)",
+    "anonymous": "Publish anonymously",
+    "displayName": "Public display name",
+    "nameNotice": "This name will be saved with this experience if approved.",
+    "submit": "Submit for review",
+    "submitting": "Submitting…",
+    "submitted": "Submitted. Your experience is pending review and is not public.",
+    "uncertain": "Could not confirm the result. Check or refresh My experiences before trying again.",
+    "status": "Status",
+    "refresh": "Refresh",
+    "ownLimit": "Showing up to 50 of your most recent submissions. Pending, rejected and hidden experiences are not public.",
+    "adminLimit": "Showing up to 50 review records. Pending, rejected and hidden experiences are not public.",
+    "empty": "No experiences in this list.",
+    "company": "Company",
+    "saved": "Decision saved.",
+    "reviewNotice": "Review content without contributor identity. Approve or reject pending content; hide approved content. Refresh after a stale decision.",
+    "unavailable": "Unable to load this information. Please sign in or try again later.",
+    "adminDenied": "Admin access required, or the review service is unavailable.",
+    "loading": "Loading…",
+    "languages": {
+      "en": "English",
+      "my": "Burmese",
+      "th": "Thai",
+      "unknown": "Other / unknown"
+    },
+    "statuses": {
+      "pending": "pending",
+      "approved": "approved",
+      "rejected": "rejected",
+      "hidden": "hidden"
+    },
+    "actions": {
+      "approve": "Approve",
+      "reject": "Reject",
+      "hide": "Hide"
+    },
+    "errors": {
+      "INVALID_INPUT": "Check the submitted fields.",
+      "UNAUTHENTICATED": "Please sign in.",
+      "FORBIDDEN": "Access denied.",
+      "NOT_FOUND": "This record is unavailable.",
+      "CONFLICT": "This decision is stale or not allowed. Refresh the list.",
+      "UNAVAILABLE": "Unable to confirm the result. Check your submissions before trying again."
+    }
   }
 }

@@ -1,6 +1,6 @@
 # Vertical Slice Task Registry
 
-**Status:** VS-01 COMPLETED — conditional hackathon practice-scope acceptance; VS-02 READY_FOR_ACCEPTANCE — PO acceptance pending
+**Status:** VS-01 COMPLETED — conditional hackathon practice-scope acceptance; VS-02 COMPLETED — controlled prototype; VS-03 READY_FOR_REVIEW
 **Updated:** 2026-12-05  
 **Owner rule:** one active task at a time; an unresolved blocked or review-pending task still occupies the active slot unless the PO explicitly defers it.
 
@@ -9,8 +9,8 @@
 | ID | Task | Priority | Status | Record | Relevant commit | Outstanding blockers |
 |---|---|---|---|---|---|---|
 | VS-01 | Internship Discovery Hub | P0 | COMPLETED — conditional practice scope only | [VS-01-discovery-hub.md](VS-01-discovery-hub.md#13-final-po-acceptance-and-checkpoint--2026-12-05) | `7bf99a0` (F-04 correction on `a11dd85`) | Accepted practice limitations in §13; no production-release approval; technical approval resolved in PROJECT.md by latest PO decision |
-| VS-02 | Company Knowledge Base | P0 | READY_FOR_ACCEPTANCE | [VS-02-company-knowledge-base.md](VS-02-company-knowledge-base.md#17-vs-02-completion-summary--2026-12-05) | VS-02 finalization on main (baseline `ff4692e`) | No material blocker; populated synthetic integration and focused review passed; final PO acceptance pending |
-| VS-03 | Safe Contribution | P0 | PLANNED | *(create record when task starts)* | — | — |
+| VS-02 | Company Knowledge Base | P0 | COMPLETED — controlled prototype | [VS-02-company-knowledge-base.md](VS-02-company-knowledge-base.md#17-vs-02-completion-summary--2026-12-05) | `9ab6da0` | PO accepted; practice limitations retained |
+| VS-03 | Safe Contribution and Moderation | P0 | READY_FOR_REVIEW | [VS-03-safe-contribution.md](VS-03-safe-contribution.md) | VS-03 review checkpoint on main (baseline `9ab6da0`) | No material blocker; migration, synthetic sessions and focused integration passed; PO review/acceptance pending |
 | VS-04 | AI Translation | P0 | PLANNED | *(create record when task starts)* | — | — |
 | G0 | Core Demo Acceptance Gate | P0 | PLANNED | *(create record when task starts)* | — | — |
 | VS-05 | Community Opportunities | P1 | PLANNED | *(create record when task starts)* | — | — |

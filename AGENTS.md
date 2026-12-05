@@ -22,7 +22,7 @@ Plan briefly, implement a functional path, review security/database changes, ver
 
 Within the active feature and designated practice project, independently implement UI/services/database changes, execute reviewed migrations and synthetic seeds, manage demo accounts/fixtures, start/stop the app, run tests and fix routine errors. Retry safe operations only with a concrete changed condition, at most two recovery attempts; avoid identical failed operations. Stop affected security/access-blocked operations and continue independent work where safe. Respect sandbox restrictions.
 
-Ask PO only for material product decisions, destructive actions, security issues, external billing commitments or access blockers requiring human action. No per-command/test/UUID approvals. VS-01 remains accepted; finish VS-02 and return it for PO acceptance before VS-03. No commit, push, submission or deployment without authorization. Public release requires stronger reporting, moderation and operational safeguards.
+Ask PO only for material product decisions, destructive actions, security issues, external billing commitments or access blockers requiring human action. No per-command/test/UUID approvals. VS-01 and VS-02 are accepted for the controlled prototype; VS-03 is authorized and active. No commit, push, submission or deployment without authorization. Public release requires stronger reporting, moderation and operational safeguards.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
