@@ -2,6 +2,12 @@
 
 **Status:** T01 IN_PROGRESS - independent re-review found issues and bounded fixes were applied. FG-01 PARTIAL; FG-02 build rerun blocked in review environment; FG-03 PARTIAL (operator CLI SQL connectivity confirmed, app data access unverified); FG-04/05 PARTIAL; FG-07 BLOCKED; FG-06/08/09 NOT_RUN. T02 catalog migration and seed written; remote dry-run BLOCKED in the agent session. The rest of T02 and T03-T08 remain TODO. Source of scope: PROJECT.md v0.3 (PD/TS approved; TD proposed). PO authorized bounded T01 scaffold on 2026-12-03 and T01 corrections, edits and verification and the T02 catalog migration and seed on 2026-12-04.
 
+### Documentation transition — 2026-12-05
+
+**Current checkpoint:** VS-01 is COMPLETED by explicit PO acceptance for the conditional hackathon practice scope; independent verdict PASS_WITH_NON_BLOCKING_NOTES. See `docs/vertical-slices/VS-01-discovery-hub.md` §13 for final evidence, accepted limitations and role attribution. VS-02 remains PLANNED, not authorized. No production-release approval or resolution of the TD-01–TD-07 approval discrepancy is implied. Older status/evidence below is historical and preserved.
+
+A lightweight vertical-slice documentation system has been introduced at `docs/vertical-slices/`. The task registry is `docs/vertical-slices/index.md`; reusable record format is `docs/vertical-slices/TEMPLATE.md`; the VS-01 record is `docs/vertical-slices/VS-01-discovery-hub.md`. Future feature implementation evidence belongs in individual vertical-slice task records. All historical evidence below is preserved unchanged and is not duplicated into the new records except where explicitly cited as source.
+
 ## A. Current state
 - Deadline / usable implementation time: UNKNOWN. PO reported 30 minutes remaining for design; if this is total event time, full P0 is not feasible; seek approved reduced demo scope.
 - Branch/HEAD/status: Git metadata unavailable in the review workspace. Working directory: D:\Hackathon\testing_project_1. Branch, HEAD, and dirty state are unknown.

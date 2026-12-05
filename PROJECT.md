@@ -281,6 +281,10 @@ Build by vertical slices: foundation/spike → discover/read → authenticated s
 
 Independent plan review, PO approval, feasibility execution and implementation all pending. No approved PD/TS choice overwritten. The above design deliberately trades database-enforced per-user RLS for server-side per-user authorization on privileged operations; direct Data API deny-by-default is still enforced and must be tested. This tradeoff is material and needs PO review.
 
+**Approval discrepancy (for explicit PO confirmation, 2026-12-05):** BUILD.md's VS-01 bounded-correction evidence entry records TD-01–TD-07 as **APPROVED** (PO decision during that review), while this document still marks them **PROPOSED**. PROJECT.md is the canonical technical-decision document. No approval is inferred here; the discrepancy is reported for explicit PO resolution — confirm the status and update the owning document.
+
+**Design direction (PO-confirmed, deferred; not scope authorization, 2026-12-05):** The PO confirmed the intended final product should resemble a community-driven social media platform rather than a conventional resource directory — community-centered feed, senior internship experience posts, community questions/discussions, internship discovery and company knowledge sections, instant category filtering without a separate submit action, and a responsive social-platform-style layout. The PO prefers completing core functionality before UI redesign. This is recorded as a deferred UX improvement and does **not** authorize likes, follows, bookmarks, messaging, or other unapproved features.
+
 ## E. Decision log and approval
 
 | Decision | Approved choice | Status |

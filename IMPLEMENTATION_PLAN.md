@@ -9,7 +9,7 @@
 
 ## 1. Source of truth and starting evidence
 
-Read local `AGENTS.md`, `PROJECT.md`, `BUILD.md`, and `Rapid_Research_Driven_Agentic_Workflow_v1.md` before the first task. On subsequent tasks, read the active slice, relevant decisions and code only. Latest explicit PO decisions win. PROJECT owns scope and acceptance; BUILD owns current evidence; this plan owns sequence and execution boundaries. Do not silently override conflicts; record and escalate material ones. This plan is an execution proposal, not a new set of approved product decisions.
+Read local `AGENTS.md`, `PROJECT.md`, `BUILD.md`, and `Rapid_Research_Driven_Agentic_Workflow_v1.md` before the first task. Additionally, read `docs/vertical-slices/index.md` (task registry) and the active vertical-slice record under `docs/vertical-slices/` before implementation; the active record is the primary implementation evidence for that slice. On subsequent tasks, read the active slice, relevant decisions and code only. Latest explicit PO decisions win. PROJECT owns scope and acceptance; BUILD owns current evidence; this plan owns sequence and execution boundaries. Do not silently override conflicts; record and escalate material ones. This plan is an execution proposal, not a new set of approved product decisions.
 
 Basis: PROJECT.md dated 2026-12-02 (PD-01–08, AC-01–08), RRAD v1, prior approved stack discussion, and the operator/Claude reports through Step 07B. GitHub connector returned 404 and public retrieval was unsuccessful; current repository HEAD, complete code, lockfile, local BUILD/AGENTS revisions, and live DB state were NOT independently inspected. The implementing agent must reconcile these locally before edits. No GitHub or database changes were performed in creating this document.
 
