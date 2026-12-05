@@ -1,0 +1,37 @@
+{
+  "nav": {
+    "home": "Home",
+    "resources": "Resources",
+    "login": "Sign In",
+    "logout": "Sign Out",
+    "brand": "Internship Platform"
+  },
+  "home": {
+    "title": "Find Your Next Internship Step",
+    "subtitle": "Discover curated resources, company experiences, and practical guidance for your internship journey.",
+    "browseResources": "Browse Resources",
+    "signInPrompt": "Sign in to contribute your experience"
+  },
+  "resources": {
+    "title": "Discovery Resources",
+    "subtitle": "Curated external links to help you find internship opportunities and prepare effectively.",
+    "searchPlaceholder": "Search resources...",
+    "search": "Search",
+    "allCategories": "All Categories",
+    "categories": {
+      "job-board": "Job Boards",
+      "preparation": "Preparation",
+      "guide": "Guides",
+      "networking": "Networking"
+    },
+    "empty": "No resources found. Try adjusting your search or filter.",
+    "error": "Failed to load resources. Please try again later.",
+    "sourceLink": "Visit Source",
+    "checkedDate": "Last checked",
+    "resultsCount": "{count} resources found"
+  },
+  "footer": {
+    "disclaimer": "Resources are curated for discovery purposes. Verify all information with official sources.",
+    "synthetic": "This is a controlled demo with synthetic data."
+  }
+}

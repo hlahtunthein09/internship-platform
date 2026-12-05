@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import { ThemeProvider } from "next-themes";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages } from "next-intl/server";
+import { Suspense } from "react";
 import "./globals.css";
 
 const defaultUrl = process.env.VERCEL_URL
@@ -9,8 +12,8 @@ const defaultUrl = process.env.VERCEL_URL
 
 export const metadata: Metadata = {
   metadataBase: new URL(defaultUrl),
-  title: "Next.js and Supabase Starter Kit",
-  description: "The fastest way to build apps with Next.js and Supabase",
+  title: "Internship Platform",
+  description: "Student internship discovery and support platform",
 };
 
 const geistSans = Geist({
@@ -18,6 +21,13 @@ const geistSans = Geist({
   display: "swap",
   subsets: ["latin"],
 });
+
+async function IntlProvider({ children }: { children: React.ReactNode }) {
+  const messages = await getMessages();
+  return (
+    <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
+  );
+}
 
 export default function RootLayout({
   children,
@@ -33,7 +43,9 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          {children}
+          <Suspense fallback={children}>
+            <IntlProvider>{children}</IntlProvider>
+          </Suspense>
         </ThemeProvider>
       </body>
     </html>

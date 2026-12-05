@@ -47,13 +47,17 @@ export async function updateSession(request: NextRequest) {
   const { data } = await supabase.auth.getClaims();
   const user = data?.claims;
 
-  if (
-    request.nextUrl.pathname !== "/" &&
-    !user &&
-    !request.nextUrl.pathname.startsWith("/login") &&
-    !request.nextUrl.pathname.startsWith("/auth")
-  ) {
-    // no user, potentially respond by redirecting the user to the login page
+  // Public routes accessible without authentication.
+  // Guests can browse discovery content; mutations require auth (handled per-route).
+  const PUBLIC_PATH_PREFIXES = ["/", "/resources", "/auth", "/login"];
+  const isPublic = PUBLIC_PATH_PREFIXES.some(
+    (prefix) =>
+      request.nextUrl.pathname === prefix ||
+      request.nextUrl.pathname.startsWith(prefix + "/"),
+  );
+
+  // Redirect unauthenticated users away from protected routes only.
+  if (!user && !isPublic) {
     const url = request.nextUrl.clone();
     url.pathname = "/auth/login";
     return NextResponse.redirect(url);

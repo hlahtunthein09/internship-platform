@@ -1,58 +1,97 @@
-import { DeployButton } from "@/components/deploy-button";
-import { EnvVarWarning } from "@/components/env-var-warning";
-import { AuthButton } from "@/components/auth-button";
-import { Hero } from "@/components/hero";
-import { ThemeSwitcher } from "@/components/theme-switcher";
-import { ConnectSupabaseSteps } from "@/components/tutorial/connect-supabase-steps";
-import { SignUpUserSteps } from "@/components/tutorial/sign-up-user-steps";
-import { hasEnvVars } from "@/lib/utils";
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { Navigation } from "@/components/navigation";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Search, Building2, Languages, ArrowRight } from "lucide-react";
 import { Suspense } from "react";
+
+async function HomeContent() {
+  const t = await getTranslations("home");
+
+  const features = [
+    {
+      icon: Search,
+      title: "Discover Resources",
+      description:
+        "Browse curated internship listings and preparation guides from trusted sources.",
+    },
+    {
+      icon: Building2,
+      title: "Company Insights",
+      description:
+        "Read real senior experiences and company profiles before you apply.",
+    },
+    {
+      icon: Languages,
+      title: "Multilingual",
+      description:
+        "Access content in English, Burmese, and Thai with on-demand translation.",
+    },
+  ];
+
+  return (
+    <>
+      <Navigation />
+      <main className="flex-1">
+        <section className="max-w-5xl mx-auto px-4 py-16 text-center">
+          <h1 className="text-3xl sm:text-4xl font-bold text-foreground tracking-tight">
+            {t("title")}
+          </h1>
+          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+            {t("subtitle")}
+          </p>
+          <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+            <Button asChild size="lg">
+              <Link href="/resources">
+                {t("browseResources")}
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
+        </section>
+
+        <section className="max-w-5xl mx-auto px-4 pb-16">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            {features.map((feature) => (
+              <Card key={feature.title}>
+                <CardContent className="pt-6">
+                  <feature.icon className="h-8 w-8 text-primary mb-3" />
+                  <h3 className="font-semibold text-foreground">{feature.title}</h3>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {feature.description}
+                  </p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </section>
+      </main>
+      <footer className="border-t border-border py-6">
+        <div className="max-w-5xl mx-auto px-4 text-center">
+          <p className="text-xs text-muted-foreground">
+            Controlled demo with synthetic data. Not an official university service.
+          </p>
+        </div>
+      </footer>
+    </>
+  );
+}
+
+function HomeFallback() {
+  return (
+    <div className="min-h-screen flex flex-col items-center justify-center">
+      <div className="h-10 w-64 bg-muted rounded animate-pulse" />
+    </div>
+  );
+}
 
 export default function Home() {
   return (
-    <main className="min-h-screen flex flex-col items-center">
-      <div className="flex-1 w-full flex flex-col gap-20 items-center">
-        <nav className="w-full flex justify-center border-b border-b-foreground/10 h-16">
-          <div className="w-full max-w-5xl flex justify-between items-center p-3 px-5 text-sm">
-            <div className="flex gap-5 items-center font-semibold">
-              <Link href={"/"}>Next.js Supabase Starter</Link>
-              <div className="flex items-center gap-2">
-                <DeployButton />
-              </div>
-            </div>
-            {!hasEnvVars ? (
-              <EnvVarWarning />
-            ) : (
-              <Suspense>
-                <AuthButton />
-              </Suspense>
-            )}
-          </div>
-        </nav>
-        <div className="flex-1 flex flex-col gap-20 max-w-5xl p-5">
-          <Hero />
-          <main className="flex-1 flex flex-col gap-6 px-4">
-            <h2 className="font-medium text-xl mb-4">Next steps</h2>
-            {hasEnvVars ? <SignUpUserSteps /> : <ConnectSupabaseSteps />}
-          </main>
-        </div>
-
-        <footer className="w-full flex items-center justify-center border-t mx-auto text-center text-xs gap-8 py-16">
-          <p>
-            Powered by{" "}
-            <a
-              href="https://supabase.com/?utm_source=create-next-app&utm_medium=template&utm_term=nextjs"
-              target="_blank"
-              className="font-bold hover:underline"
-              rel="noreferrer"
-            >
-              Supabase
-            </a>
-          </p>
-          <ThemeSwitcher />
-        </footer>
-      </div>
-    </main>
+    <div className="min-h-screen flex flex-col">
+      <Suspense fallback={<HomeFallback />}>
+        <HomeContent />
+      </Suspense>
+    </div>
   );
 }
