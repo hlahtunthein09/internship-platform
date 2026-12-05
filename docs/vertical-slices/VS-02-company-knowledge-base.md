@@ -1,32 +1,32 @@
 # VS-02 — Company Knowledge Base
 
-**Current disposition:** VS-02 ACTIVE — integration pending, stopped by explicit PO instruction for workflow review and commit/push checkpoint; see §16. The §15 authentication/server blockers were resolved on the authorized retry. Company seed/database checks and focused company API checks passed; experience fixtures and their visibility/privacy integration remain unverified. PO manually confirmed the malformed page shows Company not found; the stripped-HTML assertion remains a separate limitation. No final acceptance. VS-02 occupies the active slot and is not COMPLETED.
+**Current disposition:** READY_FOR_ACCEPTANCE — VS-02 implementation and synthetic integration verified; final PO acceptance pending. See §17 for current evidence. Sections 4–16 retain historical plans/results, not current stop/retry/manual-mapping instructions. VS-03 has not started.
 
 ## 1. Task metadata
 
 | Field | Value |
 |---|---|
 | Task ID / Priority | VS-02 / P0 |
-| Status | ACTIVE — HUMAN_ACTION_REQUIRED (source prepared; apply/seed and targeted UI verification pending) |
+| Status | READY_FOR_ACCEPTANCE — pending PO acceptance |
 | Creation date | 2026-12-05 (Asia/Bangkok) |
-| Baseline / actual HEAD | `b7003112b2bc9dbcd5a02d5695dbcefda41f8d97` / same |
+| Original baseline / current checkpoint | `b7003112b2bc9dbcd5a02d5695dbcefda41f8d97` / `ff4692e1a011cb823b96cace68e53377aeb2d934` |
 | Branch / initial working tree | `main` / clean (`git status --short` empty) |
 | Implementing agent | Codex |
-| Reviewer | Independent review not yet performed |
+| Reviewer | Focused read-only reviewer: seed/corrections and final evidence assessment; no material findings |
 | Product Owner | Explicit VS-02 authorization in attached request |
 
 ## 2. Objective and scope
 
-Guests browse published companies and approved experiences with safe public attribution. Scope: incremental SQL migration for companies/minimal profiles/experiences, idempotent fictional seeds, feature-local schemas/DTO/read services, bounded company GET endpoints, `/companies`, `/companies/[id]`, navigation and loading/empty/error/not-found states. Preserve resources, protected routes and root/cookie localization architecture. No contributions, admin mutations, translation, social features, accounts, remote writes, installs, configuration restructuring, commits, pushes or VS-03.
+Guests browse published companies and approved experiences with safe public attribution. Scope: incremental SQL migration for companies/minimal profiles/experiences, idempotent fictional seeds, feature-local schemas/DTO/read services, bounded company GET endpoints, `/companies`, `/companies/[id]`, navigation and loading/empty/error/not-found states. Preserve resources, protected routes and root/cookie localization architecture. Current authorization includes dedicated synthetic Auth account management and reviewed seed execution in the designated practice project. Contributions, admin product mutations, translation, social features, installs, unrelated configuration changes, commits/pushes and VS-03 are outside this task.
 
 ## 3. Acceptance criteria
 
 | Criterion | Required behavior | Status |
 |---|---|---|
-| AC-01 | Discovery unchanged | NOT_RUN in this task; VS-01 acceptance retained |
-| AC-02 | Guest directory/detail; published companies and approved experiences | NOT_RUN |
-| AC-04 read-side | No private author identity in DTO/JSON/HTML/RSC | NOT_RUN |
-| AC-08 read-side | Hidden parent/non-approved experience inaccessible; safe invalid IDs | NOT_RUN |
+| AC-01 | Discovery unchanged | PASS — focused job-board regression; VS-01 acceptance retained |
+| AC-02 | Guest directory/detail; published companies and approved experiences | PASS — populated API/server HTML checks |
+| AC-04 read-side | No private author identity in DTO/JSON/HTML/RSC | PASS — allowlists, anonymous/name attribution and exact private ID absence |
+| AC-08 read-side | Hidden parent/non-approved experience inaccessible; safe invalid IDs | PASS — sentinel exclusion, unpublished/missing/invalid targets, anon table denial |
 
 ## 4. Technical decisions and intended plan
 
@@ -284,3 +284,34 @@ The initial process environment did not contain `VS02_AUTHORIZED_AUTHOR_ID`. A n
 **Server shutdown/diagnostics:** the agent-owned development session was interrupted on the explicit stop request and exited 1 (intentional shutdown, not an application test). Its collected log included Next.js `Could not validate instant` diagnostics caused by NEXT_HTTP_ERROR_FALLBACK;404 at `app/companies/[id]/page.tsx:9`, marked environmentName Prefetch. This explains a recorded framework diagnostic, not a proved fix or final browser failure; PO's manual browser confirmation is preserved separately. No restart or additional HTTP retry followed. Optional Get-NetTCPConnection/process inventory returned no usable listener/process evidence under the default sandbox; no application/network/configuration troubleshooting was started.
 
 **Checkpoint boundaries:** no migrations reapplied/edited, auth configuration inspected/changed, dependencies installed, governance changes made in this execution run, successful lint/typecheck/Vitest/build checks repeated, or VS-03 work started. The only completed remote write was the reviewed company seed. Existing implementation remains unaccepted and is being committed/pushed solely because PO explicitly requested all changes for web review. Database/application integration is incomplete; do not infer READY_FOR_ACCEPTANCE_REVIEW or COMPLETED. Subsequent workflow changes and resumption require PO direction. STOP.
+
+
+## 17. VS-02 completion summary — 2026-12-05
+
+**READY_FOR_ACCEPTANCE; not COMPLETED until PO accepts.** Implementation baseline: `ff4692e1a011cb823b96cace68e53377aeb2d934`, main, initially clean. PO subsequently authorized finalizing, committing and pushing these changes to main for review. No VS-03. Finalization reuses the actual verification below; no additional tests were run. No application rebuild, dependency changes, migration reapplication or grant changes. Historical BUILD.md, research and approved product decisions preserved. Active instructions now use the concise AGENTS.md cycle, minimal CLAUDE.md reference, product specification/feature sequence/registry separation and PO-authorized routine recovery.
+
+**Implemented:** Node/SDK resolves or creates only the stable dedicated demo email with trusted admin-controlled app_metadata. Existing untrusted collisions fail closed. Returned Auth ID flows directly into plain transactional SQL via CLI; no UUID file, psql or temporary SQL handoff. Reviewed content, publication states, attribution, FKs and advisory-lock/idempotency safeguards retained. The file header is omitted only from the positional CLI argument. Independent read-only review covered initial logic and both preflight/header corrections; no material findings. Final reviewer assessed the supplied execution evidence, without repeating runtime tests.
+
+**Actual real integration:** project `hbmtgkpmmcttbdglqyqh` matched both linked reference and SDK URL. Persistent login SELECT failed (403). PO-authorized existing DPAPI PAT recovery succeeded after trimming encrypted-file whitespace in memory; SELECT 1 passed. Token remained process-scoped and was removed afterward; no token file/login/permissions changed. Seed runner final invocation `node --env-file=.env.local scripts/seed-vs02.mjs --execute` exited 0. Dedicated trusted synthetic Auth account, profile and seven experiences now exist; company fixtures/migrations were reused.
+
+| Verification | Actual outcome |
+|---|---|
+| Focused public tests: `node --experimental-strip-types --test tests/companies-public.test.mjs tests/vs02-seed.test.mjs` | PASS 8/8; unchanged public mapper/schema tests reused after mjs-only correction |
+| Leading-comment seed regression | Test failed before header correction, then `node --test tests/vs02-seed.test.mjs` PASS 4/4 |
+| Lint/type checking | Full ESLint and TypeScript command completed without diagnostics, combined exit 0; subsequent focused ESLint on changed scripts/tests exit 0. No TS implementation changed afterward |
+| `node --env-file=.env.local scripts/verify-vs02.mjs` | PASS, exit 0: 3 company fixtures, 7 experiences; directory/search, both details, en/my/th originals, 2 Lotus + 1 River public experiences; anonymous and fictional named attribution |
+| Visibility/privacy | PASS: pending/rejected/hidden/unpublished-parent sentinels absent from JSON/full HTML/RSC; exact private author ID absent; DTO allowlists matched; unpublished/missing detail API 404; no-store headers |
+| Direct anonymous Data API | PASS: companies/experiences/profiles rejected with 42501, no data |
+| Invalid requests/regression | PASS: malformed ID, oversized/duplicate search, literal grammar-character searches, discovery job-board content and guest protected-route redirect |
+| Malformed/missing/unpublished pages | PASS for not-found transport signal only; final malformed-page browser result remains PO-reported PASS from §16. No stripped-HTML inference of final browser rendering |
+| Repeat-seed idempotency | PASS: separately executed rollback-only transaction reapplied reviewed inserts and asserted exactly 7 demo experiences; no duplicate/persistent change |
+
+**Recovery evidence:** sandbox SDK/server network failures resolved through legitimate elevated permission. Persistent login 403 resolved with PO-authorized process-scoped DPAPI PAT (encrypted-file whitespace trimmed in memory). Rejected read-only DO preflight changed to SELECT. Leading-comment positional SQL returned CLI help before experience writes; reviewed header handling fixed it. The diagnostic initially mislabeled help text as a database read-only error; actual role/mode inspection showed postgres/read-write. A rollback-only idempotency diagnostic initially failed from JavaScript dollar-quote replacement; callback correction passed. No blind identical write retry, permission change, reinstall or relink.
+
+**Remaining limitations:** no material blocker. Final browser rendering/layout beyond prior PO malformed-page confirmation and authenticated login/refresh/logout were NOT_RUN; bilingual quality and full company UI localization remain deferred practice limitations. Existing cacheComponents/partialPrefetching and Node module-type warnings remain deferred. Dev server was last observed running at http://127.0.0.1:3000; it was not rechecked during finalization. This is controlled synthetic prototype evidence, not public-release readiness.
+
+**Changed files:** AGENTS.md; CLAUDE.md; IMPLEMENTATION_PLAN.md; PROJECT.md (remove conflicting retry rule only); this record and registry; existing seed execution guide; experience seed .psql replaced by .sql; scripts/vs02-demo-author.mjs, vs02-practice.mjs, seed-vs02.mjs, verify-vs02.mjs; tests/companies-integration.mjs and vs02-seed.test.mjs.
+
+**Finalization:** task record and registry reconciled; established process-scoped DPAPI fallback documented for automatic agent reuse within authorized tasks. Final commit is identified in Git history and the handoff response.
+
+**Next:** focused PO acceptance review of VS-02. Keep the active slot until acceptance; do not begin VS-03.

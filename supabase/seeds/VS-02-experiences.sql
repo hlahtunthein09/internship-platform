@@ -1,33 +1,12 @@
--- MANUAL PSQL OPERATOR SCRIPT ONLY. NEVER include from seed.sql or a migration.
--- Requires separately authorized, existing synthetic Auth user UUID mapping.
--- Example invocation structure (no credential/UUID values committed):
--- psql <operator connection options> -v vs02_author_authorized=true
---   -v vs02_author_id=<authorized synthetic Auth UUID> -f this-file.psql
--- Values above describe operator CLI inputs, not executable SQL placeholders.
-\set ON_ERROR_STOP on
-\if :{?vs02_author_authorized}
-\else
-  \echo 'STOP: explicit vs02_author_authorized=true is required.'
-  \quit 3
-\endif
-\if :vs02_author_authorized
-\else
-  \echo 'STOP: author mapping has not been authorized.'
-  \quit 3
-\endif
-\if :{?vs02_author_id}
-\else
-  \echo 'STOP: vs02_author_id must identify an operator-authorized synthetic Auth user.'
-  \quit 3
-\endif
-
+-- Plain PostgreSQL; execute with node --env-file=.env.local scripts/seed-vs02.mjs --execute.
+-- The runner supplies the supported Auth API identity transaction-locally.
 begin;
 -- Temporary tables cannot reference permanent tables via foreign keys.
 -- Validate all references below before any persistent insert.
 create temporary table vs02_author_input (
   author_id uuid not null
 ) on commit drop;
-insert into vs02_author_input values (:'vs02_author_id'::uuid);
+insert into vs02_author_input values (current_setting('vs02.author_id')::uuid);
 
 -- Resolve only the explicitly named fictional fixtures; do not select arbitrary rows.
 create temporary table vs02_company_input (
@@ -43,6 +22,8 @@ begin
   if not exists (
     select 1 from auth.users u
     join pg_temp.vs02_author_input a on a.author_id = u.id
+    where lower(u.email) = 'vs02.senior@example.invalid'
+      and u.raw_app_meta_data @> '{"synthetic":true,"demo_identity":"vs02-practice-senior-v1"}'::jsonb
   ) then
     raise exception 'Authorized synthetic author does not exist in auth.users'
       using errcode = '23503';
@@ -71,7 +52,7 @@ begin
 end;
 $$;
 
--- Serializes concurrent executions of this manual seed without adding app schema.
+-- Serializes seed executions without adding app schema.
 select pg_advisory_xact_lock(20261205, 2);
 insert into public.profiles (id, display_name)
 select author_id, 'Practice Senior (synthetic)' from vs02_author_input

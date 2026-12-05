@@ -1,6 +1,6 @@
 # Vertical Slice Task Registry
 
-**Status:** VS-01 COMPLETED — conditional hackathon practice-scope acceptance; VS-02 authorized and ACTIVE — HUMAN_ACTION_REQUIRED  
+**Status:** VS-01 COMPLETED — conditional hackathon practice-scope acceptance; VS-02 READY_FOR_ACCEPTANCE — PO acceptance pending
 **Updated:** 2026-12-05  
 **Owner rule:** one active task at a time; an unresolved blocked or review-pending task still occupies the active slot unless the PO explicitly defers it.
 
@@ -9,7 +9,7 @@
 | ID | Task | Priority | Status | Record | Relevant commit | Outstanding blockers |
 |---|---|---|---|---|---|---|
 | VS-01 | Internship Discovery Hub | P0 | COMPLETED — conditional practice scope only | [VS-01-discovery-hub.md](VS-01-discovery-hub.md#13-final-po-acceptance-and-checkpoint--2026-12-05) | `7bf99a0` (F-04 correction on `a11dd85`) | Accepted practice limitations in §13; no production-release approval; technical approval resolved in PROJECT.md by latest PO decision |
-| VS-02 | Company Knowledge Base | P0 | ACTIVE — HUMAN_ACTION_REQUIRED | [VS-02-company-knowledge-base.md](VS-02-company-knowledge-base.md#11-authorized-resumption--implementation-preparation-and-actual-evidence) | `b700311` (baseline; source edits uncommitted) | Source prepared; independent review and rendered not-found check pending; migration/company fixtures unapplied; author mapping gates experience seed only |
+| VS-02 | Company Knowledge Base | P0 | READY_FOR_ACCEPTANCE | [VS-02-company-knowledge-base.md](VS-02-company-knowledge-base.md#17-vs-02-completion-summary--2026-12-05) | VS-02 finalization on main (baseline `ff4692e`) | No material blocker; populated synthetic integration and focused review passed; final PO acceptance pending |
 | VS-03 | Safe Contribution | P0 | PLANNED | *(create record when task starts)* | — | — |
 | VS-04 | AI Translation | P0 | PLANNED | *(create record when task starts)* | — | — |
 | G0 | Core Demo Acceptance Gate | P0 | PLANNED | *(create record when task starts)* | — | — |

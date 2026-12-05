@@ -7,11 +7,9 @@
 **Readiness:** CONDITIONAL GO for feature development; not a production-release approval.  
 **Original first slice (historical):** VS-01, now COMPLETED. Current active slice: VS-02, integration pending; no VS-03 authorization.
 
-**Authoritative execution governance (PO-approved, 2026-12-05):** follow AGENTS.md's bounded agent-owned integration sequence after independent review and explicit PO authorization. Human approval does not mean human execution. Existing persistent Supabase CLI login and linked practice project `hbmtgkpmmcttbdglqyqh` are the required execution context, verified before remote writes. No repeated approval for routine commands within one bounded authorization, no automatic project/account switches, no credential exposure, no failed-operation retries without explicit PO authorization. This amendment alone does not authorize database work. Preserve completed VS-01 evidence and one active slice.
+Follow AGENTS.md for the implementation cycle and authorized autonomy. PROJECT.md is the product specification and the registry tracks current progress. Read relevant active-feature sections only; historical reports are references. VS-02 is authorized through synthetic integration and acceptance review; VS-03 awaits acceptance.
 
 ## 1. Source of truth and starting evidence
-
-Read local `AGENTS.md`, `PROJECT.md`, `BUILD.md`, and `Rapid_Research_Driven_Agentic_Workflow_v1.md` before the first task. Additionally, read `docs/vertical-slices/index.md` (task registry) and the active vertical-slice record under `docs/vertical-slices/` before implementation; the active record is the primary implementation evidence for that slice. On subsequent tasks, read the active slice, relevant decisions and code only. Latest explicit PO decisions win. PROJECT owns scope and acceptance; BUILD owns current evidence; this plan owns sequence and execution boundaries. Do not silently override conflicts; record and escalate material ones. This plan is an execution proposal, not a new set of approved product decisions.
 
 Basis: PROJECT.md dated 2026-12-02 (PD-01–08, AC-01–08), RRAD v1, prior approved stack discussion, and the operator/Claude reports through Step 07B. GitHub connector returned 404 and public retrieval was unsuccessful; current repository HEAD, complete code, lockfile, local BUILD/AGENTS revisions, and live DB state were NOT independently inspected. The implementing agent must reconcile these locally before edits. No GitHub or database changes were performed in creating this document.
 
@@ -29,17 +27,9 @@ Basis: PROJECT.md dated 2026-12-02 (PD-01–08, AC-01–08), RRAD v1, prior appr
 
 References for the CSS discrepancy: https://tailwindcss.com/docs/installation/framework-guides/nextjs and https://nextjs.org/docs/app/api-reference/turbopack . These are general official guides, not proof of the exact installed future version's behavior.
 
-## 2. Stop scaffolding; use one short preflight
+## 2. Reuse the working environment
 
-Maximum suggested preflight: 10 minutes, excluding human access/security blockers. This is not another implementation phase. Run read-only inspections first; no blind reinstalls or upgrades.
-
-- `git status --short`, `git branch --show-current`, `git rev-parse HEAD`, `git ls-files`, `npm ls --depth=0`. Record baseline and preserve existing work. Confirm no tracked `.env.local` or secrets. Review package scripts, config, lockfile and relevant docs; do not print secret values. Use `git check-ignore .env.local`.
-- Before executing the current custom CSS loader again, inspect its locked package name, version, resolved registry/source, integrity, publisher/repository and corresponding upstream Tailwind/Next documentation or source at that version. For example `npm view @tailwindcss/turbopack@4.3.5 name version repository maintainers dist.integrity --json` is a read-only metadata lookup; it alone does not establish official provenance. Verify against upstream source/release. If provenance cannot be established, stop execution of that loader, report `BLOCKED_SECURITY`, and ask PO to authorize a minimal supported correction. If evidence suggests compromise, isolate workspace and assess credential exposure; do not reuse potentially exposed credentials. No automatic accusation or wholesale rewrite.
-- Inspect `components.json`: CSS path should point to actual global CSS; a deleted Tailwind config must not be referenced if the installed shadcn CLI expects an empty v4 config path. Correct only if necessary in VS-01. No need to regenerate existing components.
-- Confirm linked practice project `hbmtgkpmmcttbdglqyqh` and account access using the existing persistent CLI login before remote writes. Reuse the PO-confirmed target within the bounded authorization; do not repeatedly request target approval. Inspect relevant schema/migration state through authorized agent commands; use one minimal human fallback only when legitimate permission cannot provide access. Do not inspect credentials or assume an empty DB.
-- Reuse reported verification if unchanged; run affected checks at the end of VS-01. Do not spend another hour on generic scaffold verification. No product UI exists yet; do not require checks of nonexistent components.
-
-If no security/provenance blocker and repo/docs match scope, begin VS-01. Missing Google credentials, secondary UI libraries, deployment, and future feature tables are NOT blockers to VS-01 source implementation. They become gates only when the relevant slice requires them.
+Scaffolding and infrastructure setup are complete. Reuse persistent CLI login, configured credentials, installed dependencies and linked practice project hbmtgkpmmcttbdglqyqh. Both migrations are applied and three company fixtures exist. Repeat setup checks only for a concrete blocker.
 
 ## 3. Product contract and ordering
 
@@ -76,9 +66,9 @@ Explicit exclusions: automatic external listing aggregation, in-app applications
 - Public anonymity: retain author internally only for necessary authorization/moderation, warn that text may identify the writer and admins may access identity. Public response contains `Anonymous student` and no author UUID, email, name, profile link or identifying metadata. Test HTML/RSC/JSON and translation response, not just visible text. Use synthetic test accounts and content only.
 - UI: accessible labels, keyboard navigation, clear empty/loading/error/success states, responsive layout. Reuse starter components; remove starter tutorial and raw claims from user-facing product screens when those screens are replaced. Do not redesign shared components unrelated to task. Do not add dead menu links or pretend unimplemented features work.
 
-### Human vs agent
+### Execution
 
-Implementation agent owns implementation, corrections and the complete reviewed, PO-authorized integration execution sequence in AGENTS.md. ChatGPT Work performs independent local source review and focused verification when permissions allow; ChatGPT Project owns planning, architecture, evidence assessment and coordination; Codex is backup implementer. PO retains material decisions, execution authorization and final acceptance, plus human-only provisioning/billing/permission steps when necessary. Reuse existing persistent CLI authentication; never switch accounts/relink automatically or ask for credentials in chat. Do not ask PO to run each routine command when agent permissions suffice. One bounded authorization may cover the entire sequence; platform permissions and explicit retry rules still apply. No browser automation or new paid service without approval. Missing access blocks affected operations; continue independent authorized work and use legitimate permission or one minimal fallback rather than a retry loop.
+The implementation agent owns the active feature through focused verification. Follow AGENTS.md for autonomy, routine recovery and genuine human access blockers. PO retains material decisions and final acceptance.
 
 ## 5. Slice specifications
 
@@ -144,29 +134,9 @@ Add curated preparation materials with dated sources, optional senior tips with 
 
 Add verified support guidelines/contact directory with source/date and unknowns; never fabricate official advisor contacts, university policy or eligibility. Complete core UI translation coverage and extended filters where needed. Add only required data tables if not adequately represented by curated resources. Verify locale fallback, text length/layout, privacy, links and source attribution. Do not broaden to all languages automatically.
 
-## 6. Per-slice execution and verification protocol
+## 6. Feature implementation and verification
 
-1. **CHECK**: identify active slice, acceptance, Git HEAD/status, dependencies and actual human-only prerequisites; read only relevant code. Verify expected linked project/account access before remote writes. Classify conflicting instructions, missing access or security issues per AGENTS.md; stop affected operations, or the task for a task-wide blocker, with exact evidence. Continue independent authorized work where safe.
-2. **PLAN**: short file/change outline, test cases and expected user journey. No multi-page per-feature ExecPlan unless risk requires it. One active slice. PO authorizes slice; scope drift requires explicit approval.
-3. **IMPLEMENT**: narrow diff; complete one real path before optional polish. Migration and seed only for active slice. Keep previously verified behavior. Never discard dirty work, silently disable tests, hard-code fake results or switch architecture to pass.
-4. **VERIFY**: select focused checks proportional to the active feature and its risks: lint, TypeScript, applicable tests/build and HTTP/manual checks only when needed. Do not repeat unchanged successful checks; preserve deferred Vitest troubleshooting. Reuse the existing server when appropriate; start/stop only authorized agent-owned processes. No browser automation. After authorized agent integration execution, verify actual DB behavior and relevant distinct identities. Inspect rendered data and security/error behavior, not HTTP 200 alone. Record commands, exit codes and negative cases; compilation/mocks are not real DB/provider evidence.
-5. **REVIEW**: independent first-pass read-only review for authorization/anonymity/migrations/translation risks; corrections stay within the active slice. Never self-certify unresolved high-risk findings. No retry of a failed operation without explicit PO authorization, even after a changed condition. Classify operation-specific, task-wide, security, optional-tooling and sandbox/network blockers per AGENTS.md. Stop affected operations and continue independent authorized work where safe; task-wide blockers or 15 minutes without meaningful progress require preserving work and reporting. No sandbox bypass or unrelated correction loops.
-6. **CHECKPOINT**: update the active vertical-slice record with baseline HEAD, changed files, migration identifiers/target, actual commands/outcomes, evidence sources, limitations, blocker classification and next action. Preserve BUILD.md and completed-task historical evidence. Distinguish `PASS`, `FAIL`, `PARTIAL`, `BLOCKED`, `NOT_RUN` and `DEFERRED`; annotate required human action or security blockers as applicable. PO accepts before the next slice. Commit/push/merge/deploy only when explicitly authorized.
-
-Suggested report (copy to BUILD, concise):
-
-```text
-Slice / status / HEAD:
-User journey implemented:
-Files + migration + dependency delta:
-Actual checks (command, exit, result, test count):
-DB target and execution evidence (redacted):
-Manual acceptance (who, what, outcome):
-Security/negative cases:
-AC mapping and limitations / NOT_RUN:
-Remaining warnings / blocker / next exact human action:
-Verdict and stop:
-```
+Follow AGENTS.md. For VS-02: replace manual experience seeding with Node/SDK Auth resolution and plain transactional SQL; review before executing the authorized synthetic seed; start the app and verify company/experience visibility, attribution/privacy and discovery. Run focused tests, lint and type checking. Update the existing record/registry for PO acceptance. No VS-03 or commit/push.
 
 ## 7. P0 acceptance matrix (from PROJECT.md)
 
