@@ -91,5 +91,31 @@
       "CONFLICT": "This decision is stale or not allowed. Refresh the list.",
       "UNAVAILABLE": "Unable to confirm the result. Check your submissions before trying again."
     }
+  },
+  "translation": {
+    "target": "Translate to",
+    "translate": "Translate",
+    "translating": "Translating…",
+    "showOriginal": "Show original",
+    "showTranslation": "Show translation",
+    "label": "Machine translated — Google Cloud Translation.",
+    "disclaimer": "May be inaccurate. Check the original; this is not official advice.",
+    "sameLanguage": "The original is already in the selected language.",
+    "languages": {
+      "en": "English",
+      "my": "Burmese",
+      "th": "Thai"
+    },
+    "errors": {
+      "INVALID_INPUT": "Invalid translation request.",
+      "FORBIDDEN": "Translation request not allowed.",
+      "NOT_FOUND": "This experience is no longer public. Reload the page.",
+      "CONFLICT": "The source changed. Reload before translating.",
+      "QUOTA_EXCEEDED": "Translation quota reached. Original text remains available.",
+      "PROVIDER_UNAVAILABLE": "Translation is not configured or enabled yet. Original text remains available.",
+      "PROVIDER_FAILED": "Translation provider failed. Original text remains available.",
+      "CACHE_FAILED": "Translation cache unavailable. Original text remains available.",
+      "UNAVAILABLE": "Translation unavailable. Original text remains available."
+    }
   }
 }

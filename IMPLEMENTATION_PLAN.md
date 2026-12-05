@@ -5,9 +5,9 @@
 **Repository:** `hlahtunthein09/internship-platform`  
 **Workspace:** `D:\Hackathon\internship_platform`  
 **Readiness:** CONDITIONAL GO for feature development; not a production-release approval.  
-**Original first slice (historical):** VS-01, now COMPLETED. Current active slice: VS-03; VS-02 accepted for the controlled prototype.
+**Original first slice (historical):** VS-01, now COMPLETED. Current active slice: VS-04; VS-03 accepted for the controlled prototype.
 
-Follow AGENTS.md for the implementation cycle and authorized autonomy. PROJECT.md is the product specification and the registry tracks current progress. Read relevant active-feature sections only; historical reports are references. VS-02 is accepted for the controlled prototype; VS-03 contribution/moderation is authorized.
+Follow AGENTS.md for the implementation cycle and authorized autonomy. PROJECT.md is the product specification and the registry tracks current progress. Read relevant active-feature sections only; historical reports are references. VS-03 is accepted for the controlled prototype; VS-04 translation/cache is authorized.
 
 ## 1. Source of truth and starting evidence
 
@@ -136,7 +136,7 @@ Add verified support guidelines/contact directory with source/date and unknowns;
 
 ## 6. Feature implementation and verification
 
-Follow AGENTS.md. VS-02 is accepted. For active VS-03, implement verified-session submission, owner status and minimal moderation with atomic database transitions; review database changes before execution; verify using dedicated synthetic identities and focused tests. Keep presentation separate from services/API contracts. Update the record/registry for review; no commit/push without authorization.
+Follow AGENTS.md. VS-02 is accepted. VS-03 is accepted. For active VS-04, implement public-source translation with persistent version-aware cache, durable quotas and separate presentation; review database changes before execution. Real-provider acceptance requires Google credentials and authorized billing/quotas. Update the record/registry for review; no commit/push without authorization.
 
 ## 7. P0 acceptance matrix (from PROJECT.md)
 

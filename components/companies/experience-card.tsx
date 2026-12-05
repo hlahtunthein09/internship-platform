@@ -1,6 +1,7 @@
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import type { ExperienceDto } from "@/lib/features/companies/dto";
+import { ExperienceTranslation } from "./experience-translation";
 
 export function ExperienceCard({ experience }: { experience: ExperienceDto }) {
   return (
@@ -17,7 +18,8 @@ export function ExperienceCard({ experience }: { experience: ExperienceDto }) {
           </p>
         </CardHeader>
         <CardContent>
-          <p lang={experience.originalLanguage === "unknown" ? undefined : experience.originalLanguage} className="whitespace-pre-wrap break-words leading-relaxed">{experience.body}</p>
+          <ExperienceTranslation key={`${experience.id}:${experience.contentVersion}`} contentId={experience.id}
+            originalText={experience.body} originalLanguage={experience.originalLanguage} originalVersion={experience.contentVersion} />
         </CardContent>
       </Card>
     </article>

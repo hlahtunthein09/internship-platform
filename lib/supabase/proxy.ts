@@ -55,7 +55,8 @@ export async function updateSession(request: NextRequest) {
   // Feature APIs own their verified-session gates and return JSON 401/403 rather
   // than browser redirects. This bypasses only the proxy redirect, never services.
   const isContributionApi = /^\/api\/(?:companies\/[^/]+\/experiences|(?:me|admin)\/experiences(?:\/[^/]+)?)\/?$/.test(request.nextUrl.pathname);
-  const isPublic = isPublicCompanyRead || isContributionApi || PUBLIC_PATH_PREFIXES.some(
+  const isPublicTranslation = request.nextUrl.pathname === "/api/translate";
+  const isPublic = isPublicCompanyRead || isContributionApi || isPublicTranslation || PUBLIC_PATH_PREFIXES.some(
     (prefix) =>
       request.nextUrl.pathname === prefix ||
       request.nextUrl.pathname.startsWith(prefix + "/"),
