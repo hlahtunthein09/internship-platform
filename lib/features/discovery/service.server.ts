@@ -51,10 +51,14 @@ export async function listResources(
     .limit(MAX_RESULTS);
 
   if (params.q) {
-    // Safe search: escape ILIKE wildcards, then use ilike with explicit pattern
+    // Escape ILIKE wildcards, then quote the operand for PostgREST filter grammar.
     const pattern = `%${escapeLike(params.q)}%`;
+    const operand = `"${pattern
+      .replace(/\\/g, "\\\\")
+      .replace(/"/g, '\\"')}"`;
+
     query = query.or(
-      `title.ilike.${pattern},description.ilike.${pattern}`,
+      `title.ilike.${operand},description.ilike.${operand}`,
       { referencedTable: undefined },
     );
   }
