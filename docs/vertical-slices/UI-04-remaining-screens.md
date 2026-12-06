@@ -1,6 +1,6 @@
 # UI-04 — Remaining Screens
 
-Status: READY_FOR_REVIEW — authorized 2026-12-06. PO accepted UI-03 at 5a570a0e5a2140c64498b2cf996c388167cb31af. Acceptance recorded at 555c2bd, fast-forward merged/pushed to main. Work branch: feat/ui04-remaining-screens.
+Status: COMPLETED — PO accepted 4289e7d0a0378aecefd3b97237199a1dc236cf84 on 2026-12-06 — authorized 2026-12-06. PO accepted UI-03 at 5a570a0e5a2140c64498b2cf996c388167cb31af. Acceptance recorded at 555c2bd, fast-forward merged/pushed to main. Work branch: feat/ui04-remaining-screens.
 
 ## Design and bounded implementation plan
 
@@ -52,3 +52,7 @@ Read-only review found no critical/important regression in session/role/ownershi
 No browser automation was performed. Final visual fidelity, responsive geometry, hydration, keyboard/focus navigation, sidebar state, auth/account navigation interactions, form submissions, report/moderation mutations, locale/logout behavior, readiness checklist localStorage persistence/reset and animation/reduced-motion appearance still require the manual UI-05 checks. HTTP/streamed output is not browser rendering. No translation/provider invocation, new translation-quality or native-speaker wording review was performed.
 
 Authentication confirmation redirect constraints and provider-error sanitization remain deferred to UI-05; no hardening work was started. Existing prototype/public-release limitations remain. UI-05, G1 and deployment are unstarted. Commit/push of feat/ui04-remaining-screens is authorized for independent review; UI-04 merge requires later PO acceptance.
+
+## PO acceptance — 2026-12-06
+
+PO accepted `4289e7d0a0378aecefd3b97237199a1dc236cf84` and authorized merge to main and normal push. UI-05 integration verification and final corrections are separately authorized; manual browser checks remain unperformed. No G1 or deployment authorization.
