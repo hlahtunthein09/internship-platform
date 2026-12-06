@@ -1,6 +1,6 @@
 # Vertical Slice Task Registry
 
-**Status:** VS-01–04 COMPLETED — controlled prototype; G0 PASS — focused core integration; VS-05 READY_FOR_REVIEW
+**Status:** VS-01–04 COMPLETED — controlled prototype; G0 PASS — focused core integration; VS-05 COMPLETED; VS-06 ACTIVE
 **Updated:** 2026-12-06
 **Owner rule:** one active task at a time; an unresolved blocked or review-pending task still occupies the active slot unless the PO explicitly defers it.
 
@@ -13,8 +13,8 @@
 | VS-03 | Safe Contribution and Moderation | P0 | COMPLETED — controlled prototype | [VS-03-safe-contribution.md](VS-03-safe-contribution.md) | `d7b2e6b` | PO accepted; practice limitations retained |
 | VS-04 | Real Content Translation and Persistent Cache | P0 | COMPLETED — controlled prototype | [VS-04-translation.md](VS-04-translation.md) | `94ce566` implementation | PO accepted; existing practice limitations retained |
 | G0 | Core Demo Acceptance Gate | P0 | COMPLETED — focused PASS | [G0-core-integration.md](G0-core-integration.md) | `94ce566` baseline | Prior accepted limitations retained; no comprehensive audit |
-| VS-05 | Community Opportunities | P1 | READY_FOR_REVIEW | [VS-05-community-opportunities.md](VS-05-community-opportunities.md) | `94ce566` baseline | Essential technical checks PASS; rendered interaction blocked by unavailable browser/native tool; focused PO review pending |
-| VS-06 | Internship Support Center | P1 | PLANNED | *(create record when task starts)* | — | — |
+| VS-05 | Community Opportunities | P1 | COMPLETED — controlled prototype | [VS-05-community-opportunities.md](VS-05-community-opportunities.md) | `94ce566` baseline | PO accepted; opportunity reporting deferred to VS-06; practice limitations retained |
+| VS-06 | Internship Support Center | P1 | ACTIVE | [VS-06-support-center.md](VS-06-support-center.md) | VS-05 merged baseline | — | — |
 | VS-07 | Company Suggestions | P1 | PLANNED | *(create record when task starts)* | — | — |
 | VS-08 | Preparation Center | P2 | PLANNED | *(create record when task starts)* | — | — |
 | VS-09 | Support Resources and Localization | P2 | PLANNED | *(create record when task starts)* | — | — |

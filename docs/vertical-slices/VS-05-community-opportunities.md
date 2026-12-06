@@ -29,3 +29,7 @@ Review focus: unsafe URLs/HTML; unknown/expired dates and claim accuracy; owners
 | UI behavior evidence | PASS for functional server output and private identity exclusion on public/submit/own/admin pages. Rendered browser/interactive controls BLOCKED: browser access host and native pipe unavailable, inventory empty. Streamed HTML is not counted as final browser rendering. |
 
 One explicitly synthetic approved opportunity retained for review; other integration fixtures rejected/hidden. No cache deletion, provider calls, credential exposure, arbitrary users or real data. Public release safeguards remain unchanged. Final VS-05 PO acceptance pending; rendered interaction and bilingual wording still need human review. No material backend/access blocker remains.
+
+## PO acceptance — 2026-12-06
+
+COMPLETED — accepted for the controlled hackathon prototype. Opportunity reporting explicitly deferred to VS-06. Existing practice limitations remain; no public release authorized. PO authorized merge of `feat/vs05-community-opportunities` into `main` without force-push.
