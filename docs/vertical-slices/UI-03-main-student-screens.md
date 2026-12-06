@@ -1,6 +1,6 @@
 # UI-03 — Main Student Screens
 
-Status: READY_FOR_REVIEW — PO authorized 2026-12-06 on accepted UI-02 59c175496efc06fad667e9443793b7b2c26f5b8e. UI-02 acceptance recorded at 4d0762b and fast-forward merged/pushed to main. Work branch: feat/ui03-main-student-screens.
+Status: COMPLETED — PO accepted 5a570a0e5a2140c64498b2cf996c388167cb31af on 2026-12-06 — PO authorized 2026-12-06 on accepted UI-02 59c175496efc06fad667e9443793b7b2c26f5b8e. UI-02 acceptance recorded at 4d0762b and fast-forward merged/pushed to main. Work branch: feat/ui03-main-student-screens.
 
 ## Scope and plan
 
@@ -61,3 +61,7 @@ No browser automation was used. Final browser geometry, hydration, search intera
 Landing experiences are a bounded preview from the first three published companies in directory order, not a global latest feed; approved stories at later companies are available on company detail pages. Empty/unavailable states remain honest.
 
 UI-04, G1 and deployment remain unstarted. Commit/push of this UI-03 branch is PO-authorized; merge requires subsequent acceptance.
+
+## PO acceptance — 2026-12-06
+
+PO accepted `5a570a0e5a2140c64498b2cf996c388167cb31af`, authorized merge to main and normal push, and separately authorized UI-04. Recorded manual visual limitations remain. No UI-05, G1 or deployment authorization.
