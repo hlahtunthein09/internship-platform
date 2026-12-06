@@ -41,3 +41,7 @@ Additive `20261206030000_report_company_lock.sql` adds a service-only, postgres-
 Affected verification only: `tests/support-f01.mjs --reproduce` confirmed the original failure; post-fix `tests/support-f01.mjs` PASS exit 0: service-role parent lock works, application report 201/admin hide 200, hidden status persisted/public listing absent; unpublished-company child SDK P0002/application 404 with zero reports; anon/auth tables/helper/dispatcher/report/review RPCs denied (`42501`); service-role company UPDATE still denied. Both synthetic opportunities hidden after testing; no company/Auth changes. `tests/support-f01-privileges.sql` PASS exit 0 under `SET LOCAL ROLE service_role`, checking unchanged effective privileges, helper security, invoker dispatcher, hidden parent denial and caller transaction retains `RowShareLock`; transaction rolled back. Affected test ESLint and diff checks PASS. No previous suites, browser tooling or VS-07 work.
 
 F-01 corrected; READY_FOR_REVIEW again on the existing VS-06 branch. PO authorized this correction commit/push; prior rendered-browser limitation remains.
+
+## PO acceptance — 2026-12-06
+
+COMPLETED — PO accepts VS-06 for the controlled hackathon prototype, including F-01 correction `14e45c3`. Existing prototype limitations remain. PO authorizes merge and normal push of accepted main; VS-07 is authorized next.
