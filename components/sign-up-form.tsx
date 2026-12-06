@@ -61,13 +61,13 @@ export function SignUpForm({
 
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
-      <Card>
+      <Card data-auth-card>
         <CardHeader>
-          <CardTitle className="text-2xl">{t("signUp")}</CardTitle>
+          <CardTitle><h1 data-auth-title>{t("signUp")}</h1></CardTitle>
           <CardDescription>{t("signUpDescription")}</CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleSignUp}>
+          <form className="workflow-form" onSubmit={handleSignUp}>
             <div className="flex flex-col gap-6">
               <div className="grid gap-2">
                 <Label htmlFor="email">{t("email")}</Label>
@@ -104,7 +104,7 @@ export function SignUpForm({
                   onChange={(e) => setRepeatPassword(e.target.value)}
                 />
               </div>
-              {error && <p role="alert" className="text-sm text-red-500">{error}</p>}
+              {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
               <Button type="submit" className="w-full" disabled={isLoading}>
                 {isLoading ? t("creating") : t("signUp")}
               </Button>

@@ -1,3 +1,5 @@
+import { PenLine } from "lucide-react";
+import { ScreenHeader, ScreenPanel } from "@/components/remaining-screens/screen";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
@@ -6,7 +8,7 @@ import { TipForm } from "@/components/preparation/tip-form";
 async function Content() {
   const t = await getTranslations("preparation");
   try { await requireActor(); } catch (error) { if (error instanceof ContributionError && error.code === "UNAUTHENTICATED") redirect("/auth/login"); return <p role="alert">{t("errors.UNAVAILABLE")}</p>; }
-  return <><h1 className="text-2xl font-bold">{t("share")}</h1><TipForm /></>;
+  return <div className="remaining-screen"><ScreenHeader title={t("share")} icon={<PenLine />} /><ScreenPanel><TipForm /></ScreenPanel></div>;
 }
 export default function ContributeTipPage() {
   return <Suspense fallback={<p aria-busy="true">…</p>}><Content /></Suspense>;

@@ -1,3 +1,4 @@
+import { ScreenHeader } from "@/components/remaining-screens/screen";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
@@ -12,8 +13,8 @@ async function Content() {
     if (error instanceof ContributionError && error.code === "UNAUTHENTICATED") redirect("/auth/login");
     return <p role="alert">{t("unavailable")}</p>;
   }
-  return <><h1 className="text-2xl font-bold">{t("share")}</h1><OpportunityForm companies={companies} /></>;
+  return <><ScreenHeader title={t("share")} /><OpportunityForm companies={companies} /></>;
 }
 export default function SubmitOpportunityPage() {
-  return <><main className="shell-page space-y-5"><Suspense fallback={<p aria-busy="true">…</p>}><Content /></Suspense></main></>;
+  return <><main className="shell-page remaining-screen"><Suspense fallback={<p aria-busy="true">…</p>}><Content /></Suspense></main></>;
 }

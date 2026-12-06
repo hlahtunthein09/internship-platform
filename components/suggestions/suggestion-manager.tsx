@@ -1,4 +1,6 @@
 "use client";
+import { Button } from "@/components/ui/button";
+import { ScreenPanel } from "@/components/remaining-screens/screen";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { readSuggestionQueue } from "@/lib/features/suggestions/client";
@@ -11,9 +13,9 @@ export function SuggestionManager({ initialItems }: { initialItems: ReviewSugges
     try { setItems((await readSuggestionQueue(value)).items); setStatus(value); setGeneration(v => v + 1); }
     catch { setMessage(t("errors.UNAVAILABLE")); } finally { setBusy(false); }
   }
-  return <div className="space-y-4"><p>{t("adminNotice")}</p><label>{t("status")} <select disabled={busy} value={status} onChange={e => void load(e.target.value)}>{["pending", "approved", "rejected"].map(s => <option key={s} value={s}>{t(`statuses.${s}`)}</option>)}</select></label>
-    <button disabled={busy} onClick={() => void load(status)} className="border p-2">{t("refresh")}</button><p>{t("bounded")}</p>
-    {message && <p role="status">{message}</p>}{!items.length && <p>{t("empty")}</p>}
+  return <div className="moderation-workflow workflow-list"><ScreenPanel className="workflow-note">{t("adminNotice")}</ScreenPanel><label>{t("status")} <select disabled={busy} value={status} onChange={e => void load(e.target.value)}>{["pending", "approved", "rejected"].map(s => <option key={s} value={s}>{t(`statuses.${s}`)}</option>)}</select></label>
+    <Button disabled={busy} onClick={() => void load(status)} variant="outline">{t("refresh")}</Button><p className="workflow-meta">{t("bounded")}</p>
+    {message && <p className="workflow-note" role="status">{message}</p>}{!items.length && <ScreenPanel className="workflow-empty">{t("empty")}</ScreenPanel>}
     {items.map(item => <ReviewCard key={`${generation}-${item.id}`} item={item} onResolved={() => setItems(current => current.filter(row => row.id !== item.id))} />)}
   </div>;
 }

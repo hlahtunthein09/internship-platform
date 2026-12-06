@@ -1,3 +1,4 @@
+import { ScreenHeader, ScreenPanel } from "@/components/remaining-screens/screen";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
@@ -9,10 +10,10 @@ async function Content() {
   let items;
   try { items = await moderationQueue("pending"); } catch (error) {
     if (error instanceof ContributionError && error.code === "UNAUTHENTICATED") redirect("/auth/login");
-    return <p role="alert">{t("adminDenied")}</p>;
+    return <ScreenPanel role="alert">{t("adminDenied")}</ScreenPanel>;
   }
-  return <><h1 className="text-2xl font-bold">{t("adminTitle")}</h1><p>{t("reviewNotice")}</p><SubmissionList initialItems={items} admin /></>;
+  return <><ScreenHeader title={t("adminTitle")} /><p className="workflow-note">{t("reviewNotice")}</p><SubmissionList initialItems={items} admin /></>;
 }
 export default function ModerationPage() {
-  return <><main className="shell-page space-y-5"><Suspense fallback={<p aria-busy="true">…</p>}><Content /></Suspense></main></>;
+  return <><main className="shell-page remaining-screen"><Suspense fallback={<p aria-busy="true">…</p>}><Content /></Suspense></main></>;
 }

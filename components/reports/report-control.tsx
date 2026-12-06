@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
@@ -18,11 +19,11 @@ export function ReportControl({ targetType, targetId }: Pick<ReportInput, "targe
       setMessage(t(`errors.${code}`)); setDisabled(code === "UNAVAILABLE" || code === "CONFLICT");
     } finally { setBusy(false); }
   }
-  return <details className="border rounded p-2"><summary>{t("report")}</summary><p>{t("reportNotice")}</p>
-    <form onSubmit={submit}><fieldset disabled={busy || disabled} className="space-y-2">
+  return <details className="report-control"><summary>{t("report")}</summary><p className="workflow-meta">{t("reportNotice")}</p>
+    <form className="workflow-form" onSubmit={submit}><fieldset disabled={busy || disabled} className="space-y-2">
       <label className="block">{t("reason")} <select name="reason" className="border p-2">{["harassment", "privacy", "unsafe", "spam", "other"].map(reason => <option value={reason} key={reason}>{t(`reasons.${reason}`)}</option>)}</select></label>
       <label className="block">{t("details")}<textarea name="details" maxLength={1000} className="block border p-2 w-full" /></label>
-      <button className="border rounded p-2">{busy ? t("working") : t("sendReport")}</button>
-    </fieldset></form>{message && <p role="status">{message}</p>}<Link href="/my/reports" className="underline">{t("myReports")}</Link>
+      <Button variant="outline">{busy ? t("working") : t("sendReport")}</Button>
+    </fieldset></form>{message && <p className="workflow-note" role="status">{message}</p>}<Link href="/my/reports" className="underline">{t("myReports")}</Link>
   </details>;
 }

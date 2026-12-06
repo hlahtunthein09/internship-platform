@@ -1,3 +1,5 @@
+import { ScreenHeader, ScreenPanel } from "@/components/remaining-screens/screen";
+import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
@@ -7,7 +9,7 @@ import { ContributionError } from "@/lib/features/contributions/service.server";
 import { TipCard } from "@/components/preparation/tip-card";
 async function Content() {
   const t = await getTranslations("preparation"); let items;
-  try { items = await ownPreparationTips(); } catch (error) { if (error instanceof ContributionError && error.code === "UNAUTHENTICATED") redirect("/auth/login"); return <p role="alert">{t("errors.UNAVAILABLE")}</p>; }
-  return <><h1 className="text-2xl font-bold">{t("myTips")}</h1><Link href="/preparation/contribute" className="underline">{t("share")}</Link><p>{t("boundedTips")}</p>{!items.length && <p>{t("emptyTips")}</p>}{items.map(item => <TipCard key={item.id} item={item} status={item.status} />)}</>;
+  try { items = await ownPreparationTips(); } catch (error) { if (error instanceof ContributionError && error.code === "UNAUTHENTICATED") redirect("/auth/login"); return <ScreenPanel role="alert">{t("errors.UNAVAILABLE")}</ScreenPanel>; }
+  return <><ScreenHeader title={t("myTips")} /><Button asChild variant="outline"><Link href="/preparation/contribute">{t("share")}</Link></Button><p className="workflow-meta">{t("boundedTips")}</p>{!items.length && <ScreenPanel className="workflow-empty">{t("emptyTips")}</ScreenPanel>}{items.map(item => <TipCard key={item.id} item={item} status={item.status} />)}</>;
 }
-export default function OwnPreparationTipsPage() { return <><main className="shell-page space-y-5"><Suspense fallback={<p aria-busy="true">…</p>}><Content /></Suspense></main></>; }
+export default function OwnPreparationTipsPage() { return <><main className="shell-page remaining-screen"><Suspense fallback={<p aria-busy="true">…</p>}><Content /></Suspense></main></>; }

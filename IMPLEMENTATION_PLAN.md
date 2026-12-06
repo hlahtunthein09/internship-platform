@@ -176,3 +176,7 @@ PO selected InternConnect 3D Minimal and approved UI-01 mapping. UI-02 alone is 
 ## UI-03 authorization and review checkpoint — 2026-12-06
 
 PO accepted UI-02 at `59c1754`; acceptance `4d0762b` was merged/pushed to main without force. UI-03 Main Student Screens is authorized and implemented on feat/ui03-main-student-screens; see [execution record](docs/vertical-slices/UI-03-main-student-screens.md). Scope is standalone landing, discovery/opportunity lists and public opportunity detail, companies/approved experiences/translation and existing contribution form. Focused TypeScript/lint/HTTP checks passed; manual visual interaction limits are retained. Commit/push for independent review authorized; no UI-04, G1, deployment or UI-03 merge.
+
+## UI-04 authorization and review checkpoint — 2026-12-06
+
+PO accepted UI-03 at `5a570a0`; acceptance `555c2bd` was merged/pushed to main normally. UI-04 Remaining Screens is implemented on feat/ui04-remaining-screens: account/own dashboard, support/preparation/contact workflows, remaining submission/auth/personal/admin/report screens using existing services and permissions. Raw claims display removed; auth redirect/error hardening and manual browser checks remain for UI-05. [Execution record](docs/vertical-slices/UI-04-remaining-screens.md) contains focused passing TypeScript/lint/read-only HTTP evidence and limits. Commit/push authorized for independent review; no UI-04 merge, UI-05, G1 or deployment.

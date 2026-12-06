@@ -4,10 +4,10 @@ import { useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { BookOpen, BookOpenCheck, BriefcaseBusiness, Building2, CircleHelp, ContactRound, House, PanelLeftClose, PanelLeftOpen, Search, SquarePen } from "lucide-react";
+import { UserRound, BookOpen, BookOpenCheck, BriefcaseBusiness, Building2, CircleHelp, ContactRound, House, PanelLeftClose, PanelLeftOpen, Search, SquarePen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-const icons = { home: House, search: Search, briefcase: BriefcaseBusiness, companies: Building2, experiences: BookOpenCheck, book: BookOpen, support: CircleHelp, contacts: ContactRound, suggest: SquarePen };
+const icons = { account: UserRound, home: House, search: Search, briefcase: BriefcaseBusiness, companies: Building2, experiences: BookOpenCheck, book: BookOpen, support: CircleHelp, contacts: ContactRound, suggest: SquarePen };
 const mobileQuery = "(max-width: 767px)";
 function subscribe(onChange: () => void) {
   const query = window.matchMedia(mobileQuery);

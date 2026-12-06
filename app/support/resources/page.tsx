@@ -1,3 +1,8 @@
+import { LifeBuoy, ExternalLink } from "lucide-react";
+import { ScreenHeader, ScreenPanel } from "@/components/remaining-screens/screen";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { listSupportResources } from "@/lib/features/support-resources/service.server";
@@ -7,12 +12,12 @@ async function Content({ searchParams }: Props) {
   const t = await getTranslations("supportResources"), params = await searchParams, parsed = supportResourceSearch.safeParse(params);
   let result: Awaited<ReturnType<typeof listSupportResources>> | null = null;
   if (parsed.success) { try { result = await listSupportResources(parsed.data); } catch { /* Safe localized error below. */ } }
-  return <><h1 className="text-2xl font-bold">{t("title")}</h1><p>{t("notice")}</p><p>{t("unknowns")}</p>
-    <form action="/support/resources" method="GET" className="flex flex-wrap gap-3"><label>{t("search")} <input name="q" maxLength={100} defaultValue={parsed.success ? parsed.data.q ?? "" : ""} className="border rounded p-2" /></label>
-      <label>{t("type")} <select name="kind" defaultValue={parsed.success ? parsed.data.kind ?? "all" : "all"} className="border rounded p-2">{["all", "guideline", "contact", "external"].map(kind => <option key={kind} value={kind}>{t(`kinds.${kind}`)}</option>)}</select></label><button className="border rounded p-2">{t("search")}</button></form>
-    {!parsed.success ? <p role="alert">{t("invalid")}</p> : !result ? <p role="alert">{t("unavailable")}</p> : <><p>{t("count", { count: result.total })}</p><p>{t("bounded")}</p>{!result.items.length && <p>{t("empty")}</p>}
-      {result.items.map(item => <article key={item.id} className="border rounded p-4 space-y-2"><p>{t(`kinds.${item.kind}`)}</p><h2 className="text-xl font-semibold">{item.title}</h2><p className="whitespace-pre-wrap">{item.description}</p><p>{t("checked")}: {item.checkedDate ?? t("unknown")}</p><p className="text-sm">{t("original")}</p><a className="underline" href={item.sourceUrl} target="_blank" rel="noopener noreferrer">{t("source")}</a></article>)}</>}
-  </>;
+  return <div className="remaining-screen"><ScreenHeader title={t("title")} description={t("notice")} icon={<LifeBuoy />} /><ScreenPanel><p className="workflow-note">{t("unknowns")}</p>
+    <form action="/support/resources" method="GET" className="workflow-form md:grid-cols-[minmax(0,1fr)_minmax(160px,.6fr)_auto] md:items-end"><label>{t("search")} <Input name="q" maxLength={100} defaultValue={parsed.success ? parsed.data.q ?? "" : ""} /></label>
+      <label>{t("type")} <select name="kind" defaultValue={parsed.success ? parsed.data.kind ?? "all" : "all"} className="block w-full">{["all", "guideline", "contact", "external"].map(kind => <option key={kind} value={kind}>{t(`kinds.${kind}`)}</option>)}</select></label><Button>{t("search")}</Button></form></ScreenPanel>
+    {!parsed.success ? <p role="alert">{t("invalid")}</p> : !result ? <p role="alert">{t("unavailable")}</p> : <><div className="workflow-meta"><p>{t("count", { count: result.total })}</p><p>{t("bounded")}</p></div>{!result.items.length && <ScreenPanel><p className="workflow-empty">{t("empty")}</p></ScreenPanel>}
+      {result.items.map(item => <ScreenPanel key={item.id}><Badge className="justify-self-start" variant="secondary">{t(`kinds.${item.kind}`)}</Badge><h2>{item.title}</h2><p className="whitespace-pre-wrap">{item.description}</p><p className="workflow-meta">{t("checked")}: {item.checkedDate ?? t("unknown")}</p><p className="text-sm text-muted-foreground">{t("original")}</p><a className="inline-flex items-center gap-2 text-sm font-semibold text-primary underline-offset-4 hover:underline" href={item.sourceUrl} target="_blank" rel="noopener noreferrer">{t("source")}<ExternalLink size={16} aria-hidden="true" /></a></ScreenPanel>)}</>}
+  </div>;
 }
 export default function SupportResourcesPage(props: Props) {
   return <><main className="shell-page space-y-5"><Suspense fallback={<p aria-busy="true">…</p>}><Content {...props} /></Suspense></main></>;

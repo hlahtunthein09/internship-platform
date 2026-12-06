@@ -513,5 +513,15 @@
     "sourceAttribution": "Original source",
     "opportunitySummary": "Opportunity summary",
     "availability": "Deadline status"
+  },
+  "ui04": {
+    "account": "My account",
+    "accountIntro": "Manage your contributions and follow their review status.",
+    "ownNavigation": "My contributions",
+    "adminNavigation": "Moderation navigation",
+    "adminArea": "Admin moderation",
+    "email": "Account email",
+    "contribute": "Contribute to the community",
+    "accountNotice": "Only your account email and your own submissions are shown here."
   }
 }

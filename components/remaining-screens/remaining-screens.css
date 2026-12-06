@@ -1,0 +1,39 @@
+.remaining-screen { display: grid; gap: 24px; }
+.workflow-header-row { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.workflow-header-row > div { min-width: 0; }
+.workflow-panel { display: grid; gap: 16px; min-width: 0; }
+.workflow-panel > h2, .workflow-panel > h3 { font-size: 18px; font-weight: 600; line-height: 26px; }
+.workflow-panel p { overflow-wrap: anywhere; }
+.workflow-nav { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; border: 1px solid var(--border); border-radius: var(--radius-button); background: var(--card); }
+.workflow-nav a { display: inline-flex; align-items: center; gap: 8px; border-radius: var(--radius-button); padding: 8px 12px; font-size: 13px; font-weight: 600; color: var(--muted-foreground); }
+.workflow-nav a:hover { background: var(--accent); color: var(--foreground); }
+.workflow-nav a[aria-current="page"] { background: var(--primary); color: var(--primary-foreground); }
+.workflow-form { display: grid; gap: 16px; }
+.workflow-form fieldset { display: grid; gap: 16px; min-width: 0; }
+.workflow-form label { font-size: 14px; line-height: 22px; }
+.workflow-form label:has(input:not([type="checkbox"])), .workflow-form label:has(textarea) { display: grid; gap: 8px; }
+.workflow-form :where(input:not([type="checkbox"]), textarea, select) { max-width: 100%; background: var(--background); border: 1px solid var(--border); border-radius: var(--radius-input); color: var(--foreground); font-size: 14px; padding: 10px 12px; min-width: 0; }
+.workflow-form :where(input:not([type="checkbox"]), select) { min-height: 44px; }
+.workflow-form textarea { width: 100%; min-height: 112px; }
+.workflow-form input[type="checkbox"] { accent-color: var(--primary); width: 18px; height: 18px; flex-shrink: 0; }
+.workflow-form :where(input, select, textarea)[aria-invalid="true"] { border-color: var(--destructive); }
+.workflow-form :where(input, select, textarea):disabled { opacity: .5; cursor: not-allowed; }
+.workflow-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.workflow-actions :where(button, a) { white-space: normal; height: auto; min-height: 40px; }
+.workflow-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 13px; line-height: 20px; color: var(--muted-foreground); }
+.workflow-note { padding: 16px; background: var(--accent); border: 1px solid var(--border); border-radius: var(--radius-input); font-size: 14px; line-height: 22px; }
+.workflow-list { display: grid; gap: 16px; }
+.workflow-card-title { font-size: 18px; font-weight: 600; line-height: 26px; }
+.workflow-divider { border-top: 1px solid var(--border); padding-top: 16px; }
+.workflow-empty { color: var(--muted-foreground); padding-block: 8px; }
+.account-work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.account-work-grid a { display: flex; align-items: center; gap: 12px; border: 1px solid var(--border); border-radius: var(--radius-input); padding: 16px; font-size: 14px; font-weight: 600; }
+.account-work-grid a:hover { background: var(--accent); }
+.auth-screen { width: 100%; max-width: 480px; margin-inline: auto; padding-block: 24px; }
+.auth-screen > div { width: 100%; }
+.auth-screen [data-auth-card] { box-shadow: var(--shadow-card); }
+.auth-screen :where(h1, h2, [data-auth-title]) { font-size: 24px; line-height: 32px; letter-spacing: -.025em; }
+.auth-screen form { display: grid; gap: 16px; }
+.auth-screen :where(button) { height: auto; min-height: 44px; white-space: normal; }
+@media (max-width: 767px) { .account-work-grid { grid-template-columns: minmax(0, 1fr); } .remaining-screen { gap: 16px; } .workflow-header-row { align-items: flex-start; } .workflow-nav a { flex: 1 1 auto; } .auth-screen { padding-block: 8px; } }
+.account-dashboard .workflow-header .student-icon-tile { width: 80px; height: 80px; border-radius: 24px; background: var(--sidebar); }

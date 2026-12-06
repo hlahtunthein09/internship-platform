@@ -1,3 +1,5 @@
+import { ScreenHeader, ScreenPanel } from "@/components/remaining-screens/screen";
+import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
@@ -10,10 +12,10 @@ async function Content() {
   try { items = await ownOpportunities(); }
   catch (error) {
     if (error instanceof ContributionError && error.code === "UNAUTHENTICATED") redirect("/auth/login");
-    return <p role="alert">{t("unavailable")}</p>;
+    return <ScreenPanel role="alert">{t("unavailable")}</ScreenPanel>;
   }
-  return <><h1 className="text-2xl font-bold">{t("myTitle")}</h1><p className="flex gap-4"><Link className="underline" href="/opportunities/submit">{t("share")}</Link><Link className="underline" href="/admin/opportunities">{t("adminTitle")}</Link></p><OpportunityManager initialItems={items} /></>;
+  return <><ScreenHeader title={t("myTitle")} /><p className="workflow-actions"><Button asChild variant="outline"><Link href="/opportunities/submit">{t("share")}</Link></Button></p><OpportunityManager initialItems={items} /></>;
 }
 export default function MyOpportunitiesPage() {
-  return <><main className="shell-page space-y-5"><Suspense fallback={<p aria-busy="true">…</p>}><Content /></Suspense></main></>;
+  return <><main className="shell-page remaining-screen"><Suspense fallback={<p aria-busy="true">…</p>}><Content /></Suspense></main></>;
 }

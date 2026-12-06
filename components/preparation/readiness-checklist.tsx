@@ -1,4 +1,7 @@
 "use client";
+import { Button } from "@/components/ui/button";
+import { ScreenPanel } from "@/components/remaining-screens/screen";
+import "@/components/remaining-screens/community.css";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { CHECKLIST_IDS, CHECKLIST_KEY, CHECKLIST_LOADING, createChecklistStore } from "@/lib/features/preparation/checklist";
 interface ChecklistLabels {
@@ -14,11 +17,11 @@ export function ReadinessChecklist({ labels }: { labels: ChecklistLabels }) {
     const update = (event: StorageEvent) => { if (event.key === CHECKLIST_KEY || event.key === null) store.refresh(); };
     window.addEventListener("storage", update); return () => window.removeEventListener("storage", update);
   }, [store]);
-  return <section className="border rounded p-4 space-y-3" aria-labelledby="readiness-title"><h2 id="readiness-title" className="text-xl font-semibold">{labels.title}</h2>
-    <p>{labels.notice}</p><p>{labels.guidance}</p>
+  return <ScreenPanel role="region" aria-labelledby="readiness-title"><h2 id="readiness-title" className="workflow-card-title">{labels.title}</h2>
+    <p className="workflow-note">{labels.notice}</p><p className="text-sm text-muted-foreground">{labels.guidance}</p>
     <p role="status">{snapshot.status === "ready" ? labels.progress.replace("{count}", String(snapshot.completed.length)).replace("{total}", String(CHECKLIST_IDS.length)) : labels.storage[snapshot.status]}</p>
-    <fieldset disabled={snapshot.status !== "ready"} className="space-y-2"><legend className="sr-only">{labels.title}</legend>
-      {CHECKLIST_IDS.map(id => <label className="block" key={id}><input type="checkbox" checked={snapshot.completed.includes(id)} onChange={() => store.toggle(id)} /> {labels.items[id]}</label>)}
-    </fieldset><button disabled={snapshot.status === "loading"} className="border rounded p-2" onClick={() => store.reset()}>{labels.reset}</button>
-  </section>;
+    <fieldset disabled={snapshot.status !== "ready"} className="community-checklist"><legend className="sr-only">{labels.title}</legend>
+      {CHECKLIST_IDS.map(id => <label className="community-checklist-item" key={id}><input type="checkbox" checked={snapshot.completed.includes(id)} onChange={() => store.toggle(id)} /> {labels.items[id]}</label>)}
+    </fieldset><Button variant="outline" disabled={snapshot.status === "loading"} className="justify-self-start" onClick={() => store.reset()}>{labels.reset}</Button>
+  </ScreenPanel>;
 }

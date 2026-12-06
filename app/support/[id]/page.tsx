@@ -1,3 +1,5 @@
+import { MessagesSquare } from "lucide-react";
+import { ScreenHeader, ScreenPanel } from "@/components/remaining-screens/screen";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { discussionDetail } from "@/lib/features/support/service.server";
@@ -11,8 +13,8 @@ async function Content({ params }: { params: Promise<{ id: string }> }) {
     if (error instanceof ContributionError && ["NOT_FOUND", "INVALID_INPUT"].includes(error.code)) notFound();
     return <p role="alert">{t("errors.UNAVAILABLE")}</p>;
   }
-  return <><h1 className="text-2xl font-bold">{detail.discussion.title}</h1><p>{t("notice")}</p><p>{t("translationUnavailable")}</p><PostCard item={detail.discussion} />
-    <h2 className="text-xl font-semibold">{t("replies")}</h2><p>{t("replyBound")}</p>{!detail.replies.length && <p>{t("emptyReplies")}</p>}
-    {detail.replies.map(item => <PostCard key={item.id} item={item} reply />)}<h2>{t("reply")}</h2><PostForm discussionId={detail.discussion.id} /></>;
+  return <div className="remaining-screen"><ScreenHeader title={detail.discussion.title ?? t("title")} description={t("notice")} icon={<MessagesSquare />}><p className="workflow-meta">{t("translationUnavailable")}</p></ScreenHeader><PostCard item={detail.discussion} />
+    <ScreenPanel><h2>{t("replies")}</h2><p className="workflow-meta">{t("replyBound")}</p>{!detail.replies.length && <p className="workflow-empty">{t("emptyReplies")}</p>}</ScreenPanel>
+    <div className="workflow-list">{detail.replies.map(item => <PostCard key={item.id} item={item} reply />)}</div><ScreenPanel><h2>{t("reply")}</h2><PostForm discussionId={detail.discussion.id} /></ScreenPanel></div>;
 }
 export default function DiscussionPage({ params }: { params: Promise<{ id: string }> }) { return <SupportShell><Content params={params} /></SupportShell>; }

@@ -1,0 +1,31 @@
+.moderation-workflow { min-width: 0; }
+.moderation-workflow > label { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; width: fit-content; font-size: 14px; font-weight: 600; }
+.moderation-workflow :where(select, input, textarea), .report-control :where(select, textarea) { min-width: 0; max-width: 100%; border: 1px solid var(--border); border-radius: var(--radius-input); background: var(--background); color: var(--foreground); font-size: 14px; line-height: 22px; padding: 10px 12px; }
+.moderation-workflow :where(select, input) { min-height: 44px; }
+.moderation-workflow :where(select, input, textarea):focus-visible, .report-control :where(select, textarea):focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.moderation-workflow :where(select, input, textarea):disabled { cursor: not-allowed; opacity: .5; }
+.moderation-workflow > button, .moderation-workflow .workflow-panel > a { justify-self: start; }
+.moderation-workflow .workflow-panel > a { color: var(--primary); font-size: 14px; font-weight: 600; text-underline-offset: 3px; }
+.moderation-workflow p { overflow-wrap: anywhere; }
+.moderation-workflow > article { min-width: 0; padding: 24px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--card); box-shadow: var(--shadow-card); }
+.moderation-workflow > article h2 { font-size: 18px; line-height: 26px; }
+.moderation-workflow > article h3 { font-size: 16px; line-height: 24px; }
+.moderation-workflow > article fieldset { min-width: 0; border-top: 1px solid var(--border); padding-top: 20px; }
+.moderation-workflow > article form { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+.moderation-workflow > article label { display: grid; gap: 8px; font-size: 14px; flex: 1 1 240px; }
+.moderation-workflow > article form button, .moderation-workflow > article fieldset > button { min-height: 40px; padding: 10px 16px; border: 1px solid var(--border); border-radius: var(--radius-button); background: var(--card); font-size: 14px; font-weight: 600; }
+.moderation-workflow > article button:hover { background: var(--accent); }
+.moderation-workflow > article button:disabled { opacity: .5; cursor: not-allowed; }
+.moderation-workflow > article details form { margin-top: 16px; }
+.moderation-workflow > article details form label { flex-basis: 100%; }
+.moderation-workflow :where(summary), .report-control summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--primary); }
+.moderation-workflow summary { padding-block: 8px; }
+.report-control { border: 1px solid var(--border); border-radius: var(--radius-input); padding: 16px; background: var(--card); }
+.report-control[open] { display: grid; gap: 16px; }
+.report-control[open] summary { margin-bottom: 16px; }
+.report-control > p, .report-control > form { margin-bottom: 16px; }
+.report-control button { justify-self: start; }
+.report-control > a { display: inline-block; margin-top: 8px; color: var(--primary); font-size: 14px; font-weight: 600; text-underline-offset: 3px; }
+@media (max-width: 767px) { .moderation-workflow > article { padding: 20px; } .moderation-workflow > article form { align-items: stretch; } .moderation-workflow > article form button { width: 100%; } }
+
+.managed-opportunity > article > .student-list-card { border: 0; padding: 0; background: transparent; box-shadow: none; }

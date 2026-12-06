@@ -1,3 +1,6 @@
+import { MessagesSquare } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { ScreenHeader, ScreenPanel } from "@/components/remaining-screens/screen";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { listDiscussions } from "@/lib/features/support/service.server";
@@ -6,8 +9,6 @@ import { SupportShell } from "@/components/support/page-shell";
 async function Content() {
   const t = await getTranslations("support"); let items;
   try { items = await listDiscussions(); } catch { return <p role="alert">{t("errors.UNAVAILABLE")}</p>; }
-  return <><h1 className="text-2xl font-bold">{t("title")}</h1><p>{t("notice")}</p><p>{t("translationUnavailable")}</p>
-    <div className="flex gap-4"><Link href="/support/ask" className="underline">{t("ask")}</Link><Link href="/my/reports" className="underline">{t("myReports")}</Link></div>
-    <p>{t("feedBound")}</p>{!items.length && <p>{t("empty")}</p>}{items.map(item => <PostCard key={item.id} item={item} />)}</>;
+  return <div className="remaining-screen"><ScreenHeader title={t("title")} description={t("notice")} icon={<MessagesSquare />}><div className="workflow-actions"><Button asChild><Link href="/support/ask">{t("ask")}</Link></Button><Button asChild variant="outline"><Link href="/my/reports">{t("myReports")}</Link></Button></div></ScreenHeader><ScreenPanel><p className="workflow-note">{t("translationUnavailable")}</p><p className="workflow-meta">{t("feedBound")}</p>{!items.length && <p className="workflow-empty">{t("empty")}</p>}</ScreenPanel><div className="workflow-list">{items.map(item => <PostCard key={item.id} item={item} />)}</div></div>;
 }
 export default function SupportPage() { return <SupportShell><Content /></SupportShell>; }

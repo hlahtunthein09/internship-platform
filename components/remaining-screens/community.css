@@ -1,0 +1,5 @@
+.community-checklist { display: grid; gap: 12px; min-width: 0; }
+.community-checklist-item { display: flex; align-items: flex-start; gap: 12px; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius-input); font-size: 14px; line-height: 22px; }
+.community-checklist-item:has(:checked) { background: var(--accent); border-color: var(--primary); }
+.community-checklist-item input { accent-color: var(--primary); width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; }
+.community-checklist:disabled { opacity: .6; }

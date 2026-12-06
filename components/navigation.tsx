@@ -10,8 +10,10 @@ export async function Navigation({ children }: { children: React.ReactNode }) {
   const shell = await getTranslations("shell");
   const common = await getTranslations("common");
   const locale = resolveLocale(await getLocale());
+  const ui = await getTranslations("ui04");
   const items = [
     { href: "/", label: t("home"), icon: "home" },
+    { href: "/protected", label: ui("account"), icon: "account" },
     { href: "/resources", label: t("resources"), icon: "search" },
     { href: "/opportunities", label: t("opportunities"), icon: "briefcase" },
     { href: "/companies", label: t("companies"), icon: "companies" },

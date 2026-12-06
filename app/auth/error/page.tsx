@@ -32,14 +32,12 @@ async function Content({
 }) {
   const t = await getTranslations("auth");
   return (
-    <div className="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
-      <div className="w-full max-w-sm">
+    <div className="w-full">
+      <div className="w-full">
         <div className="flex flex-col gap-6">
-          <Card>
+          <Card data-auth-card>
             <CardHeader>
-              <CardTitle className="text-2xl">
-                {t("requestFailed")}
-              </CardTitle>
+              <CardTitle><h1 data-auth-title>{t("requestFailed")}</h1></CardTitle>
             </CardHeader>
             <CardContent>
               <Suspense>

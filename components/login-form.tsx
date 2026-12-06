@@ -52,15 +52,15 @@ export function LoginForm({
 
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
-      <Card>
+      <Card data-auth-card>
         <CardHeader>
-          <CardTitle className="text-2xl">{t("login")}</CardTitle>
+          <CardTitle><h1 data-auth-title>{t("login")}</h1></CardTitle>
           <CardDescription>
             {t("loginDescription")}
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleLogin}>
+          <form className="workflow-form" onSubmit={handleLogin}>
             <div className="flex flex-col gap-6">
               <div className="grid gap-2">
                 <Label htmlFor="email">{t("email")}</Label>
@@ -91,7 +91,7 @@ export function LoginForm({
                   onChange={(e) => setPassword(e.target.value)}
                 />
               </div>
-              {error && <p role="alert" className="text-sm text-red-500">{error}</p>}
+              {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
               <Button type="submit" className="w-full" disabled={isLoading}>
                 {isLoading ? t("loggingIn") : t("login")}
               </Button>
