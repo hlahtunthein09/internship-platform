@@ -31,3 +31,7 @@ Curated new links checked on 2026-12-06: [Harvard resumes/cover letters](https:/
 Review path: `/preparation` (resources/checklist/tips) → `/preparation/contribute` → tip permalink; `/my/preparation-tips` shows own published/hidden state, `/admin/reports` handles reported tips. Storage disclosure states browser/device only, no device/account synchronization, same-profile visibility and loss on site-data clearing. Checklist stores only completion IDs with schema version, no account mapping or server writes; no assessment/eligibility claim. All presentation is separate from contracts, service rules, DTOs, adapters and checklist storage logic.
 
 READY_FOR_REVIEW on `feat/vs08-preparation-center`; commit and push authorized. No VS-08 merge/deployment, extra AI service, LMS, assessment or VS-09 work started. Existing controlled-prototype limitations remain.
+
+## PO acceptance — 2026-12-06
+
+COMPLETED — PO accepts VS-08 at `1a01eb5` for the controlled hackathon prototype. Existing limitations retained. Merge and normal main push authorized; VS-09 authorized. Stop after VS-09; final UI integration, G1 and deployment require separate authorization.

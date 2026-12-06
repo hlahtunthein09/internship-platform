@@ -3,7 +3,7 @@
 **Version:** 0.3 — Approved product/stack baseline + proposed rapid technical design  
 **Date:** 2026-12-03 (Asia/Bangkok)  
 **Method:** RRAD v1.0, Hackathon Mode (simulation)  
-**Status:** PD-01 through PD-08 and TS-01 through TS-06 approved; TD-01–TD-07 approved by PO on 2026-12-05 for the controlled hackathon practice project. VS-01 through VS-07 accepted for the controlled prototype. Focused G0 integration passed on 2026-12-06; VS-07 accepted at `d5cd3cd`; VS-08 Preparation Center authorized, with a device-local localStorage readiness checklist (no device/account synchronization). See task records for actual evidence and retained limitations; no public-release approval.
+**Status:** PD-01 through PD-08 and TS-01 through TS-06 approved; TD-01–TD-07 approved by PO on 2026-12-05 for the controlled hackathon practice project. VS-01 through VS-08 accepted for the controlled prototype. Focused G0 integration passed on 2026-12-06; VS-08 accepted at `1a01eb5`; VS-09 Support Resources and Localization authorized. Stop afterward: final UI integration, G1 and deployment require separate PO authorization. Device-local checklist remains unsynchronized across devices/accounts. See task records for actual evidence and retained limitations; no public-release approval.
 **Working name:** Student Internship Platform (not final branding).
 
 This document consolidates the research conversation and explicit Product Owner decisions. It is not an implementation authorization, a university policy statement, or a claim of verified functionality. Latest explicit PO decisions override this baseline; record changes here. Preserve the full product vision separately from the hackathon delivery contract.
