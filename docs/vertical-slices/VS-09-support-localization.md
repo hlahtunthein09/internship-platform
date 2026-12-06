@@ -1,6 +1,6 @@
 # VS-09 — Support Resources and Localization
 
-Status: READY_FOR_REVIEW, 2026-12-06. PO accepts VS-08 `1a01eb5`; acceptance recorded and main fast-forwarded/normally pushed at `66b9457` (remote hash verified). VS-09 implementation, commit and feature-branch push authorized. Stop afterward: final UI integration, G1 and deployment require separate authorization.
+Status: COMPLETED — accepted controlled prototype scope, 2026-12-06. PO accepted VS-09 at `cd4d13e`. VS-01 through VS-09 are completed within the accepted prototype scope; feature implementation is frozen. Acceptance recording, merge to main and normal push are authorized. Final UI integration, G1, deployment, refactoring and additional feature development require separate PO authorization.
 
 Plan/design (inline, planning/test-first/verification skills): reuse resources table/read service with an optional support-kind classification for guideline/contact/external; no new table. `/support/resources` public directory with strict q/type filters, safe sources, checked dates and explicit unknowns. Source texts are attributed originals; functional UI uses existing EN/MY/TH cookie dictionaries. Fill missing product text in home, companies/experiences, authentication, navigation/theme, status/error/loading messages; no business-rule redesign.
 
@@ -31,3 +31,13 @@ Verification on 2026-12-06:
 | Previous feature suites / full build / G1 / deployment | NOT_RUN — outside focused VS-09 verification and stop boundary; prior accepted evidence retained |
 
 The synthetic resource fixture remains unpublished. No real student data, contact messages, policy determinations, extra services or release claims were introduced. Public source links can change; dates and explicit limits support later review. Return this branch for focused independent PO review and stop.
+
+PO acceptance / final feature checkpoint — 2026-12-06: accepted `cd4d13e` for the controlled hackathon prototype, preserving the verification limits above. No implementation changes or previous test-suite reruns are part of this acceptance checkpoint.
+
+Remaining notes for separately authorized final UI integration and G1:
+
+- Remove the starter raw authentication claims display.
+- Constrain authentication confirmation redirects and sanitize provider errors.
+- Verify rendered interactions, responsive layouts and multilingual wording.
+
+These notes are deferred work, not completed fixes or authorization to begin integration/G1. Feature implementation is frozen; stop after recording acceptance, merging/pushing main and verifying the final Git checkpoint.

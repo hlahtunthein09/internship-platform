@@ -5,9 +5,9 @@
 **Repository:** `hlahtunthein09/internship-platform`  
 **Workspace:** `D:\Hackathon\internship_platform`  
 **Readiness:** CONDITIONAL GO for feature development; not a production-release approval.  
-**Original first slice (historical):** VS-01, now COMPLETED. Current active slice: VS-09 READY_FOR_REVIEW; VS-01–08 accepted, focused G0 PASS for the controlled prototype.
+**Original first slice (historical):** VS-01, now COMPLETED. VS-01–09 COMPLETED within the accepted controlled prototype scope; no active feature. Feature implementation FROZEN; focused G0 PASS retained.
 
-Follow AGENTS.md for the implementation cycle and authorized autonomy. PROJECT.md is the product specification and the registry tracks current progress. Read relevant active-feature sections only; historical reports are references. PO accepted VS-08 at `1a01eb5`; acceptance and main push are recorded at `66b9457`. VS-09 implementation, commit and feature-branch push are authorized. Stop after VS-09: final UI integration, G1 and deployment require separate PO authorization. The device-local checklist remains unsynchronized across devices/accounts.
+Follow AGENTS.md for the implementation cycle and authorized autonomy. PROJECT.md is the product specification and the registry tracks current progress. Read relevant active-feature sections only; historical reports are references. PO accepted VS-09 at `cd4d13e` on 2026-12-06 and authorized acceptance recording, merge to main and normal push. Stop at the final feature checkpoint. UI integration, G1, deployment, refactoring and additional feature development require separate PO authorization. The device-local checklist remains unsynchronized across devices/accounts. Preserve the [deferred integration notes](docs/vertical-slices/index.md#frozen-feature-checkpoint--2026-12-06): remove raw authentication claims display, constrain confirmation redirects/sanitize provider errors, and verify rendered interactions, responsive layouts and multilingual wording.
 
 ## 1. Source of truth and starting evidence
 

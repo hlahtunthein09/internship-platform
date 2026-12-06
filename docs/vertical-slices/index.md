@@ -1,6 +1,6 @@
 # Vertical Slice Task Registry
 
-**Status:** VS-01–08 COMPLETED — controlled prototype; G0 PASS — focused core integration; VS-09 READY_FOR_REVIEW; stopped before final UI integration/G1/deployment
+**Status:** VS-01–09 COMPLETED — accepted controlled prototype scope; G0 PASS — focused core integration; feature implementation FROZEN; no active feature
 **Updated:** 2026-12-06
 **Owner rule:** one active task at a time; an unresolved blocked or review-pending task still occupies the active slot unless the PO explicitly defers it.
 
@@ -17,8 +17,14 @@
 | VS-06 | Internship Support Center | P1 | COMPLETED — controlled prototype | [VS-06-support-center.md](VS-06-support-center.md) | `14e45c3` correction; `302a40c` accepted main | PO accepted including F-01 at `14e45c3`; existing prototype limitations retained |
 | VS-07 | Company Suggestions | P1 | COMPLETED — controlled prototype | [VS-07-company-suggestions.md](VS-07-company-suggestions.md) | `d5cd3cd` implementation; `8a666d6` accepted main | PO accepted at `d5cd3cd`; existing prototype limitations retained |
 | VS-08 | Preparation Center | P2 | COMPLETED — controlled prototype | [VS-08-preparation-center.md](VS-08-preparation-center.md) | `1a01eb5` implementation; `66b9457` accepted main | PO accepted; existing prototype limitations retained |
-| VS-09 | Support Resources and Localization | P2 | READY_FOR_REVIEW | [VS-09-support-localization.md](VS-09-support-localization.md) | Review branch `feat/vs09-support-localization`; baseline `66b9457` | Focused checks PASS; browser interaction/layout NOT_RUN; PO independent review pending |
+| VS-09 | Support Resources and Localization | P2 | COMPLETED — controlled prototype | [VS-09-support-localization.md](VS-09-support-localization.md) | `cd4d13e` accepted implementation | PO accepted; recorded verification limits and deferred integration notes retained |
 | G1 | Final Demo and Release Gate | Required | PLANNED | *(create record when task starts)* | — | — |
+
+## Frozen feature checkpoint — 2026-12-06
+
+PO accepted VS-09 at `cd4d13e`; VS-01 through VS-09 are completed within the accepted controlled prototype scope. Prior limitations and historical evidence remain in their task records. No public-release approval is implied.
+
+Preserve for final UI integration and G1: remove the starter raw authentication claims display; constrain authentication confirmation redirects and sanitize provider errors; verify rendered interactions, responsive layouts and multilingual wording. These are pending notes, not implemented changes. Do not begin UI integration, G1, deployment, refactoring or additional feature development without separate PO authorization.
 
 ## Supported statuses
 
