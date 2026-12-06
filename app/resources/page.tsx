@@ -1,131 +1,37 @@
+import Link from "next/link";
+import { Suspense } from "react";
+import { getTranslations } from "next-intl/server";
+import { Search } from "lucide-react";
 import { listResources } from "@/lib/features/discovery/service.server";
 import { resourceSearchSchema } from "@/lib/features/discovery/schemas";
 import { ResourceCard } from "@/components/discovery/resource-card";
-import { getTranslations } from "next-intl/server";
-import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Suspense } from "react";
+import { Card } from "@/components/ui/card";
 
-interface ResourcesPageProps {
-  searchParams: Promise<{ q?: string; category?: string }>;
-}
-
+interface ResourcesPageProps { searchParams: Promise<{ q?: string; category?: string }> }
 async function ResourcesContent({ searchParams }: ResourcesPageProps) {
   const params = await searchParams;
-  const t = await getTranslations("resources");
-
+  const t = await getTranslations("resources"), ui = await getTranslations("studentScreens");
   const parsed = resourceSearchSchema.safeParse(params);
   const filters = parsed.success ? parsed.data : {};
-
-  let items: Awaited<ReturnType<typeof listResources>>["items"] = [];
-  let total = 0;
-  let hasError = false;
-
-  try {
-    const result = await listResources(filters);
-    items = result.items;
-    total = result.total;
-  } catch {
-    hasError = true;
-  }
-
-  const categories = [
-    { value: "", label: t("allCategories") },
-    { value: "job-board", label: t("categories.job-board") },
-    { value: "preparation", label: t("categories.preparation") },
-    { value: "guide", label: t("categories.guide") },
-    { value: "networking", label: t("categories.networking") },
-  ];
-
-  return (
-    <>
-      <main className="shell-page flex-1 w-full">
-        <div className="mb-8">
-          <h1 className="text-2xl font-bold text-foreground">{t("title")}</h1>
-          <p className="mt-2 text-muted-foreground">{t("subtitle")}</p>
-        </div>
-
-        <form
-          method="GET"
-          action="/resources"
-          className="flex flex-col sm:flex-row gap-3 mb-8"
-        >
-          <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input
-              type="text"
-              name="q"
-              aria-label={t("search")}
-              placeholder={t("searchPlaceholder")}
-              defaultValue={filters.q ?? ""}
-              maxLength={100}
-              className="pl-9"
-            />
-          </div>
-          <select
-            name="category"
-            aria-label={t("allCategories")}
-            defaultValue={filters.category ?? ""}
-            className="h-11 rounded-input border border-input bg-background px-3 text-sm"
-          >
-            {categories.map((c) => (
-              <option key={c.value} value={c.value}>
-                {c.label}
-              </option>
-            ))}
-          </select>
-          <Button type="submit" variant="default">
-            {t("search")}
-          </Button>
-        </form>
-
-        {hasError ? (
-          <div className="text-center py-12">
-            <p className="text-muted-foreground">{t("error")}</p>
-          </div>
-        ) : items.length === 0 ? (
-          <div className="text-center py-12">
-            <p className="text-muted-foreground">{t("empty")}</p>
-          </div>
-        ) : (
-          <>
-            <p className="text-sm text-muted-foreground mb-4">
-              {t("resultsCount", { count: total })}
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {items.map((resource) => (
-                <ResourceCard key={resource.id} resource={resource} />
-              ))}
-            </div>
-          </>
-        )}
-      </main>
-      <footer className="border-t border-border py-6">
-        <div className="max-w-5xl mx-auto px-4 text-center">
-          <p className="text-xs text-muted-foreground">
-            {t("disclaimer")}
-          </p>
-        </div>
-      </footer>
-    </>
-  );
+  let items: Awaited<ReturnType<typeof listResources>>["items"] = [], total = 0, hasError = false;
+  try { const result = await listResources(filters); items = result.items; total = result.total; } catch { hasError = true; }
+  const categories = [{ value: "", label: t("allCategories") }, ...["job-board", "preparation", "guide", "networking"].map(value => ({ value, label: t(`categories.${value}`) }))];
+  return <main className="shell-page student-list">
+    <Card className="student-page-header">
+      <div><h1>{t("title")}</h1><p className="mt-1">{t("subtitle")}</p></div>
+      <nav className="student-tabs" aria-label={ui("discoveryNavigation")}><Link href="/resources" aria-current="page">{ui("resourcesBrowse")}</Link><Link href="/opportunities">{ui("communityBrowse")}</Link></nav>
+      <form method="GET" action="/resources" className="student-search">
+        <label className="relative"><span className="sr-only">{t("search")}</span><Search aria-hidden="true" className="absolute left-3 top-3 size-5 text-muted-foreground" /><Input type="text" name="q" placeholder={t("searchPlaceholder")} defaultValue={filters.q ?? ""} maxLength={100} className="pl-10" /></label>
+        <select name="category" aria-label={t("allCategories")} defaultValue={filters.category ?? ""} className="h-11 rounded-input border border-input bg-background px-3 text-sm">{categories.map(category => <option key={category.value} value={category.value}>{category.label}</option>)}</select>
+        <Button type="submit">{t("search")}</Button>
+      </form>
+    </Card>
+    {hasError ? <p role="alert" className="student-status">{t("error")}</p> : items.length === 0 ? <p className="student-status">{t("empty")}</p> : <><p className="student-meta">{t("resultsCount", { count: total })}</p><div className="student-list">{items.map(resource => <ResourceCard key={resource.id} resource={resource} />)}</div></>}
+    <footer className="border-t py-6 text-center text-xs text-muted-foreground">{t("disclaimer")}</footer>
+  </main>;
 }
-
-function ResourcesFallback() {
-  return (
-    <div className="min-h-screen flex flex-col items-center justify-center">
-      <div className="h-8 w-64 bg-muted rounded animate-pulse" />
-    </div>
-  );
-}
-
-export default function ResourcesPage({ searchParams }: ResourcesPageProps) {
-  return (
-    <div className="min-h-screen flex flex-col">
-      <Suspense fallback={<ResourcesFallback />}>
-        <ResourcesContent searchParams={searchParams} />
-      </Suspense>
-    </div>
-  );
+export default function ResourcesPage(props: ResourcesPageProps) {
+  return <Suspense fallback={<p role="status" aria-busy="true">…</p>}><ResourcesContent {...props} /></Suspense>;
 }

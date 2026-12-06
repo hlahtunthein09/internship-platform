@@ -1,4 +1,6 @@
 "use client";
+import Image from "next/image";
+import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
@@ -8,6 +10,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { submitContribution, ContributionApiError } from "@/lib/features/contributions/client";
 import type { SubmissionInput } from "@/lib/features/contributions/schemas";
+import "@/components/student-screens/company-screens.css";
 
 export function ContributionForm({ companyId }: { companyId: string }) {
   const t = useTranslations("contributions");
@@ -30,17 +33,27 @@ export function ContributionForm({ companyId }: { companyId: string }) {
       setMessage(error instanceof ContributionApiError && t.has(`errors.${error.code}`) ? t(`errors.${error.code}`) : t("uncertain"));
     } finally { setBusy(false); }
   }
-  return <div className="space-y-5">
-    <p>{t("notice")}</p>
-    {!submitted && <form onSubmit={submit} className="space-y-4">
-      <label className="block">{t("body")} <Textarea name="body" required maxLength={2000} rows={8} className="block w-full" /></label>
-      <label className="block">{t("language")} <select name="language" defaultValue="en" className="ml-2 h-11 rounded-input border border-input bg-background px-3 text-sm">{["en", "my", "th", "unknown"].map(code => <option key={code} value={code}>{t(`languages.${code}`)}</option>)}</select></label>
-      <label className="block">{t("period")} <Input name="period" maxLength={40} placeholder="2026" /></label>
-      <label className="block"><input type="checkbox" checked={anonymous} onChange={event => setAnonymous(event.target.checked)} /> {t("anonymous")}</label>
-      {!anonymous && <label className="block">{t("displayName")} <Input name="displayName" required maxLength={100} /><span className="block text-sm">{t("nameNotice")}</span></label>}
-      <Button disabled={busy}>{t(busy ? "submitting" : "submit")}</Button>
-    </form>}
-    {message && <p role="status">{message}</p>}
-    <Link className="underline" href="/my/experiences">{t("myTitle")}</Link>
+  return <div className="student-detail-grid contribution-layout">
+    <div className="contribution-main">
+      {!submitted && <form onSubmit={submit} className="contribution-form" aria-describedby="contribution-safety-notice">
+        <Card className="student-section contribution-section">
+          <label className="contribution-field"><span className="contribution-field-heading">{t("body")}</span><Textarea name="body" required maxLength={2000} rows={8} /></label>
+          <div className="contribution-fields-row">
+            <label className="contribution-field">{t("language")}<select name="language" defaultValue="en">{["en", "my", "th", "unknown"].map(code => <option key={code} value={code}>{t(`languages.${code}`)}</option>)}</select></label>
+            <label className="contribution-field">{t("period")}<Input name="period" maxLength={40} placeholder="2026" /></label>
+          </div>
+        </Card>
+        <Card className="student-section contribution-section">
+          <label className="contribution-privacy-choice"><input type="checkbox" checked={anonymous} onChange={event => setAnonymous(event.target.checked)} /><span>{t("anonymous")}</span></label>
+          {!anonymous && <label className="contribution-field">{t("displayName")}<Input name="displayName" required maxLength={100} /><span className="contribution-help">{t("nameNotice")}</span></label>}
+          <div className="contribution-actions"><Button disabled={busy}>{t(busy ? "submitting" : "submit")}</Button></div>
+        </Card>
+      </form>}
+      {message && <Card className="student-section contribution-feedback"><p role="status">{message}</p></Card>}
+      <Button asChild variant="outline"><Link href="/my/experiences">{t("myTitle")}</Link></Button>
+    </div>
+    <aside className="contribution-guidance">
+      <Card className="contribution-privacy-panel"><Image src="/design/ui03/company-privacy.svg" width={20} height={20} alt="" /><p id="contribution-safety-notice">{t("notice")}</p></Card>
+    </aside>
   </div>;
 }

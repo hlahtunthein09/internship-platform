@@ -1,50 +1,16 @@
 import type { ResourceDto } from "@/lib/features/discovery/dto";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ExternalLink } from "lucide-react";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { ExternalLink, BookOpen, BriefcaseBusiness, FileText, Users } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-
-interface ResourceCardProps {
-  resource: ResourceDto;
-}
-
-export async function ResourceCard({ resource }: ResourceCardProps) {
+const categoryIcons = { "job-board": BriefcaseBusiness, preparation: BookOpen, guide: FileText, networking: Users };
+export async function ResourceCard({ resource }: { resource: ResourceDto }) {
   const t = await getTranslations("resources");
-
-  const categoryLabel = t(
-    `categories.${resource.category}` as Parameters<typeof t>[0],
-  );
-
-  return (
-    <Card className="h-full flex flex-col">
-      <CardHeader className="pb-3">
-        <div className="flex items-start justify-between gap-2">
-          <CardTitle className="text-base leading-snug">{resource.title}</CardTitle>
-          <Badge variant="secondary" className="shrink-0 text-xs">
-            {categoryLabel}
-          </Badge>
-        </div>
-      </CardHeader>
-      <CardContent className="flex-1 flex flex-col gap-4">
-        <p className="text-sm text-muted-foreground leading-relaxed">
-          {resource.description}
-        </p>
-        <div className="mt-auto flex items-center justify-between gap-2">
-            <span className="text-xs text-muted-foreground">
-              {t("checkedDate")}:{" "}
-              {resource.sourceCheckedAt ? new Date(resource.sourceCheckedAt).toISOString().slice(0, 10) : t("unknown")}
-            </span>
-          <a
-            href={resource.sourceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
-          >
-            {t("sourceLink")}
-            <ExternalLink className="h-3.5 w-3.5" />
-          </a>
-        </div>
-      </CardContent>
-    </Card>
-  );
+  const Icon = categoryIcons[resource.category];
+  return <article><Card className="student-list-card">
+    <div className="student-list-identity"><span className="student-icon-tile"><Icon size={24} aria-hidden="true" /></span><div><h2>{resource.title}</h2><Badge variant="secondary" className="mt-2">{t(`categories.${resource.category}`)}</Badge></div></div>
+    <p className="student-card-description">{resource.description}</p>
+    <div className="student-list-footer"><span className="student-meta">{t("checkedDate")}: {resource.sourceCheckedAt ? new Date(resource.sourceCheckedAt).toISOString().slice(0, 10) : t("unknown")}</span><Button asChild><a href={resource.sourceUrl} target="_blank" rel="noopener noreferrer">{t("sourceLink")}<ExternalLink aria-hidden="true" /></a></Button></div>
+  </Card></article>;
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import { useLocale, useTranslations } from "next-intl";
 import { requestTranslation, TranslationApiError } from "@/lib/features/translation/client";
 import type { TargetLanguage, TranslationResult } from "@/lib/features/translation/contracts";
@@ -24,15 +25,15 @@ export function ExperienceTranslation({ contentId, originalText, originalLanguag
       setError(error instanceof TranslationApiError && t.has(`errors.${error.code}`) ? t(`errors.${error.code}`) : t("errors.UNAVAILABLE"));
     } finally { setBusy(false); }
   }
-  return <div className="space-y-3">
+  return <div className="experience-translation">
     <p lang={original ? originalLanguage === "unknown" ? undefined : originalLanguage : result?.targetLanguage}
-      className="whitespace-pre-wrap break-words leading-relaxed">{original ? originalText : result?.text}</p>
-    <div className="flex flex-wrap gap-3 items-center">
-      <label>{t("target")} <select className="border rounded p-1" value={target} disabled={busy} onChange={event => {
+      className="experience-body">{original ? originalText : result?.text}</p>
+    <div className="experience-translation-controls">
+      <label>{t("target")} <select className="experience-target" value={target} disabled={busy} onChange={event => {
         setTarget(event.target.value as TargetLanguage); setOriginal(true); setResult(null); setError("");
       }}>{["en", "my", "th"].map(code => <option key={code} value={code}>{t(`languages.${code}`)}</option>)}</select></label>
-      <button className="border rounded px-3 py-1" disabled={busy} onClick={() => void translate()}>{t(busy ? "translating" : "translate")}</button>
-      {result && !result.isOriginal && <button className="underline" onClick={() => setOriginal(value => !value)}>{t(original ? "showTranslation" : "showOriginal")}</button>}
+      <Button type="button" variant="secondary" disabled={busy} onClick={() => void translate()}>{t(busy ? "translating" : "translate")}</Button>
+      {result && !result.isOriginal && <Button type="button" variant="link" onClick={() => setOriginal(value => !value)}>{t(original ? "showTranslation" : "showOriginal")}</Button>}
     </div>
     {result && !result.isOriginal && !original && <p className="text-sm text-muted-foreground">{t("label")} {t("disclaimer")}</p>}
     {result?.isOriginal && <p role="status">{t("sameLanguage")}</p>}

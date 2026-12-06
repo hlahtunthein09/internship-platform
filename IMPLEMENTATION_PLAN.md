@@ -172,3 +172,7 @@ The following original prompt is preserved for history. VS-01 is completed. Its 
 ## UI integration authorization — 2026-12-06
 
 PO selected InternConnect 3D Minimal and approved UI-01 mapping. UI-02 alone is authorized against accepted feature baseline `8650e02bbf5ab4cae96255207974c4bce4ebe707`: shared tokens/primitives, branding, responsive shell, existing navigation/auth/locales and accessibility. [UI-02 task record](docs/vertical-slices/UI-02-shared-foundation.md) contains the concise mapping, exclusions and focused evidence. Return UI-02 for review before any later UI slice. UI-03, G1, commit/push and deployment remain unauthorized. Accepted business/database behavior stays frozen.
+
+## UI-03 authorization and review checkpoint — 2026-12-06
+
+PO accepted UI-02 at `59c1754`; acceptance `4d0762b` was merged/pushed to main without force. UI-03 Main Student Screens is authorized and implemented on feat/ui03-main-student-screens; see [execution record](docs/vertical-slices/UI-03-main-student-screens.md). Scope is standalone landing, discovery/opportunity lists and public opportunity detail, companies/approved experiences/translation and existing contribution form. Focused TypeScript/lint/HTTP checks passed; manual visual interaction limits are retained. Commit/push for independent review authorized; no UI-04, G1, deployment or UI-03 merge.

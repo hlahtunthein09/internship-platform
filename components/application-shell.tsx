@@ -23,6 +23,7 @@ export function ApplicationShell({ children, controls, items, labels }: {
   labels: { toggle: string; navigation: string; skip: string; share: string; shareHint: string };
 }) {
   const pathname = usePathname();
+  const landing = pathname === "/";
   const mobile = useSyncExternalStore(subscribe, isMobile, () => false);
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -31,15 +32,15 @@ export function ApplicationShell({ children, controls, items, labels }: {
   const activeHref = items.filter(item => item.href === "/" ? pathname === "/" : pathname === item.href || pathname.startsWith(`${item.href}/`)).sort((a, b) => b.href.length - a.href.length)[0]?.href;
 
   return (
-    <div className="application-shell" data-collapsed={collapsed} data-mobile-open={mobileOpen} onKeyDown={event => {
+    <div className={landing ? "application-shell application-shell-landing" : "application-shell"} data-collapsed={collapsed} data-mobile-open={mobileOpen} onKeyDown={event => {
       if (event.key === "Escape" && mobileOpen) { setMobileOpen(false); toggle.current?.focus(); }
     }}>
       <a href="#application-content" className="skip-link">{labels.skip}</a>
       <header className="shell-header">
         <div className="shell-header-inner">
-          <Button ref={toggle} type="button" variant="ghost" size="icon" aria-label={labels.toggle} aria-expanded={expanded} aria-controls="application-sidebar" onClick={() => mobile ? setMobileOpen(value => !value) : setCollapsed(value => !value)}>
+          {!landing && <Button ref={toggle} type="button" variant="ghost" size="icon" aria-label={labels.toggle} aria-expanded={expanded} aria-controls="application-sidebar" onClick={() => mobile ? setMobileOpen(value => !value) : setCollapsed(value => !value)}>
             {expanded ? <PanelLeftClose aria-hidden="true" /> : <PanelLeftOpen aria-hidden="true" />}
-          </Button>
+          </Button>}
           <Link href="/" className="shell-brand" aria-label="InternConnect">
             <span className="brand-mark"><Image src="/brand/internconnect-mark.svg" width={20} height={20} alt="" priority /></span>
             <span>InternConnect</span>
@@ -48,7 +49,7 @@ export function ApplicationShell({ children, controls, items, labels }: {
         </div>
       </header>
       <div className="shell-body">
-        <aside id="application-sidebar" className="shell-sidebar">
+        {!landing && <aside id="application-sidebar" className="shell-sidebar">
           <nav aria-label={labels.navigation} className="shell-navigation">
             {items.map(item => {
               const Icon = icons[item.icon as keyof typeof icons];
@@ -59,7 +60,7 @@ export function ApplicationShell({ children, controls, items, labels }: {
             <p>{labels.shareHint}</p>
             <Button asChild size="sm"><Link href="/companies" onClick={() => setMobileOpen(false)}><SquarePen aria-hidden="true" />{labels.share}</Link></Button>
           </div>
-        </aside>
+        </aside>}
         <div id="application-content" className="shell-content" tabIndex={-1}>{children}</div>
       </div>
     </div>

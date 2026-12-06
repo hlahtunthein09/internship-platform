@@ -1,10 +1,13 @@
+import Image from "next/image";
 import Link from "next/link";
+import { MapPin, Search, ArrowUpRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { listCompanies } from "@/lib/features/companies/service.server";
 import { companySearchSchema } from "@/lib/features/companies/schemas";
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import "@/components/student-screens/company-screens.css";
 
 export default async function CompaniesPage({ searchParams }: {
   searchParams: Promise<{ q?: string | string[] }>;
@@ -17,33 +20,40 @@ export default async function CompaniesPage({ searchParams }: {
   }
 
   return (
-    <>
-      <h1 className="text-2xl font-bold">{t("title")}</h1>
-      <p className="mt-2 mb-6 text-muted-foreground">{t("notice")}</p>
-      <form action="/companies" method="GET" className="flex gap-3 mb-8">
-        <label className="flex-1">
-          <span className="sr-only">{t("search")}</span>
-          <Input name="q" maxLength={100} placeholder={t("search")} defaultValue={parsed.success ? parsed.data.q ?? "" : ""} />
-        </label>
-        <Button type="submit">{t("search")}</Button>
-      </form>
-      {!parsed.success ? <p role="alert">{t("invalid")}</p>
-        : !result ? <p role="alert">{t("unavailable")}</p>
-        : result.items.length === 0 ? <p>{t("empty")}</p>
+    <div className="company-screen">
+      <Card className="student-page-header company-page-header">
+        <span className="student-icon-tile" aria-hidden="true"><Image src="/design/ui03/company-building.svg" width={28} height={28} alt="" /></span>
+        <div><h1>{t("title")}</h1><p>{t("notice")}</p></div>
+      </Card>
+      <Card className="company-search-panel">
+        <form action="/companies" method="GET" className="company-search-form">
+          <label className="company-search-field">
+            <span className="sr-only">{t("search")}</span>
+            <Search size={18} aria-hidden="true" />
+            <Input name="q" maxLength={100} placeholder={t("search")} defaultValue={parsed.success ? parsed.data.q ?? "" : ""} />
+          </label>
+          <Button type="submit">{t("search")}</Button>
+        </form>
+      </Card>
+      {!parsed.success ? <Card className="student-section" role="alert">{t("invalid")}</Card>
+        : !result ? <Card className="student-section" role="alert">{t("unavailable")}</Card>
+        : result.items.length === 0 ? <Card className="student-section">{t("empty")}</Card>
         : <>
-          <p className="text-sm text-muted-foreground mb-4">{t("count", { count: result.total, shown: result.items.length })}</p>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <p className="company-result-count">{t("count", { count: result.total, shown: result.items.length })}</p>
+          <div className="company-directory-grid">
             {result.items.map(company => (
-              <Card key={company.id}>
+              <Card key={company.id} className="company-directory-card">
                 <CardHeader>
-                  <h2 className="font-semibold"><Link className="underline underline-offset-4" href={`/companies/${company.id}`}>{company.name}</Link></h2>
-                  <p className="text-sm text-muted-foreground">{company.industry} · {company.location}</p>
+                  <div className="company-card-identity"><span className="company-small-icon" aria-hidden="true"><Image src="/design/ui03/company-building.svg" width={28} height={28} alt="" /></span>
+                    <div><h2><Link href={`/companies/${company.id}`}>{company.name}<ArrowUpRight size={17} aria-hidden="true" /></Link></h2><p>{company.industry}</p></div>
+                  </div>
+                  <p className="company-location"><MapPin size={14} aria-hidden="true" />{company.location}</p>
                 </CardHeader>
-                <CardContent><p className="text-sm leading-relaxed">{company.summary}</p></CardContent>
+                <CardContent><p className="company-summary">{company.summary}</p></CardContent>
               </Card>
             ))}
           </div>
         </>}
-    </>
+    </div>
   );
 }

@@ -4,11 +4,13 @@
 **Date:** 2026-12-03 (Asia/Bangkok)  
 **Method:** RRAD v1.0, Hackathon Mode (simulation)  
 **Status:** PD-01 through PD-08 and TS-01 through TS-06 approved; TD-01–TD-07 approved by PO on 2026-12-05 for the controlled hackathon practice project. VS-01 through VS-09 accepted and completed within the controlled prototype scope; VS-09 accepted at `cd4d13e` on 2026-12-06. Feature implementation is frozen. Focused G0 integration passed on 2026-12-06. UI integration, G1, deployment, refactoring and additional feature development require separate PO authorization. Device-local checklist remains unsynchronized across devices/accounts. See task records for actual evidence and retained limitations; no public-release approval.
-**Working name:** Student Internship Platform (not final branding).
+**Working name:** InternConnect — PO-selected 3D Minimal design; UI-02 accepted at `59c1754` on 2026-12-06.
 
 This document consolidates the research conversation and explicit Product Owner decisions. It is not an implementation authorization, a university policy statement, or a claim of verified functionality. Latest explicit PO decisions override this baseline; record changes here. Preserve the full product vision separately from the hackathon delivery contract.
 
 **Deferred integration/G1 notes (PO, 2026-12-06):** Remove the starter raw authentication claims display; constrain authentication confirmation redirects and sanitize provider errors; verify rendered interactions, responsive layouts and multilingual wording. Preserve these pending items in the [task registry](docs/vertical-slices/index.md#frozen-feature-checkpoint--2026-12-06); this checkpoint does not authorize their implementation.
+
+**Latest UI authorization (PO, 2026-12-06):** UI-02 accepted and merged to main; UI-03 Main Student Screens authorized for implementation and feature-branch commit/push for independent review. Accepted backend/database behavior remains frozen; public opportunity detail must reuse existing visibility/DTO boundaries. UI-04, G1 and deployment are not authorized. See [UI-03 record](docs/vertical-slices/UI-03-main-student-screens.md).
 
 ## A. Event / constraints
 

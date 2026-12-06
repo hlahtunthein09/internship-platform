@@ -31,6 +31,15 @@ export async function listOpportunities(input: unknown = {}) {
   if (error) throw new ContributionError("UNAVAILABLE");
   return (data ?? []).map(row => toPublicOpportunity(row));
 }
+export async function getOpportunity(input: unknown) {
+  const id = parse(z.uuid(), input);
+  await connection();
+  // The same view and projection as the list: approved and no unpublished parent.
+  const { data, error } = await createPrivilegedClient().from("public_opportunities")
+    .select(PUBLIC_COLUMNS).eq("id", id).maybeSingle();
+  if (error) throw new ContributionError("UNAVAILABLE");
+  return data ? toPublicOpportunity(data) : null;
+}
 export async function submitOpportunity(input: unknown) {
   const actor = await requireActor();
   const value = parse(opportunityInput, input);

@@ -1,9 +1,12 @@
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { redirect, notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { requireActor, ContributionError } from "@/lib/features/contributions/service.server";
 import { getCompany } from "@/lib/features/companies/service.server";
 import { ContributionForm } from "@/components/contributions/contribution-form";
+import { Card } from "@/components/ui/card";
+import "@/components/student-screens/company-screens.css";
 
 export default async function ContributePage({ params }: { params: Promise<{ id: string }> }) {
   const t = await getTranslations("contributions");
@@ -15,5 +18,5 @@ export default async function ContributePage({ params }: { params: Promise<{ id:
   let result;
   try { result = await getCompany(id); } catch { return <p>{t("unavailable")}</p>; }
   if (!result) notFound();
-  return <><Link href={`/companies/${id}`} className="underline">{t("back")}</Link><h1 className="text-2xl font-bold my-5">{t("shareTitle", { company: result.company.name })}</h1><ContributionForm companyId={id} /></>;
+  return <div className="company-screen"><Link href={`/companies/${id}`} className="company-back"><ArrowLeft size={16} aria-hidden="true" />{t("back")}</Link><Card className="student-page-header contribution-page-header"><h1>{t("shareTitle", { company: result.company.name })}</h1></Card><ContributionForm companyId={id} /></div>;
 }
