@@ -7,7 +7,8 @@
     "logout": "Sign Out",
     "brand": "Internship Platform",
     "myExperiences": "My experiences",
-    "opportunities": "Community opportunities"
+    "opportunities": "Community opportunities",
+    "support": "Internship Support Center"
   },
   "home": {
     "title": "Find Your Next Internship Step",
@@ -156,6 +157,72 @@
     "freshnessStates": {
       "unknown": "Freshness unknown",
       "community-reported": "Check date reported by contributor"
+    }
+  },
+  "support": {
+    "title": "Internship Support Center",
+    "ask": "Ask a question",
+    "titleField": "Question title",
+    "body": "Your contribution",
+    "language": "Original language",
+    "unknown": "Unknown",
+    "anonymousChoice": "Publish anonymously",
+    "displayName": "Public display name",
+    "anonymous": "Anonymous contributor",
+    "community": "Community reported",
+    "reply": "Post a reply",
+    "replies": "Replies",
+    "working": "Working…",
+    "published": "Published. Your contribution is visible and may be moderated after publication.",
+    "notice": "Peer discussion only. No guarantee of university intervention or official academic, legal or emergency assistance.",
+    "contributionNotice": "Posts publish immediately and may be hidden after review. Do not share harassment, identifying or confidential third-party information. Public anonymity does not hide your identity from authorized administrators; your story may identify you.",
+    "translationUnavailable": "Translation is unavailable for support discussions and replies.",
+    "feedBound": "Showing up to 50 latest discussions.",
+    "replyBound": "Showing up to 100 latest visible replies, newest first.",
+    "empty": "No discussions yet.",
+    "emptyReplies": "No visible replies yet.",
+    "report": "Report content",
+    "reportNotice": "Sign in to report. Reporter identity is private. Authorized admins can review report details; avoid unnecessary personal information.",
+    "reason": "Reason",
+    "details": "Details (optional)",
+    "sendReport": "Send report",
+    "reportSent": "Report received. View its status in My reports.",
+    "myReports": "My reports",
+    "adminTitle": "Report review",
+    "adminNotice": "Review content and context. Negative feedback alone is not grounds for hiding. Hide removes public visibility; hiding a discussion also suppresses its replies.",
+    "status": "Status",
+    "refresh": "Refresh",
+    "reportBound": "Showing up to 50 reports in this view.",
+    "emptyReports": "No reports in this view.",
+    "targetUnavailable": "Target unavailable.",
+    "viewContent": "View content",
+    "hide": "Hide content and resolve",
+    "dismiss": "Dismiss report",
+    "uncertain": "The write outcome is uncertain. Check the feed or My reports before submitting again.",
+    "reasons": {
+      "harassment": "Harassment",
+      "privacy": "Privacy or confidential information",
+      "unsafe": "Unsafe content",
+      "spam": "Spam",
+      "other": "Other"
+    },
+    "statuses": {
+      "open": "Open",
+      "dismissed": "Dismissed",
+      "hidden": "Content hidden"
+    },
+    "targets": {
+      "discussion": "Discussion",
+      "reply": "Reply",
+      "opportunity": "Opportunity"
+    },
+    "errors": {
+      "INVALID_INPUT": "Check the submitted fields.",
+      "UNAUTHENTICATED": "Please sign in to contribute or report.",
+      "FORBIDDEN": "Access denied.",
+      "NOT_FOUND": "This content is unavailable.",
+      "CONFLICT": "An open report already exists, or the decision is stale. Refresh before continuing.",
+      "UNAVAILABLE": "Unable to confirm the request. Check the feed or My reports before trying again."
     }
   }
 }

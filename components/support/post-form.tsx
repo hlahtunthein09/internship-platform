@@ -1,0 +1,32 @@
+"use client";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { askQuestion, addReply, SupportApiError } from "@/lib/features/support/client";
+
+export function PostForm({ discussionId }: { discussionId?: string }) {
+  const t = useTranslations("support"), router = useRouter();
+  const [anonymous, setAnonymous] = useState(true), [busy, setBusy] = useState(false), [done, setDone] = useState(false), [uncertain, setUncertain] = useState(false), [message, setMessage] = useState("");
+  async function submit(event: React.SubmitEvent<HTMLFormElement>) {
+    event.preventDefault(); const form = new FormData(event.currentTarget); setBusy(true); setMessage("");
+    const value = { body: String(form.get("body")), originalLanguage: String(form.get("language")) as "en" | "my" | "th" | "unknown", isAnonymous: anonymous,
+      ...(!anonymous ? { displayName: String(form.get("displayName")) } : {}) };
+    try {
+      const result = discussionId ? await addReply(discussionId, value) : await askQuestion({ ...value, title: String(form.get("title")) });
+      setDone(true); setMessage(t("published"));
+      if (!discussionId) router.push(`/support/${result.id}`);
+      router.refresh();
+    } catch (error) {
+      const code = error instanceof SupportApiError ? error.code : "UNAVAILABLE";
+      setUncertain(code === "UNAVAILABLE"); setMessage(t(`errors.${code}`));
+    } finally { setBusy(false); }
+  }
+  return <div className="space-y-3"><p>{t("contributionNotice")}</p>{!done && <form onSubmit={submit}><fieldset disabled={busy || uncertain} className="space-y-3">
+    {!discussionId && <label className="block">{t("titleField")}<input name="title" required maxLength={200} className="block border rounded p-2 w-full" /></label>}
+    <label className="block">{t("body")}<textarea name="body" required maxLength={2000} rows={5} className="block border rounded p-2 w-full" /></label>
+    <label className="block">{t("language")} <select name="language" defaultValue="unknown" className="border p-2"><option value="unknown">{t("unknown")}</option><option value="en">English</option><option value="my">မြန်မာ</option><option value="th">ไทย</option></select></label>
+    <label className="block"><input type="checkbox" checked={anonymous} onChange={e => setAnonymous(e.target.checked)} /> {t("anonymousChoice")}</label>
+    {!anonymous && <label className="block">{t("displayName")}<input name="displayName" required maxLength={100} className="block border rounded p-2" /></label>}
+    <button className="border rounded px-4 py-2">{busy ? t("working") : discussionId ? t("reply") : t("ask")}</button>
+  </fieldset></form>}{message && <p role="status">{message}</p>}{uncertain && <p>{t("uncertain")}</p>}</div>;
+}

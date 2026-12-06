@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { ReportControl } from "@/components/reports/report-control";
 import { useTranslations } from "next-intl";
 import type { PublicOpportunity } from "@/lib/features/opportunities/dto";
 
@@ -15,5 +16,6 @@ export function OpportunityCard({ item }: { item: PublicOpportunity }) {
     <p className="text-sm">{t("sourceNotice")}</p>
     {item.sourceUrl && <p><a href={item.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">{t("originalSource")}</a></p>}
     {item.companyId && <p><Link href={`/companies/${item.companyId}`} className="underline">{t("company")}</Link></p>}
+    <ReportControl targetType="opportunity" targetId={item.id} />
   </article>;
 }

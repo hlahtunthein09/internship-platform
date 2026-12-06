@@ -49,7 +49,7 @@ export async function updateSession(request: NextRequest) {
 
   // Public routes accessible without authentication.
   // Guests can browse discovery content; mutations require auth (handled per-route).
-  const PUBLIC_PATH_PREFIXES = ["/", "/resources", "/companies", "/opportunities", "/auth", "/login"];
+  const PUBLIC_PATH_PREFIXES = ["/", "/resources", "/companies", "/opportunities", "/support", "/auth", "/login"];
   const isPublicCompanyRead = ["GET", "HEAD"].includes(request.method) &&
     /^\/api\/companies(?:\/[^/]+)?\/?$/.test(request.nextUrl.pathname);
   // Feature APIs own their verified-session gates and return JSON 401/403 rather
@@ -57,7 +57,8 @@ export async function updateSession(request: NextRequest) {
   const isContributionApi = /^\/api\/(?:companies\/[^/]+\/experiences|(?:me|admin)\/experiences(?:\/[^/]+)?)\/?$/.test(request.nextUrl.pathname);
   const isPublicTranslation = request.nextUrl.pathname === "/api/translate";
   const isOpportunityApi = /^\/api\/(?:(?:me|admin)\/)?opportunities(?:\/[^/]+)?\/?$/.test(request.nextUrl.pathname);
-  const isPublic = isPublicCompanyRead || isContributionApi || isPublicTranslation || isOpportunityApi || PUBLIC_PATH_PREFIXES.some(
+  const isSupportApi = /^\/api\/(?:discussions(?:\/[^/]+(?:\/replies)?)?|reports|(?:me|admin)\/reports(?:\/[^/]+)?)\/?$/.test(request.nextUrl.pathname);
+  const isPublic = isSupportApi || isPublicCompanyRead || isContributionApi || isPublicTranslation || isOpportunityApi || PUBLIC_PATH_PREFIXES.some(
     (prefix) =>
       request.nextUrl.pathname === prefix ||
       request.nextUrl.pathname.startsWith(prefix + "/"),

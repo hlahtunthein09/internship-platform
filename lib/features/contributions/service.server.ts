@@ -21,7 +21,7 @@ export async function requireActor() {
   if (error || !data.user) throw new ContributionError("UNAUTHENTICATED");
   return data.user.id;
 }
-async function requireAdmin() {
+export async function requireAdmin() {
   const actor = await requireActor();
   const { data, error } = await createPrivilegedClient().from("admin_memberships")
     .select("user_id").eq("user_id", actor).maybeSingle();
