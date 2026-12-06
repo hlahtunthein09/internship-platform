@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
-import { Navigation } from "@/components/navigation";
 import { OpportunityCard } from "@/components/opportunities/opportunity-card";
 import { listOpportunities } from "@/lib/features/opportunities/service.server";
 
@@ -18,5 +17,5 @@ async function Content({ searchParams }: { searchParams: Promise<Record<string, 
   </>;
 }
 export default function OpportunitiesPage(props: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  return <><Suspense><Navigation /></Suspense><main className="max-w-3xl mx-auto px-4 py-8 space-y-5"><Suspense fallback={<p aria-busy="true">…</p>}><Content {...props} /></Suspense></main></>;
+  return <><main className="shell-page space-y-5"><Suspense fallback={<p aria-busy="true">…</p>}><Content {...props} /></Suspense></main></>;
 }

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { Navigation } from "@/components/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Search, Building2, Languages, ArrowRight } from "lucide-react";
@@ -32,8 +31,7 @@ async function HomeContent() {
 
   return (
     <>
-      <Navigation />
-      <main className="flex-1">
+      <main className="shell-page flex-1">
         <section className="max-w-5xl mx-auto px-4 py-16 text-center">
           <h1 className="text-3xl sm:text-4xl font-bold text-foreground tracking-tight">
             {t("title")}

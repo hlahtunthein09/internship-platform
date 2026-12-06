@@ -5,7 +5,7 @@
     "companies": "Companies",
     "login": "Sign In",
     "logout": "Sign Out",
-    "brand": "Internship Platform",
+    "brand": "InternConnect",
     "myExperiences": "My experiences",
     "opportunities": "Community opportunities",
     "support": "Internship Support Center",
@@ -447,5 +447,12 @@
     "unknown": "Unknown",
     "original": "Attributed source text is shown in its original language. Checked dates are not publication dates or guarantees of current service.",
     "source": "Open official source"
+  },
+  "shell": {
+    "toggle": "Toggle navigation",
+    "navigation": "Main navigation",
+    "skip": "Skip to content",
+    "share": "Share your experience",
+    "shareHint": "Choose a company to share an internship or interview experience."
   }
 }

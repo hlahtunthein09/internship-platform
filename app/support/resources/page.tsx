@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
-import { Navigation } from "@/components/navigation";
 import { listSupportResources } from "@/lib/features/support-resources/service.server";
 import { supportResourceSearch } from "@/lib/features/support-resources/contracts";
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
@@ -16,5 +15,5 @@ async function Content({ searchParams }: Props) {
   </>;
 }
 export default function SupportResourcesPage(props: Props) {
-  return <><Suspense><Navigation /></Suspense><main className="max-w-3xl mx-auto px-4 py-8 space-y-5"><Suspense fallback={<p aria-busy="true">…</p>}><Content {...props} /></Suspense></main></>;
+  return <><main className="shell-page space-y-5"><Suspense fallback={<p aria-busy="true">…</p>}><Content {...props} /></Suspense></main></>;
 }

@@ -1,7 +1,6 @@
 import { listResources } from "@/lib/features/discovery/service.server";
 import { resourceSearchSchema } from "@/lib/features/discovery/schemas";
 import { ResourceCard } from "@/components/discovery/resource-card";
-import { Navigation } from "@/components/navigation";
 import { getTranslations } from "next-intl/server";
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -41,8 +40,7 @@ async function ResourcesContent({ searchParams }: ResourcesPageProps) {
 
   return (
     <>
-      <Navigation />
-      <main className="flex-1 max-w-5xl w-full mx-auto px-4 py-8">
+      <main className="shell-page flex-1 w-full">
         <div className="mb-8">
           <h1 className="text-2xl font-bold text-foreground">{t("title")}</h1>
           <p className="mt-2 text-muted-foreground">{t("subtitle")}</p>
@@ -69,7 +67,7 @@ async function ResourcesContent({ searchParams }: ResourcesPageProps) {
             name="category"
             aria-label={t("allCategories")}
             defaultValue={filters.category ?? ""}
-            className="h-9 rounded-md border border-input bg-transparent px-3 text-sm"
+            className="h-11 rounded-input border border-input bg-background px-3 text-sm"
           >
             {categories.map((c) => (
               <option key={c.value} value={c.value}>
