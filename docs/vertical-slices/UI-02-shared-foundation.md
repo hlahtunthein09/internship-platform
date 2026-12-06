@@ -1,6 +1,6 @@
 # UI-02 — Shared Design System and Application Shell
 
-Status: READY_FOR_REVIEW — authorized 2026-12-06; accepted feature baseline `8650e02bbf5ab4cae96255207974c4bce4ebe707`. Return for focused PO review; no UI-03, G1, commit, push or deployment.
+Status: COMPLETED — PO accepted UI-02 at `59c175496efc06fad667e9443793b7b2c26f5b8e` on 2026-12-06. Accepted feature baseline: `8650e02bbf5ab4cae96255207974c4bce4ebe707`. Existing visual verification limits remain recorded below.
 
 ## Approved UI-01 mapping and exclusions
 
@@ -57,3 +57,7 @@ Independent read-only review found no important regressions in authorization, DT
 Browser rendering, hydration, desktop/mobile toggle behavior, keyboard focus/skip/Escape, sticky geometry, brand animation/reduced motion, locale switching/logout and multilingual font appearance require focused manual review. Burmese/Thai shell wording is implemented but not reviewed by a native speaker. Streamed source is not proof of final browser appearance. Static asset dimensions, local file, callsite and compiled styles were checked; effective browser geometry remains unverified.
 
 No database operations, infrastructure changes, dependencies, browser automation, commit, push or deployment. UI-03 and G1 remain unstarted.
+
+## PO acceptance — 2026-12-06
+
+PO accepted `59c175496efc06fad667e9443793b7b2c26f5b8e` and authorized merging feat/ui02-shared-foundation into main and pushing without force. UI-03 is separately authorized; UI-04, G1 and deployment remain unauthorized.

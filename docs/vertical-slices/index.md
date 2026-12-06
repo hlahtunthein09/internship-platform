@@ -1,6 +1,6 @@
 # Vertical Slice Task Registry
 
-**Status:** VS-01–09 COMPLETED — accepted controlled prototype scope; G0 PASS — focused core integration; feature implementation FROZEN; UI-02 READY_FOR_REVIEW (shared UI foundation only)
+**Status:** VS-01–09 COMPLETED — accepted controlled prototype scope; G0 PASS — focused core integration; feature implementation FROZEN; UI-02 COMPLETED — PO accepted; UI-03 authorized
 **Updated:** 2026-12-06
 **Owner rule:** one active task at a time; an unresolved blocked or review-pending task still occupies the active slot unless the PO explicitly defers it.
 
@@ -19,7 +19,7 @@
 | VS-08 | Preparation Center | P2 | COMPLETED — controlled prototype | [VS-08-preparation-center.md](VS-08-preparation-center.md) | `1a01eb5` implementation; `66b9457` accepted main | PO accepted; existing prototype limitations retained |
 | VS-09 | Support Resources and Localization | P2 | COMPLETED — controlled prototype | [VS-09-support-localization.md](VS-09-support-localization.md) | `cd4d13e` accepted implementation | PO accepted; recorded verification limits and deferred integration notes retained |
 | UI-01 | Approved Figma mapping | UI | COMPLETED — PO-approved mapping | [UI-02 mapping record](UI-02-shared-foundation.md#approved-ui-01-mapping-and-exclusions) | 8650e02 baseline | Integration exclusions recorded with UI-02 |
-| UI-02 | Shared Design System and Application Shell | UI | READY_FOR_REVIEW | [UI-02-shared-foundation.md](UI-02-shared-foundation.md) | 8650e02 baseline | Manual visual/interaction review outstanding; UI-03 and G1 not authorized |
+| UI-02 | Shared Design System and Application Shell | UI | COMPLETED — PO accepted | [UI-02-shared-foundation.md](UI-02-shared-foundation.md) | `59c1754` | Accepted with recorded visual verification limits |
 | G1 | Final Demo and Release Gate | Required | PLANNED | *(create record when task starts)* | — | — |
 
 ## Frozen feature checkpoint — 2026-12-06
