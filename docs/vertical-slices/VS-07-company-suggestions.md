@@ -29,3 +29,7 @@ Implementation calls: name/location 200 characters, website/source URL 2000 safe
 Review path: `/companies/suggest` → `/my/company-suggestions` → `/admin/company-suggestions` → published `/companies/[id]`. Admin can search existing companies, see unpublished matches disabled for linking, explicitly create with reviewed summary/industry/source, link or reject. New UI uses typed adapters/DTOs and no privileged SDK. Three explicitly synthetic created company profiles and one pending synthetic suggestion retained for review; other synthetic suggestions resolved. Existing synthetic accounts reused without account/password changes. No production release or later slice started.
 
 READY_FOR_REVIEW on `feat/vs07-company-suggestions`, commit and push authorized for independent review. Existing controlled-prototype limitations remain.
+
+## PO acceptance — 2026-12-06
+
+COMPLETED — PO accepts VS-07 at `d5cd3cd` for the controlled hackathon prototype. Existing limitations retained. Merge and normal push of accepted main authorized; VS-08 authorized with a device-local localStorage checklist, explicitly not synchronized across devices or accounts.
