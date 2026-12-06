@@ -32,7 +32,7 @@ export function OpportunityManager({ initialItems, admin = false }: { initialIte
     {!items.length && <ScreenPanel className="workflow-empty">{t("empty")}</ScreenPanel>}
     {items.map(item => <ScreenPanel className="managed-opportunity" key={item.id}>
       <p className="workflow-meta">{common("status")}: <strong>{common(`statuses.${item.status}`)}</strong></p>
-      <OpportunityCard item={item} />
+      <OpportunityCard item={item} mode="managed" />
       {admin && <div className="workflow-actions workflow-divider">{(item.status === "pending" ? ["approve", "reject"] as const : item.status === "approved" ? ["hide"] as const : []).map(action =>
         <Button key={action} disabled={busy} variant={action === "approve" ? "default" : "outline"} onClick={() => void run(() => decide(item, action))}>{common(`actions.${action}`)}</Button>)}</div>}
     </ScreenPanel>)}

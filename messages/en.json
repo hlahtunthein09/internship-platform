@@ -393,7 +393,11 @@
     "protectedNotice": "This page is available only to signed-in users.",
     "sessionDetails": "Your session details",
     "nextSteps": "Continue",
-    "myContributions": "My experiences"
+    "myContributions": "My experiences",
+    "invalidConfirmation": "This confirmation link is invalid. Request a new link and try again.",
+    "invalidDestination": "This confirmation link has an invalid destination. Request a new link.",
+    "confirmationExpired": "This confirmation link has expired or was already used. Request a new link.",
+    "confirmationFailed": "We could not confirm this link. Request a new link and try again."
   },
   "companies": {
     "title": "Company knowledge base",

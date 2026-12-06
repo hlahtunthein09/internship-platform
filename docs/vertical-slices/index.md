@@ -1,6 +1,6 @@
 # Vertical Slice Task Registry
 
-**Status:** VS-01–09 COMPLETED — accepted controlled prototype scope; G0 PASS — focused core integration; feature implementation FROZEN; UI-02 COMPLETED — PO accepted; UI-03 COMPLETED — PO accepted; UI-04 COMPLETED — PO accepted; UI-05 authorized
+**Status:** VS-01–09 COMPLETED — accepted controlled prototype scope; G0 PASS — focused core integration; feature implementation FROZEN; UI-02 COMPLETED — PO accepted; UI-03 COMPLETED — PO accepted; UI-04 COMPLETED — PO accepted; UI-05 READY_FOR_REVIEW
 **Updated:** 2026-12-06
 **Owner rule:** one active task at a time; an unresolved blocked or review-pending task still occupies the active slot unless the PO explicitly defers it.
 
@@ -22,13 +22,14 @@
 | UI-02 | Shared Design System and Application Shell | UI | COMPLETED — PO accepted | [UI-02-shared-foundation.md](UI-02-shared-foundation.md) | `59c1754` | Accepted with recorded visual verification limits |
 | UI-03 | Main Student Screens | UI | COMPLETED — PO accepted | [UI-03-main-student-screens.md](UI-03-main-student-screens.md) | `5a570a0` | Accepted with recorded manual visual limits |
 | UI-04 | Remaining Screens | UI | COMPLETED — PO accepted | [UI-04-remaining-screens.md](UI-04-remaining-screens.md) | `4289e7d` | Accepted with manual browser checks deferred to UI-05 |
+| UI-05 | Integration Verification and Final Corrections | UI | READY_FOR_REVIEW | [UI-05-integration-verification.md](UI-05-integration-verification.md) | UI-04 accepted baseline | Agent corrections/regressions/rendering PASS; PO browser checklist NOT_RUN; no G1/deployment |
 | G1 | Final Demo and Release Gate | Required | PLANNED | *(create record when task starts)* | — | — |
 
 ## Frozen feature checkpoint — 2026-12-06
 
 PO accepted VS-09 at `cd4d13e`; VS-01 through VS-09 are completed within the accepted controlled prototype scope. Prior limitations and historical evidence remain in their task records. No public-release approval is implied.
 
-UI-04 removes the starter raw authentication claims display. Preserve for UI-05: constrain authentication confirmation redirects and sanitize provider errors; manually verify rendered interactions, responsive layouts and multilingual wording. UI-05, G1, deployment, refactoring and additional feature development require separate PO authorization. Historical acceptance evidence remains in each task record.
+UI-04 removed the raw authentication claims display and is accepted. UI-05 implements authentication redirect/OTP/error hardening and managed opportunity corrections with focused passing evidence; PO manual browser acceptance remains pending in the UI-05 checklist. G1, deployment and additional feature development require separate authorization. Historical acceptance evidence remains in each task record.
 
 ## Supported statuses
 

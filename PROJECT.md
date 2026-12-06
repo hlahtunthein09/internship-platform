@@ -10,7 +10,7 @@ This document consolidates the research conversation and explicit Product Owner 
 
 **Deferred integration/G1 notes (PO, 2026-12-06):** Remove the starter raw authentication claims display; constrain authentication confirmation redirects and sanitize provider errors; verify rendered interactions, responsive layouts and multilingual wording. Preserve these pending items in the [task registry](docs/vertical-slices/index.md#frozen-feature-checkpoint--2026-12-06); this checkpoint does not authorize their implementation.
 
-**Latest UI authorization (PO, 2026-12-06):** UI-03 accepted at `5a570a0` and merged/pushed to main with acceptance `555c2bd`. UI-04 Remaining Screens is authorized for implementation and feature-branch commit/push for independent review, including removal of raw claims display. Accepted backend/database behavior remains frozen. Manual browser checks and authentication redirect/error hardening are deferred to UI-05. UI-05, G1 and deployment are not authorized. See [UI-04 record](docs/vertical-slices/UI-04-remaining-screens.md).
+**Latest UI authorization (PO, 2026-12-06):** UI-04 accepted at `4289e7d`; acceptance `f8cf0d7` merged/pushed to main. UI-05 Integration Verification and Final Corrections is authorized: auth redirect/type/error hardening, managed opportunity action corrections, focused checks and manual browser acceptance checklist. Accepted backend/database architecture remains frozen. G1 and deployment are not authorized. See [UI-05 evidence/checklist](docs/vertical-slices/UI-05-integration-verification.md).
 
 ## A. Event / constraints
 
