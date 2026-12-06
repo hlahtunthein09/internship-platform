@@ -14,7 +14,7 @@
 | VS-04 | Real Content Translation and Persistent Cache | P0 | COMPLETED — controlled prototype | [VS-04-translation.md](VS-04-translation.md) | `94ce566` implementation | PO accepted; existing practice limitations retained |
 | G0 | Core Demo Acceptance Gate | P0 | COMPLETED — focused PASS | [G0-core-integration.md](G0-core-integration.md) | `94ce566` baseline | Prior accepted limitations retained; no comprehensive audit |
 | VS-05 | Community Opportunities | P1 | COMPLETED — controlled prototype | [VS-05-community-opportunities.md](VS-05-community-opportunities.md) | `566f167` accepted main | PO accepted; opportunity reporting deferred to VS-06; practice limitations retained |
-| VS-06 | Internship Support Center | P1 | READY_FOR_REVIEW | [VS-06-support-center.md](VS-06-support-center.md) | Review branch `feat/vs06-support-center`; baseline `566f167` | Rendered browser review unavailable; focused PO review pending |
+| VS-06 | Internship Support Center | P1 | READY_FOR_REVIEW | [VS-06-support-center.md](VS-06-support-center.md) | Review branch `feat/vs06-support-center`; reviewed `cd13a49` + F-01 correction | F-01 corrected and affected checks PASS; independent re-review pending; rendered browser review unavailable |
 | VS-07 | Company Suggestions | P1 | PLANNED | *(create record when task starts)* | — | — |
 | VS-08 | Preparation Center | P2 | PLANNED | *(create record when task starts)* | — | — |
 | VS-09 | Support Resources and Localization | P2 | PLANNED | *(create record when task starts)* | — | — |
