@@ -58,7 +58,8 @@ export async function updateSession(request: NextRequest) {
   const isPublicTranslation = request.nextUrl.pathname === "/api/translate";
   const isOpportunityApi = /^\/api\/(?:(?:me|admin)\/)?opportunities(?:\/[^/]+)?\/?$/.test(request.nextUrl.pathname);
   const isSupportApi = /^\/api\/(?:discussions(?:\/[^/]+(?:\/replies)?)?|reports|(?:me|admin)\/reports(?:\/[^/]+)?)\/?$/.test(request.nextUrl.pathname);
-  const isPublic = isSupportApi || isPublicCompanyRead || isContributionApi || isPublicTranslation || isOpportunityApi || PUBLIC_PATH_PREFIXES.some(
+  const isSuggestionApi = /^\/api\/(?:(?:me|admin)\/)?company-suggestions(?:\/[^/]+)?\/?$/.test(request.nextUrl.pathname);
+  const isPublic = isSuggestionApi || isSupportApi || isPublicCompanyRead || isContributionApi || isPublicTranslation || isOpportunityApi || PUBLIC_PATH_PREFIXES.some(
     (prefix) =>
       request.nextUrl.pathname === prefix ||
       request.nextUrl.pathname.startsWith(prefix + "/"),

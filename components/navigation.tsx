@@ -27,6 +27,7 @@ export async function Navigation() {
           </Link>
           <Link href="/opportunities" className="text-sm text-muted-foreground hover:text-foreground transition-colors">{t("opportunities")}</Link>
           <Link href="/support" className="text-sm underline">{t("support")}</Link>
+          <Link href="/companies/suggest" className="text-sm underline">{t("suggestCompany")}</Link>
         </div>
         <div className="flex items-center gap-3">
           <Link href="/my/experiences" className="text-sm underline">{t("myExperiences")}</Link>

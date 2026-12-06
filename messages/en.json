@@ -8,7 +8,8 @@
     "brand": "Internship Platform",
     "myExperiences": "My experiences",
     "opportunities": "Community opportunities",
-    "support": "Internship Support Center"
+    "support": "Internship Support Center",
+    "suggestCompany": "Suggest a company"
   },
   "home": {
     "title": "Find Your Next Internship Step",
@@ -223,6 +224,56 @@
       "NOT_FOUND": "This content is unavailable.",
       "CONFLICT": "An open report already exists, or the decision is stale. Refresh before continuing.",
       "UNAVAILABLE": "Unable to confirm the request. Check the feed or My reports before trying again."
+    }
+  },
+  "suggestions": {
+    "title": "Suggest a company",
+    "myTitle": "My company suggestions",
+    "adminTitle": "Company suggestion review",
+    "name": "Company name",
+    "location": "Location / locality",
+    "website": "Company website (optional)",
+    "unknown": "Unknown",
+    "submit": "Submit for review",
+    "working": "Working…",
+    "submitted": "Suggestion saved as pending. Track the review in My company suggestions.",
+    "notice": "Suggestions are private and remain pending until an administrator reviews them. Use public company information only; do not include personal or confidential details. Approval does not establish internship eligibility.",
+    "status": "Status",
+    "resolved": "View published company",
+    "resolvedUnavailable": "The resolved company is currently unavailable.",
+    "matches": "Existing company matches",
+    "duplicateNotice": "Compare name, location and website before creating. An existing normalized name/location blocks creation. Explicitly link the correct published company or reject; unpublished companies cannot be linked.",
+    "search": "Search existing companies",
+    "matchBound": "Up to 20 same-name matches initially; search shows up to 50 companies.",
+    "noMatches": "No matches in this view. Check other names before creating.",
+    "existingCompany": "Existing company",
+    "choose": "Choose a published company",
+    "unpublished": "Unpublished",
+    "link": "Approve and link",
+    "create": "Approve and create published company",
+    "createNotice": "Review the proposed name, location and website above. Enter a factual public summary and industry, using Unknown where appropriate. This publishes a company profile without changing existing companies.",
+    "industry": "Industry",
+    "summary": "Reviewed public summary",
+    "source": "Source URL (optional)",
+    "reject": "Reject suggestion",
+    "adminNotice": "Review pending suggestions. Creating or linking approves atomically. You cannot approve your own suggestion. Linking preserves the existing company profile.",
+    "refresh": "Refresh list",
+    "bounded": "Showing up to 50 suggestions in this view.",
+    "empty": "No suggestions in this view.",
+    "uncertain": "Check the saved status and refresh before another decision or submission. A lost response may follow a successful write.",
+    "statuses": {
+      "pending": "Pending review",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "errors": {
+      "INVALID_INPUT": "Check the submitted fields.",
+      "UNAUTHENTICATED": "Please sign in.",
+      "FORBIDDEN": "Access denied or self-approval is not allowed.",
+      "NOT_FOUND": "The published company is unavailable. Refresh and choose another company.",
+      "CONFLICT": "This decision is stale. Refresh the list.",
+      "DUPLICATE": "A company with this name and location already exists. Refresh or search matches, then explicitly link a published company or reject.",
+      "UNAVAILABLE": "Unable to confirm the request. Check saved status before trying again."
     }
   }
 }

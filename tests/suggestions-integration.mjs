@@ -1,0 +1,100 @@
+// VS-07 only; actual application service-role SDK and HTTP, synthetic accounts only.
+import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+import {createClient} from '@supabase/supabase-js';
+import {practiceClient} from '../scripts/vs02-practice.mjs';
+import {login,json,request} from './helpers/synthetic-session.mjs';
+let stage='suggestions API';
+try {
+  await json('/api/me/company-suggestions',undefined,401);
+  const db=practiceClient(),a=await login('STUDENT_A'),b=await login('STUDENT_B'),admin=await login('ADMIN');
+  const marker=`VS07_${randomUUID()}`;
+  const input={name:`${marker} Synthetic Company`,location:'Synthetic City',websiteUrl:'https://example.invalid/vs07'};
+  const create={action:'create',expectedStatus:'pending',expectedVersion:1,industry:'Synthetic practice',summary:'Synthetic company profile reviewed by demo admin; no real eligibility claim.',sourceUrl:'https://example.invalid/source'};
+  const decide=(id,fields,status=200,session=admin)=>json(`/api/admin/company-suggestions/${id}`,session,status,'PATCH',{expectedStatus:'pending',expectedVersion:1,...fields});
+  const own=id=>json(`/api/me/company-suggestions/${id}`,a);
+  stage='guest/role/strict input/origin and pending privacy';
+  await json('/api/company-suggestions',undefined,401,'POST',input);
+  await json('/api/admin/company-suggestions',a,403);
+  await json('/api/company-suggestions',a,403,'POST',input,{origin:'https://bad.invalid'});
+  for(const extra of [{authorId:b.id},{status:'approved'},{name:' '},{websiteUrl:'javascript:bad'},{websiteUrl:'https://u:p@example.invalid'},{location:'x'.repeat(201)}])
+    await json('/api/company-suggestions',a,400,'POST',{...input,...extra});
+  const pending=await json('/api/company-suggestions',a,201,'POST',input);assert.equal(pending.status,'pending');
+  assert.equal((await own(pending.id)).status,'pending');await json(`/api/me/company-suggestions/${pending.id}`,b,404);
+  assert.equal((await json(`/api/companies?q=${marker}`)).items.length,0);
+  const queue=await json('/api/admin/company-suggestions',admin);assert.ok(queue.items.some(item=>item.id===pending.id));
+  for(const payload of [queue,await own(pending.id)]) for(const s of [a,b,admin]) assert.ok(!JSON.stringify(payload).includes(s.id));
+  const {data:stored,error:storedError}=await db.from('company_suggestions').select('author_id,status').eq('id',pending.id).single();
+  assert.ifError(storedError);assert.equal(stored.author_id,a.id);assert.equal(stored.status,'pending');
+  console.log(`PASS: ${stage}`);
+  stage='actual service-role atomic create, public resulting company and stale denial';
+  await decide(pending.id,create,403,a);
+  const created=await decide(pending.id,create);assert.equal(created.status,'approved');assert.ok(created.resolvedCompanyId);
+  const publicCompany=await json(`/api/companies/${created.resolvedCompanyId}`);assert.equal(publicCompany.company.name,input.name);
+  assert.equal((await own(pending.id)).resolvedCompanyId,created.resolvedCompanyId);
+  await decide(pending.id,{action:'reject'},409);
+  const sdk=await db.rpc('submit_company_suggestion',{p_actor:a.id,p_name:`${marker} SDK path`,p_location:'Synthetic City',p_website:null});assert.ifError(sdk.error);
+  const sdkDecision=await db.rpc('decide_company_suggestion',{p_actor:admin.id,p_id:sdk.data[0].id,p_action:'reject',p_expected_version:1,p_company:null,p_industry:null,p_summary:null,p_source:null});
+  assert.ifError(sdkDecision.error);assert.equal(sdkDecision.data[0].status,'rejected');
+  console.log(`PASS: ${stage}`);
+  stage='explicit normalized duplicate conflict and existing company linking';
+  const duplicate=await json('/api/company-suggestions',a,201,'POST',{...input,name:`  ${input.name.toUpperCase()}  `,location:'  SYNTHETIC CITY '});
+  const conflict=await decide(duplicate.id,create,409);assert.equal(conflict.code,'DUPLICATE');assert.equal((await own(duplicate.id)).status,'pending');
+  const row=(await json('/api/admin/company-suggestions',admin)).items.find(row=>row.id===duplicate.id);
+  assert.ok(row.matches.some(company=>company.id===created.resolvedCompanyId));
+  await decide(duplicate.id,{action:'link',companyId:created.resolvedCompanyId});
+  const afterLink=await json(`/api/companies/${created.resolvedCompanyId}`);assert.deepEqual(afterLink,publicCompany);
+  await json('/api/admin/company-suggestions/companies?q=a&q=b',admin,400);
+  assert.ok((await json(`/api/admin/company-suggestions/companies?q=${marker}`,admin)).items.some(c=>c.id===created.resolvedCompanyId));
+  console.log(`PASS: ${stage}`);
+  stage='hidden parent linking, rejection and self approval denial';
+  const {data:hidden,error:hiddenError}=await db.from('companies').select('id').eq('name','Practice Hidden Studio').eq('is_published',false).single();assert.ifError(hiddenError);
+  const denied=await json('/api/company-suggestions',a,201,'POST',{name:'Practice Hidden Studio',location:'Synthetic location'});
+  await decide(denied.id,{action:'link',companyId:hidden.id},404);assert.equal((await own(denied.id)).status,'pending');
+  await decide(denied.id,{action:'reject'});assert.equal((await own(denied.id)).status,'rejected');
+  const self=await json('/api/company-suggestions',admin,201,'POST',{...input,name:`${marker} Self`});
+  await decide(self.id,create,403);await decide(self.id,{action:'reject'});
+  console.log(`PASS: ${stage}`);
+  stage='same-suggestion and cross-suggestion concurrent decisions';
+  const raceName=`${marker} Same suggestion race`;
+  const race=await json('/api/company-suggestions',a,201,'POST',{...input,name:raceName});
+  const statuses=await Promise.all([1,2].map(()=>request(`/api/admin/company-suggestions/${race.id}`,admin,'PATCH',create)));
+  assert.deepEqual(statuses.map(r=>r.status).sort(),[200,409]);
+  const crossName=`${marker} Cross suggestion race`;
+  const cross1=await json('/api/company-suggestions',a,201,'POST',{...input,name:crossName});
+  const cross2=await json('/api/company-suggestions',b,201,'POST',{...input,name:crossName.toUpperCase(),location:'SYNTHETIC CITY'});
+  const responses=await Promise.all([cross1,cross2].map(row=>request(`/api/admin/company-suggestions/${row.id}`,admin,'PATCH',create)));
+  assert.deepEqual(responses.map(r=>r.status).sort(),[200,409]);
+  const payloads=await Promise.all(responses.map(r=>r.json()));
+  const winner=payloads.find(p=>p.data)?.data,loser=[cross1,cross2][responses.findIndex(r=>r.status===409)];
+  assert.equal(payloads.find(p=>p.error)?.error.code,'DUPLICATE');
+  const {count,error:countError}=await db.from('companies').select('id',{count:'exact',head:true}).ilike('name',crossName);assert.ifError(countError);assert.equal(count,1);
+  const losingOwner=loser.id===cross1.id?a:b;assert.equal((await json(`/api/me/company-suggestions/${loser.id}`,losingOwner)).status,'pending');
+  await decide(loser.id,{action:'link',companyId:winner.resolvedCompanyId});
+  console.log(`PASS: ${stage}`);
+  stage='direct access denied and company privileges unchanged';
+  const anon=createClient(process.env.NEXT_PUBLIC_SUPABASE_URL,process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
+  const rpcArgs={p_actor:admin.id,p_id:sdk.data[0].id,p_action:'reject',p_expected_version:1,p_company:null,p_industry:null,p_summary:null,p_source:null};
+  for(const client of [anon,a.client]) {
+    for(const table of ['company_suggestions','company_suggestion_feedback','companies']) assert.equal((await client.from(table).select('id').limit(1)).error?.code,'42501');
+    assert.equal((await client.rpc('submit_company_suggestion',{p_actor:a.id,p_name:'Denied',p_location:'Denied',p_website:null})).error?.code,'42501');
+    assert.equal((await client.rpc('company_suggestion_matches',{p_id:pending.id})).error?.code,'42501');
+    assert.equal((await client.rpc('decide_company_suggestion',rpcArgs)).error?.code,'42501');
+  }
+  assert.equal((await db.rpc('decide_company_suggestion',{...rpcArgs,p_actor:a.id})).error?.code,'42501');
+  assert.equal((await db.from('company_suggestions').update({status:'rejected'}).eq('id',pending.id)).error?.code,'42501');
+  assert.equal((await db.from('companies').update({summary:'Denied'}).eq('id','00000000-0000-4000-8000-000000000000')).error?.code,'42501');
+  assert.equal((await db.from('companies').insert({name:'',industry:'Denied',location:'Denied',summary:'Denied'})).error?.code,'42501');
+  console.log(`PASS: ${stage}`);
+  stage='functional page output and no private mapping';
+  for(const [path,session,text] of [['/companies/suggest',a,'Suggest a company'],['/my/company-suggestions',a,'My company suggestions'],['/admin/company-suggestions',admin,'Company suggestion review']]) {
+    const html=await (await request(path,session)).text();assert.ok(html.includes(text));
+    for(const s of [a,b,admin]) assert.ok(!html.includes(s.id));assert.ok(!html.includes('author_id'));
+  }
+  await a.client.auth.signOut();await b.client.auth.signOut();await admin.client.auth.signOut();
+  console.log('PASS: VS-07 focused integration; synthetic created companies retained for review, all suggestions resolved.');
+} catch(error) {
+  console.error(`FAIL VS-07: ${stage}; sensitive details omitted. Inspect state before recovery.`);
+  if(typeof error.actual==='number') console.error(JSON.stringify({actual:error.actual,expected:error.expected}));
+  process.exitCode=1;
+}

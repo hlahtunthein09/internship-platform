@@ -5,9 +5,9 @@
 **Repository:** `hlahtunthein09/internship-platform`  
 **Workspace:** `D:\Hackathon\internship_platform`  
 **Readiness:** CONDITIONAL GO for feature development; not a production-release approval.  
-**Original first slice (historical):** VS-01, now COMPLETED. Current active slice: VS-06 READY_FOR_REVIEW; VS-01–05 accepted, focused G0 PASS for the controlled prototype.
+**Original first slice (historical):** VS-01, now COMPLETED. Current active slice: VS-07 READY_FOR_REVIEW; VS-01–06 accepted, focused G0 PASS for the controlled prototype.
 
-Follow AGENTS.md for the implementation cycle and authorized autonomy. PROJECT.md is the product specification and the registry tracks current progress. Read relevant active-feature sections only; historical reports are references. PO accepted VS-05, deferred opportunity reporting to VS-06 and authorized VS-06. VS-07 onward remain unauthorized.
+Follow AGENTS.md for the implementation cycle and authorized autonomy. PROJECT.md is the product specification and the registry tracks current progress. Read relevant active-feature sections only; historical reports are references. PO accepted VS-06 including F-01 at `14e45c3`, and authorized VS-07 implementation, commit and feature-branch push. VS-08 onward remain unauthorized.
 
 ## 1. Source of truth and starting evidence
 
@@ -136,7 +136,7 @@ Add verified support guidelines/contact directory with source/date and unknowns;
 
 ## 6. Feature implementation and verification
 
-Follow AGENTS.md. VS-01–05 are accepted for the controlled prototype. VS-06 implements public support questions/replies with post-moderation and shared private reporting, including opportunities. Review database changes before execution, preserve service/UI separation, and update the record/registry for focused review. Existing translation acceptance and limitations remain unchanged. No VS-06 commit/push/deployment without authorization.
+Follow AGENTS.md. VS-01–06 are accepted for the controlled prototype. VS-07 implements private pending company suggestions and atomic admin create/link/reject with explicit duplicate handling. Verify new database operations through the actual application service role and preserve existing company grants. Review database changes before execution, preserve service/UI separation, and update the record/registry for focused review. Existing translation acceptance and limitations remain unchanged. VS-07 commit and feature-branch push are authorized; no VS-07 merge/deployment or later slice authorized.
 
 ## 7. P0 acceptance matrix (from PROJECT.md)
 
