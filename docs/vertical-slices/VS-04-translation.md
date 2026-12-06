@@ -1,6 +1,6 @@
 # VS-04 — Real Content Translation and Persistent Cache
 
-Status: READY_FOR_REVIEW for independent implementation; real-provider AC-05/06 BLOCKED pending Google prerequisites. PO accepted VS-03 and authorized VS-04. Baseline main d7b2e6b5beedc324b7b75c5ea6fd3b1c06b45b45; initially clean. No commit/push authorized.
+Status: COMPLETED — PO accepted VS-04 for the controlled hackathon prototype on 2026-12-06 after real-provider verification. Baseline main d7b2e6b5beedc324b7b75c5ea6fd3b1c06b45b45; implementation checkpoint 94ce566. No commit/push authorized in this verification session. Earlier prerequisite/blocker/acceptance-pending statements below are historical; accepted limitations remain.
 
 Plan: implement Basic v2 server adapter, ID-only translation API, persistent version/provider-keyed cache and atomic global quotas; review SQL before applying; add a separate presentation control and focused unit/real DB/HTTP checks. Initial targets en/my/th, source limit 2,000 code points, timeout 8s, fixed conservative caps 300 requests/hour (including hits) and 20,000 uncached source characters/day. Paid provider stays disabled until credential and billing/quota prerequisites are confirmed.
 
@@ -35,3 +35,18 @@ PO will configure the restricted `GOOGLE_TRANSLATION_API_KEY` and confirm Basic 
 Interactive browser/toggle behavior, bilingual linguistic quality and production proxy/deployment verification remain NOT_RUN. Global limits can be exhausted by one visitor; stronger abuse controls/cache cleanup remain public-release requirements. Original content remains readable when translation fails.
 
 Changed: translation feature modules/API/client control, experience-card integration, guest API proxy delegation, locale dictionaries, reviewed migration, focused tests, env example, narrow TS test flag and brief active-state/task records. No new dependencies, commit/push, G0 or next slice. Return implementation for focused review pending provider prerequisites and PO acceptance.
+
+## Real-provider verification and final acceptance handoff — 2026-12-06
+
+PO confirmed Basic v2 enabled, restricted API key, authorized billing and Google-side quotas configured, with `.env.local` ready; explicitly authorized the remaining real-provider checks and development-server restart. No credential values were printed or changed. At entry no existing port-3000 listener was found; started the existing Next.js development command, which reported loading `.env.local`, then performed a full stop/start for cache persistence verification. Development server remains available at http://127.0.0.1:3000.
+
+| Remaining verification | Actual result |
+|---|---|
+| Prepared `node --env-file=.env.local tests/translation-provider.mjs --real-provider --restart-check`, provider phase | PASS: genuine Google Basic v2 EN→MY, MY→TH and TH→EN responses, safe provider-labeled DTOs, no-store responses, exact database cache text and unchanged original bodies/content versions. Test explicitly observed at least one actual miss/provider call followed by durable hits; exact miss count was not emitted. |
+| Immediate repeated requests | PASS: all three returned `fromCache: true`, identical translation text and unchanged durable character usage. The reviewed engine reserves characters before every provider invocation; the cache-hit path returns before the provider call. |
+| Prepared interactive restart handoff | Harness issue: test was launched with noninteractive stdin, so `write_stdin` could not send its resume token. The provider phase had already passed. Closed only that obsolete waiter (exit 1); retained the restarted app. This is not an application/provider failure; the full prepared command is not claimed as an exit-0 PASS. |
+| Focused post-restart recovery, without repeating completed provider tests | PASS, exit 0: after stopping and restarting the app, a one-off Node/SDK check loaded the three persisted version/provider-keyed translations and requested only those entries. All three were exact persistent cache hits with original integrity, translated text different from the source, and zero additional provider calls as established by `fromCache`, the reviewed hit path and unchanged durable character counter. No cache rows deleted or source records modified. |
+
+AC-05 real-provider technical verification: PASS. AC-06 real-provider persistent cache/restart verification: PASS. Earlier successful failure/security/version-isolation tests were reused unchanged, not rerun; deferred Vitest troubleshooting remains deferred. No dependencies installed, migrations reapplied, cache records deleted, credentials exposed, commit/push/deployment performed, or next slice started.
+
+No material provider/access blocker remains. Final PO acceptance remains pending. Interactive browser/toggle behavior and bilingual linguistic quality review remain NOT_RUN, as previously recorded; production proxy/deployment and stronger public-release safeguards remain outside this controlled prototype verification. Genuine provider output is not a claim of linguistic accuracy or public-release readiness.

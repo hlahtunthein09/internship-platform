@@ -1,6 +1,6 @@
 # Vertical Slice Task Registry
 
-**Status:** VS-01 COMPLETED — conditional hackathon practice-scope acceptance; VS-02 COMPLETED — controlled prototype; VS-03 COMPLETED — controlled prototype; VS-04 READY_FOR_REVIEW — Google prerequisite pending
+**Status:** VS-01–04 COMPLETED — controlled prototype; G0 PASS — focused core integration; VS-05 READY_FOR_REVIEW
 **Updated:** 2026-12-06
 **Owner rule:** one active task at a time; an unresolved blocked or review-pending task still occupies the active slot unless the PO explicitly defers it.
 
@@ -11,9 +11,9 @@
 | VS-01 | Internship Discovery Hub | P0 | COMPLETED — conditional practice scope only | [VS-01-discovery-hub.md](VS-01-discovery-hub.md#13-final-po-acceptance-and-checkpoint--2026-12-05) | `7bf99a0` (F-04 correction on `a11dd85`) | Accepted practice limitations in §13; no production-release approval; technical approval resolved in PROJECT.md by latest PO decision |
 | VS-02 | Company Knowledge Base | P0 | COMPLETED — controlled prototype | [VS-02-company-knowledge-base.md](VS-02-company-knowledge-base.md#17-vs-02-completion-summary--2026-12-05) | `9ab6da0` | PO accepted; practice limitations retained |
 | VS-03 | Safe Contribution and Moderation | P0 | COMPLETED — controlled prototype | [VS-03-safe-contribution.md](VS-03-safe-contribution.md) | `d7b2e6b` | PO accepted; practice limitations retained |
-| VS-04 | Real Content Translation and Persistent Cache | P0 | READY_FOR_REVIEW | [VS-04-translation.md](VS-04-translation.md) | `d7b2e6b` baseline | Independent implementation verified; real-provider AC-05/06 blocked by Google credential/API/billing/provider quotas pending PO setup |
-| G0 | Core Demo Acceptance Gate | P0 | PLANNED | *(create record when task starts)* | — | — |
-| VS-05 | Community Opportunities | P1 | PLANNED | *(create record when task starts)* | — | — |
+| VS-04 | Real Content Translation and Persistent Cache | P0 | COMPLETED — controlled prototype | [VS-04-translation.md](VS-04-translation.md) | `94ce566` implementation | PO accepted; existing practice limitations retained |
+| G0 | Core Demo Acceptance Gate | P0 | COMPLETED — focused PASS | [G0-core-integration.md](G0-core-integration.md) | `94ce566` baseline | Prior accepted limitations retained; no comprehensive audit |
+| VS-05 | Community Opportunities | P1 | READY_FOR_REVIEW | [VS-05-community-opportunities.md](VS-05-community-opportunities.md) | `94ce566` baseline | Essential technical checks PASS; rendered interaction blocked by unavailable browser/native tool; focused PO review pending |
 | VS-06 | Internship Support Center | P1 | PLANNED | *(create record when task starts)* | — | — |
 | VS-07 | Company Suggestions | P1 | PLANNED | *(create record when task starts)* | — | — |
 | VS-08 | Preparation Center | P2 | PLANNED | *(create record when task starts)* | — | — |

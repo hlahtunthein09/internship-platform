@@ -49,14 +49,15 @@ export async function updateSession(request: NextRequest) {
 
   // Public routes accessible without authentication.
   // Guests can browse discovery content; mutations require auth (handled per-route).
-  const PUBLIC_PATH_PREFIXES = ["/", "/resources", "/companies", "/auth", "/login"];
+  const PUBLIC_PATH_PREFIXES = ["/", "/resources", "/companies", "/opportunities", "/auth", "/login"];
   const isPublicCompanyRead = ["GET", "HEAD"].includes(request.method) &&
     /^\/api\/companies(?:\/[^/]+)?\/?$/.test(request.nextUrl.pathname);
   // Feature APIs own their verified-session gates and return JSON 401/403 rather
   // than browser redirects. This bypasses only the proxy redirect, never services.
   const isContributionApi = /^\/api\/(?:companies\/[^/]+\/experiences|(?:me|admin)\/experiences(?:\/[^/]+)?)\/?$/.test(request.nextUrl.pathname);
   const isPublicTranslation = request.nextUrl.pathname === "/api/translate";
-  const isPublic = isPublicCompanyRead || isContributionApi || isPublicTranslation || PUBLIC_PATH_PREFIXES.some(
+  const isOpportunityApi = /^\/api\/(?:(?:me|admin)\/)?opportunities(?:\/[^/]+)?\/?$/.test(request.nextUrl.pathname);
+  const isPublic = isPublicCompanyRead || isContributionApi || isPublicTranslation || isOpportunityApi || PUBLIC_PATH_PREFIXES.some(
     (prefix) =>
       request.nextUrl.pathname === prefix ||
       request.nextUrl.pathname.startsWith(prefix + "/"),

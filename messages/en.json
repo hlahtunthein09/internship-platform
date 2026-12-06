@@ -6,7 +6,8 @@
     "login": "Sign In",
     "logout": "Sign Out",
     "brand": "Internship Platform",
-    "myExperiences": "My experiences"
+    "myExperiences": "My experiences",
+    "opportunities": "Community opportunities"
   },
   "home": {
     "title": "Find Your Next Internship Step",
@@ -116,6 +117,45 @@
       "PROVIDER_FAILED": "Translation provider failed. Original text remains available.",
       "CACHE_FAILED": "Translation cache unavailable. Original text remains available.",
       "UNAVAILABLE": "Translation unavailable. Original text remains available."
+    }
+  },
+  "opportunities": {
+    "title": "Community opportunities",
+    "notice": "Community-shared links, reviewed before publication. Availability and eligibility are unconfirmed; check the original source.",
+    "share": "Share an opportunity",
+    "myTitle": "My opportunities",
+    "adminTitle": "Opportunity moderation",
+    "titleField": "Title",
+    "summary": "Summary",
+    "requirements": "Requirements (optional)",
+    "sourceUrl": "Original source URL (http/https)",
+    "sourceDate": "Source date (optional)",
+    "deadline": "Deadline (optional)",
+    "lastCheckedAt": "Date checked by contributor (optional)",
+    "company": "Company",
+    "noCompany": "No linked company / unknown",
+    "submit": "Submit for review",
+    "submitting": "Submitting…",
+    "submitted": "Saved as pending. An administrator must review this opportunity before it is public.",
+    "submitNotice": "Synthetic practice data only. Share a public source link. Do not include private contact details or confidential information. Leave unknown dates and requirements blank. Publication does not confirm a vacancy or internship eligibility.",
+    "uncertainNotice": "The outcome is uncertain. Check My opportunities before starting another submission.",
+    "unknown": "Unknown",
+    "originalSource": "Open original source",
+    "search": "Search titles",
+    "boundedList": "Showing up to 50 records. Use search to narrow public results; private lists show the latest 50.",
+    "empty": "No opportunities found.",
+    "unavailable": "Unable to load opportunities. Check your filters or try reading again later.",
+    "reviewNotice": "Approve or reject pending listings; hide approved listings. Check source, safety and accuracy. You cannot approve your own submission. Negative sentiment alone is not grounds for rejection.",
+    "sourceNotice": "Community-reported information; dates are not independent verification. Availability and eligibility unconfirmed.",
+    "deadlineStates": {
+      "expired": "Deadline passed — do not assume availability",
+      "today": "Deadline today — check source and time zone",
+      "future": "Future deadline reported — availability unconfirmed",
+      "unknown": "Deadline unknown — check source"
+    },
+    "freshnessStates": {
+      "unknown": "Freshness unknown",
+      "community-reported": "Check date reported by contributor"
     }
   }
 }

@@ -5,9 +5,9 @@
 **Repository:** `hlahtunthein09/internship-platform`  
 **Workspace:** `D:\Hackathon\internship_platform`  
 **Readiness:** CONDITIONAL GO for feature development; not a production-release approval.  
-**Original first slice (historical):** VS-01, now COMPLETED. Current active slice: VS-04; VS-03 accepted for the controlled prototype.
+**Original first slice (historical):** VS-01, now COMPLETED. Current active slice: VS-05 READY_FOR_REVIEW; VS-01–04 accepted, focused G0 PASS for the controlled prototype.
 
-Follow AGENTS.md for the implementation cycle and authorized autonomy. PROJECT.md is the product specification and the registry tracks current progress. Read relevant active-feature sections only; historical reports are references. VS-03 is accepted for the controlled prototype; VS-04 translation/cache is authorized.
+Follow AGENTS.md for the implementation cycle and authorized autonomy. PROJECT.md is the product specification and the registry tracks current progress. Read relevant active-feature sections only; historical reports are references. PO accepted VS-04 and authorized VS-05 after focused G0 PASS; no later feature authorized.
 
 ## 1. Source of truth and starting evidence
 
