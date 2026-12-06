@@ -23,7 +23,7 @@ export function ReportManager({ initialItems }: { initialItems: ReviewReport[] }
     {message && <p role="status">{message}</p>}{!items.length && <p>{t("emptyReports")}</p>}
     {items.map(item => <article key={item.id} className="border rounded p-4 space-y-2"><p>{t(`targets.${item.targetType}`)} · {t(`reasons.${item.reasonCode}`)} · {t(`statuses.${item.status}`)}</p>
       {item.target?.title && <h2>{item.target.title}</h2>}<p className="whitespace-pre-wrap">{item.target?.body ?? t("targetUnavailable")}</p>
-      <p className="whitespace-pre-wrap">{item.details}</p><Link href={item.targetType === "discussion" ? `/support/${item.targetId}` : item.targetType === "opportunity" ? "/opportunities" : item.target?.discussionId ? `/support/${item.target.discussionId}` : "/support"} className="underline">{t("viewContent")}</Link>
+      <p className="whitespace-pre-wrap">{item.details}</p><Link href={item.targetType === "preparation_tip" ? `/preparation/tips/${item.targetId}` : item.targetType === "discussion" ? `/support/${item.targetId}` : item.targetType === "opportunity" ? "/opportunities" : item.target?.discussionId ? `/support/${item.target.discussionId}` : "/support"} className="underline">{t("viewContent")}</Link>
       {item.status === "open" && <div className="flex gap-3"><button disabled={busy} className="border p-2" onClick={() => void decide(item.id, "hide")}>{t("hide")}</button><button disabled={busy} className="border p-2" onClick={() => void decide(item.id, "dismiss")}>{t("dismiss")}</button></div>}
     </article>)}
   </div>;

@@ -31,8 +31,8 @@ export async function reportQueue(status: unknown = "open"): Promise<ReviewRepor
   if (error) throw new ContributionError("UNAVAILABLE");
   return Promise.all((data ?? []).map(async row => {
     // Admin-only target preview includes hidden content for review, no private author mapping.
-    const table = row.target_type === "discussion" ? "discussions" : row.target_type === "reply" ? "replies" : "opportunities";
-    const fields = table === "opportunities" ? "title,summary,status" : table === "discussions" ? "title,body,status" : "body,status,discussion_id";
+    const table = row.target_type === "discussion" ? "discussions" : row.target_type === "reply" ? "replies" : row.target_type === "preparation_tip" ? "preparation_tips" : "opportunities";
+    const fields = table === "opportunities" ? "title,summary,status" : table === "discussions" ? "title,body,status" : table === "replies" ? "body,status,discussion_id" : "body,status";
     const { data: target, error: targetError } = await db.from(table).select(fields).eq("id", row.target_id).maybeSingle();
     if (targetError) throw new ContributionError("UNAVAILABLE");
     const item = target as unknown as { title?: string; body?: string; summary?: string; status: string; discussion_id?: string } | null;

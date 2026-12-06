@@ -9,7 +9,8 @@
     "myExperiences": "My experiences",
     "opportunities": "Community opportunities",
     "support": "Internship Support Center",
-    "suggestCompany": "Suggest a company"
+    "suggestCompany": "Suggest a company",
+    "preparation": "Preparation Center"
   },
   "home": {
     "title": "Find Your Next Internship Step",
@@ -215,7 +216,8 @@
     "targets": {
       "discussion": "Discussion",
       "reply": "Reply",
-      "opportunity": "Opportunity"
+      "opportunity": "Opportunity",
+      "preparation_tip": "Preparation tip"
     },
     "errors": {
       "INVALID_INPUT": "Check the submitted fields.",
@@ -274,6 +276,66 @@
       "CONFLICT": "This decision is stale. Refresh the list.",
       "DUPLICATE": "A company with this name and location already exists. Refresh or search matches, then explicitly link a published company or reject.",
       "UNAVAILABLE": "Unable to confirm the request. Check saved status before trying again."
+    }
+  },
+  "preparation": {
+    "title": "Preparation Center",
+    "notice": "Use these resources and peer tips to prepare. They do not establish internship eligibility or replace official academic advice.",
+    "resources": "Curated preparation resources",
+    "sourceNotice": "Checked dates describe source review, not publication dates or a guarantee that guidance applies locally.",
+    "boundedResources": "Showing up to 50 published preparation resources.",
+    "emptyResources": "No preparation resources are available.",
+    "checked": "Source checked",
+    "unknown": "Unknown",
+    "source": "Open original source",
+    "tips": "Senior tips",
+    "peerNotice": "Community-reported tips. Contributor roles are not verified. Tips publish immediately and may be hidden after review. Translation is unavailable for preparation tips.",
+    "boundedTips": "Showing up to 50 tips, newest first.",
+    "emptyTips": "No visible tips in this view.",
+    "share": "Share a senior tip",
+    "myTips": "My preparation tips",
+    "tipDetail": "Preparation tip",
+    "anonymous": "Anonymous contributor",
+    "peerTip": "Community tip",
+    "permalink": "Open tip",
+    "tipNotice": "Share synthetic practice content only in this demo. Tips publish immediately and may be hidden after review. Do not include identifying or confidential third-party information. Public anonymity does not hide your identity from authorized administrators; your story may identify you.",
+    "body": "Your preparation tip",
+    "language": "Original language",
+    "anonymousChoice": "Publish anonymously",
+    "displayName": "Public display name",
+    "working": "Working…",
+    "uncertain": "Check My preparation tips before submitting again; a lost response may follow a successful write.",
+    "statuses": {
+      "published": "Published",
+      "hidden": "Hidden"
+    },
+    "checklistTitle": "Readiness checklist",
+    "localNotice": "Progress is saved only in this browser on this device. It is not synchronized across devices or accounts. Anyone using the same browser profile can see or change it. Clearing site data removes progress.",
+    "selfCheckNotice": "A personal reminder list, not an assessment or confirmation of eligibility.",
+    "progress": "{count} of {total} reminders checked",
+    "reset": "Reset local checklist",
+    "storage": {
+      "loading": "Loading this browser’s progress…",
+      "ready": "Saved in this browser.",
+      "invalid": "Saved checklist data cannot be read. Reset explicitly to start a new local checklist.",
+      "unavailable": "Browser storage is unavailable or saving failed. Progress is not being saved; enable storage or try resetting."
+    },
+    "checklist": {
+      "requirements": "Confirm internship and academic requirements with official sources.",
+      "resume": "Prepare a truthful resume and tailor it to the role.",
+      "portfolio": "Choose relevant work samples or a portfolio where appropriate.",
+      "companyResearch": "Research the company, role and dated source information.",
+      "interview": "Practice explaining your experience and questions for the employer.",
+      "documents": "Check requested documents and application deadlines.",
+      "supportPlan": "Identify whom to contact for academic confirmation or support."
+    },
+    "errors": {
+      "INVALID_INPUT": "Check the submitted fields.",
+      "UNAUTHENTICATED": "Please sign in to share a tip.",
+      "FORBIDDEN": "Access denied.",
+      "NOT_FOUND": "This tip is unavailable.",
+      "CONFLICT": "This action is stale. Refresh the page.",
+      "UNAVAILABLE": "Unable to confirm the request. Check your tips before trying again."
     }
   }
 }

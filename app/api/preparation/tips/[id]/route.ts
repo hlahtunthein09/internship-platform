@@ -1,0 +1,3 @@
+import { preparationTipDetail } from "@/lib/features/preparation/service.server";
+import { contributionJson, contributionError } from "@/lib/features/contributions/http.server";
+export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) { try { return contributionJson({ data: await preparationTipDetail((await params).id) }); } catch (error) { return contributionError(error); } }
