@@ -36,7 +36,7 @@ export function SubmissionList({ initialItems, admin = false }: { initialItems: 
     {message && <p role="status">{message}</p>}
     {items.length === 0 && <p>{t("empty")}</p>}
     {items.map(item => <article key={item.id} className="border rounded p-4 space-y-2">
-      <p>{t("status")}: <strong>{t(`statuses.${item.status}`)}</strong> · {item.publicAuthorName} · {t(`languages.${item.originalLanguage}`)}</p>
+      <p>{t("status")}: <strong>{t(`statuses.${item.status}`)}</strong> · {item.isAnonymous ? t("anonymousName") : item.publicAuthorName} · {t(`languages.${item.originalLanguage}`)}</p>
       <p className="whitespace-pre-wrap">{item.body}</p>
       <Link href={`/companies/${item.companyId}`} className="underline">{t("company")}</Link>
       {admin && <div className="flex gap-3">{(item.status === "pending" ? ["approve", "reject"] as const : item.status === "approved" ? ["hide"] as const : []).map(action =>

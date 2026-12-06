@@ -5,9 +5,9 @@
 **Repository:** `hlahtunthein09/internship-platform`  
 **Workspace:** `D:\Hackathon\internship_platform`  
 **Readiness:** CONDITIONAL GO for feature development; not a production-release approval.  
-**Original first slice (historical):** VS-01, now COMPLETED. Current active slice: VS-08 READY_FOR_REVIEW; VS-01–07 accepted, focused G0 PASS for the controlled prototype.
+**Original first slice (historical):** VS-01, now COMPLETED. Current active slice: VS-09 READY_FOR_REVIEW; VS-01–08 accepted, focused G0 PASS for the controlled prototype.
 
-Follow AGENTS.md for the implementation cycle and authorized autonomy. PROJECT.md is the product specification and the registry tracks current progress. Read relevant active-feature sections only; historical reports are references. PO accepted VS-07 at `d5cd3cd`, and authorized VS-08 implementation, commit and feature-branch push. PO selected device-local localStorage checklist with explicit no device/account synchronization. VS-09 remains unauthorized.
+Follow AGENTS.md for the implementation cycle and authorized autonomy. PROJECT.md is the product specification and the registry tracks current progress. Read relevant active-feature sections only; historical reports are references. PO accepted VS-08 at `1a01eb5`; acceptance and main push are recorded at `66b9457`. VS-09 implementation, commit and feature-branch push are authorized. Stop after VS-09: final UI integration, G1 and deployment require separate PO authorization. The device-local checklist remains unsynchronized across devices/accounts.
 
 ## 1. Source of truth and starting evidence
 

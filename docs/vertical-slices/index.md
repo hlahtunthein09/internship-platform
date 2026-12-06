@@ -1,6 +1,6 @@
 # Vertical Slice Task Registry
 
-**Status:** VS-01–04 COMPLETED — controlled prototype; G0 PASS — focused core integration; VS-05 COMPLETED; VS-06 COMPLETED; VS-07 COMPLETED; VS-08 COMPLETED; VS-09 authorized
+**Status:** VS-01–08 COMPLETED — controlled prototype; G0 PASS — focused core integration; VS-09 READY_FOR_REVIEW; stopped before final UI integration/G1/deployment
 **Updated:** 2026-12-06
 **Owner rule:** one active task at a time; an unresolved blocked or review-pending task still occupies the active slot unless the PO explicitly defers it.
 
@@ -16,8 +16,8 @@
 | VS-05 | Community Opportunities | P1 | COMPLETED — controlled prototype | [VS-05-community-opportunities.md](VS-05-community-opportunities.md) | `566f167` accepted main | PO accepted; opportunity reporting deferred to VS-06; practice limitations retained |
 | VS-06 | Internship Support Center | P1 | COMPLETED — controlled prototype | [VS-06-support-center.md](VS-06-support-center.md) | `14e45c3` correction; `302a40c` accepted main | PO accepted including F-01 at `14e45c3`; existing prototype limitations retained |
 | VS-07 | Company Suggestions | P1 | COMPLETED — controlled prototype | [VS-07-company-suggestions.md](VS-07-company-suggestions.md) | `d5cd3cd` implementation; `8a666d6` accepted main | PO accepted at `d5cd3cd`; existing prototype limitations retained |
-| VS-08 | Preparation Center | P2 | COMPLETED — controlled prototype | [VS-08-preparation-center.md](VS-08-preparation-center.md) | Review branch `feat/vs08-preparation-center`; baseline `8a666d6` | PO accepted at `1a01eb5`; existing prototype limitations retained |
-| VS-09 | Support Resources and Localization | P2 | PLANNED | *(create record when task starts)* | — | — |
+| VS-08 | Preparation Center | P2 | COMPLETED — controlled prototype | [VS-08-preparation-center.md](VS-08-preparation-center.md) | `1a01eb5` implementation; `66b9457` accepted main | PO accepted; existing prototype limitations retained |
+| VS-09 | Support Resources and Localization | P2 | READY_FOR_REVIEW | [VS-09-support-localization.md](VS-09-support-localization.md) | Review branch `feat/vs09-support-localization`; baseline `66b9457` | Focused checks PASS; browser interaction/layout NOT_RUN; PO independent review pending |
 | G1 | Final Demo and Release Gate | Required | PLANNED | *(create record when task starts)* | — | — |
 
 ## Supported statuses

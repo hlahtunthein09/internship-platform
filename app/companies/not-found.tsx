@@ -1,5 +1,8 @@
+"use client";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 
 export default function NotFound() {
-  return <div className="space-y-4"><h1 className="text-2xl font-bold">Company not found</h1><p>This company is unavailable or has not been published.</p><Link className="underline" href="/companies">Browse companies</Link></div>;
+  const t = useTranslations("companies");
+  return <div className="space-y-4"><h1 className="text-2xl font-bold">{t("notFound")}</h1><p>{t("notPublished")}</p><Link className="underline" href="/companies">{t("browse")}</Link></div>;
 }

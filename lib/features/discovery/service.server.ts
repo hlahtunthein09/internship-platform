@@ -12,6 +12,7 @@ function toDto(row: {
   category: string;
   source_url: string;
   source_checked_at: string | null;
+  support_kind?: "guideline" | "contact" | "external" | null;
 }): ResourceDto {
   return {
     id: row.id,
@@ -20,6 +21,7 @@ function toDto(row: {
     category: row.category as ResourceCategory,
     sourceUrl: row.source_url,
     sourceCheckedAt: row.source_checked_at,
+    supportKind: row.support_kind ?? null,
   };
 }
 
@@ -38,17 +40,23 @@ function escapeLike(input: string): string {
  */
 export async function listResources(
   params: ResourceSearchParams,
+  supportScope?: { kind: "all" | "guideline" | "contact" | "external" },
 ): Promise<ResourceListResult> {
   const supabase = createPrivilegedClient();
 
   let query = supabase
     .from("resources")
-    .select("id, title, description, category, source_url, source_checked_at", {
+    .select("id, title, description, category, source_url, source_checked_at, support_kind", {
       count: "exact",
     })
     .eq("is_published", true)
     .order("created_at", { ascending: false })
     .limit(MAX_RESULTS);
+
+  if (supportScope) {
+    query = query.not("support_kind", "is", null);
+    if (supportScope.kind !== "all") query = query.eq("support_kind", supportScope.kind);
+  }
 
   if (params.q) {
     // Escape ILIKE wildcards, then quote the operand for PostgREST filter grammar.

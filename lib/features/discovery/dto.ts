@@ -12,6 +12,7 @@ export interface ResourceDto {
   category: ResourceCategory;
   sourceUrl: string;
   sourceCheckedAt: string | null;
+  supportKind?: "guideline" | "contact" | "external" | null;
 }
 
 export interface ResourceListResult {

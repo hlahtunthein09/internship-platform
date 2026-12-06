@@ -30,16 +30,10 @@ export async function ResourceCard({ resource }: ResourceCardProps) {
           {resource.description}
         </p>
         <div className="mt-auto flex items-center justify-between gap-2">
-          {resource.sourceCheckedAt && (
             <span className="text-xs text-muted-foreground">
               {t("checkedDate")}:{" "}
-              {new Date(resource.sourceCheckedAt).toLocaleDateString("en-US", {
-                year: "numeric",
-                month: "short",
-                day: "numeric",
-              })}
+              {resource.sourceCheckedAt ? new Date(resource.sourceCheckedAt).toISOString().slice(0, 10) : t("unknown")}
             </span>
-          )}
           <a
             href={resource.sourceUrl}
             target="_blank"

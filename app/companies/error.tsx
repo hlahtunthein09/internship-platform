@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 
 export default function CompanyError() {
-  return <div role="alert" className="space-y-4"><h1 className="text-xl font-semibold">Company information is unavailable</h1><p>Please return later.</p><Link className="underline" href="/companies">Back to companies</Link></div>;
+  const t = useTranslations("companies");
+  return <div role="alert" className="space-y-4"><h1 className="text-xl font-semibold">{t("unavailable")}</h1><Link className="underline" href="/companies">{t("back")}</Link></div>;
 }

@@ -1,3 +1,3 @@
 export default function Loading() {
-  return <p role="status">Loading company information…</p>;
+  return <p role="status" aria-busy="true">…</p>;
 }

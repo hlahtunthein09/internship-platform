@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Suspense } from "react";
 
@@ -6,28 +7,30 @@ async function ErrorContent({
 }: {
   searchParams: Promise<{ error: string }>;
 }) {
+  const t = await getTranslations("auth");
   const params = await searchParams;
 
   return (
     <>
       {params?.error ? (
         <p className="text-sm text-muted-foreground">
-          Code error: {params.error}
+          {t("errorCode", { code: params.error })}
         </p>
       ) : (
         <p className="text-sm text-muted-foreground">
-          An unspecified error occurred.
+          {t("requestFailed")}
         </p>
       )}
     </>
   );
 }
 
-export default function Page({
+async function Content({
   searchParams,
 }: {
   searchParams: Promise<{ error: string }>;
 }) {
+  const t = await getTranslations("auth");
   return (
     <div className="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
       <div className="w-full max-w-sm">
@@ -35,7 +38,7 @@ export default function Page({
           <Card>
             <CardHeader>
               <CardTitle className="text-2xl">
-                Sorry, something went wrong.
+                {t("requestFailed")}
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -48,4 +51,8 @@ export default function Page({
       </div>
     </div>
   );
+}
+
+export default function Page(props: { searchParams: Promise<{ error: string }> }) {
+  return <Suspense fallback={<p aria-busy="true">…</p>}><Content {...props} /></Suspense>;
 }

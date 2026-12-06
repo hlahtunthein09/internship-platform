@@ -12,21 +12,21 @@ async function HomeContent() {
   const features = [
     {
       icon: Search,
-      title: "Discover Resources",
+      title: t("discoverTitle"),
       description:
-        "Browse curated internship listings and preparation guides from trusted sources.",
+        t("discoverDescription"),
     },
     {
       icon: Building2,
-      title: "Company Insights",
+      title: t("companyTitle"),
       description:
-        "Read real senior experiences and company profiles before you apply.",
+        t("companyDescription"),
     },
     {
       icon: Languages,
-      title: "Multilingual",
+      title: t("languageTitle"),
       description:
-        "Access content in English, Burmese, and Thai with on-demand translation.",
+        t("languageDescription"),
     },
   ];
 
@@ -70,7 +70,7 @@ async function HomeContent() {
       <footer className="border-t border-border py-6">
         <div className="max-w-5xl mx-auto px-4 text-center">
           <p className="text-xs text-muted-foreground">
-            Controlled demo with synthetic data. Not an official university service.
+            {t("disclaimer")}
           </p>
         </div>
       </footer>

@@ -1,7 +1,7 @@
 import { getRequestConfig } from "next-intl/server";
 import { cookies } from "next/headers";
+import { resolveLocale } from "@/lib/features/localization/contracts";
 
-const SUPPORTED_LOCALES = ["en", "my", "th"] as const;
 const DEFAULT_LOCALE = "en";
 
 export default getRequestConfig(async () => {
@@ -10,14 +10,7 @@ export default getRequestConfig(async () => {
   try {
     const cookieStore = await cookies();
     const cookieLocale = cookieStore.get("NEXT_LOCALE")?.value;
-    if (
-      cookieLocale &&
-      SUPPORTED_LOCALES.includes(
-        cookieLocale as (typeof SUPPORTED_LOCALES)[number],
-      )
-    ) {
-      locale = cookieLocale;
-    }
+    locale = resolveLocale(cookieLocale);
   } catch {
     // cookies() unavailable during static generation — use default
   }

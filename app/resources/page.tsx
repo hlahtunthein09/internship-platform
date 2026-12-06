@@ -58,6 +58,7 @@ async function ResourcesContent({ searchParams }: ResourcesPageProps) {
             <Input
               type="text"
               name="q"
+              aria-label={t("search")}
               placeholder={t("searchPlaceholder")}
               defaultValue={filters.q ?? ""}
               maxLength={100}
@@ -66,6 +67,7 @@ async function ResourcesContent({ searchParams }: ResourcesPageProps) {
           </div>
           <select
             name="category"
+            aria-label={t("allCategories")}
             defaultValue={filters.category ?? ""}
             className="h-9 rounded-md border border-input bg-transparent px-3 text-sm"
           >
@@ -104,8 +106,7 @@ async function ResourcesContent({ searchParams }: ResourcesPageProps) {
       <footer className="border-t border-border py-6">
         <div className="max-w-5xl mx-auto px-4 text-center">
           <p className="text-xs text-muted-foreground">
-            Resources are curated for discovery purposes. Verify all information
-            with official sources.
+            {t("disclaimer")}
           </p>
         </div>
       </footer>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages } from "next-intl/server";
+import { getMessages, getLocale } from "next-intl/server";
 import { Suspense } from "react";
 import "./globals.css";
 
@@ -24,8 +24,9 @@ const geistSans = Geist({
 
 async function IntlProvider({ children }: { children: React.ReactNode }) {
   const messages = await getMessages();
+  const locale = await getLocale();
   return (
-    <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
+    <NextIntlClientProvider locale={locale} messages={messages}><div lang={locale}>{children}</div></NextIntlClientProvider>
   );
 }
 
@@ -43,7 +44,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <Suspense fallback={children}>
+          <Suspense fallback={<p role="status" aria-busy="true">…</p>}>
             <IntlProvider>{children}</IntlProvider>
           </Suspense>
         </ThemeProvider>

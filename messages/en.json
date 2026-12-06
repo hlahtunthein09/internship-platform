@@ -10,13 +10,21 @@
     "opportunities": "Community opportunities",
     "support": "Internship Support Center",
     "suggestCompany": "Suggest a company",
-    "preparation": "Preparation Center"
+    "preparation": "Preparation Center",
+    "supportResources": "Support resources and contacts"
   },
   "home": {
     "title": "Find Your Next Internship Step",
     "subtitle": "Discover curated resources, company experiences, and practical guidance for your internship journey.",
     "browseResources": "Browse Resources",
-    "signInPrompt": "Sign in to contribute your experience"
+    "signInPrompt": "Sign in to contribute your experience",
+    "discoverTitle": "Discover resources",
+    "discoverDescription": "Browse curated internship sources and preparation guides.",
+    "companyTitle": "Company context",
+    "companyDescription": "Read synthetic peer experiences and company profiles.",
+    "languageTitle": "Multilingual access",
+    "languageDescription": "English, Burmese and Thai interface; supported public experiences have on-demand translation.",
+    "disclaimer": "Controlled demo with synthetic user data. Not an official university service."
   },
   "resources": {
     "title": "Discovery Resources",
@@ -34,7 +42,9 @@
     "error": "Failed to load resources. Please try again later.",
     "sourceLink": "Visit Source",
     "checkedDate": "Last checked",
-    "resultsCount": "{count} resources found"
+    "resultsCount": "{count} resources found",
+    "unknown": "Unknown",
+    "disclaimer": "Curated external resources. Verify information with the original source."
   },
   "footer": {
     "disclaimer": "Resources are curated for discovery purposes. Verify all information with official sources.",
@@ -94,7 +104,8 @@
       "NOT_FOUND": "This record is unavailable.",
       "CONFLICT": "This decision is stale or not allowed. Refresh the list.",
       "UNAVAILABLE": "Unable to confirm the result. Check your submissions before trying again."
-    }
+    },
+    "anonymousName": "Anonymous student"
   },
   "translation": {
     "target": "Translate to",
@@ -337,5 +348,104 @@
       "CONFLICT": "This action is stale. Refresh the page.",
       "UNAVAILABLE": "Unable to confirm the request. Check your tips before trying again."
     }
+  },
+  "common": {
+    "language": "Interface language",
+    "theme": "Color theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "auth": {
+    "login": "Sign in",
+    "signUp": "Sign up",
+    "logout": "Sign out",
+    "signedInAs": "Signed in as {email}",
+    "loginDescription": "Enter your email and password to sign in.",
+    "signUpDescription": "Create an account",
+    "email": "Email",
+    "password": "Password",
+    "repeatPassword": "Repeat password",
+    "forgot": "Forgot your password?",
+    "noAccount": "No account yet?",
+    "haveAccount": "Already have an account?",
+    "loggingIn": "Signing in…",
+    "creating": "Creating account…",
+    "passwordMismatch": "Passwords do not match.",
+    "requestFailed": "Unable to complete this request. Please try again later.",
+    "invalidCredentials": "Email or password is incorrect.",
+    "confirmFirst": "Confirm your email before signing in.",
+    "rateLimited": "Too many requests. Please wait before trying again.",
+    "checkEmail": "Check your email",
+    "resetSent": "Password reset requested",
+    "resetNotice": "If an account exists for this email, password reset instructions will be sent.",
+    "resetTitle": "Reset password",
+    "resetDescription": "Enter your email to request password reset instructions.",
+    "newPasswordDescription": "Enter your new password.",
+    "newPassword": "New password",
+    "sending": "Sending…",
+    "sendReset": "Send reset email",
+    "saving": "Saving…",
+    "savePassword": "Save new password",
+    "thanks": "Thanks for signing up",
+    "confirmNotice": "Check your email and confirm your account before signing in.",
+    "errorCode": "Error: {code}",
+    "protectedNotice": "This page is available only to signed-in users.",
+    "sessionDetails": "Your session details",
+    "nextSteps": "Continue",
+    "myContributions": "My experiences"
+  },
+  "companies": {
+    "title": "Company knowledge base",
+    "notice": "Explore company context and original student-reported experiences. Past experiences do not guarantee current eligibility.",
+    "search": "Search companies",
+    "invalid": "Enter a single search of 100 characters or fewer.",
+    "unavailable": "Company information is temporarily unavailable. Please return later.",
+    "empty": "No companies found. Try another search.",
+    "count": "{count} companies found; showing {shown}.",
+    "website": "Website",
+    "careers": "Careers",
+    "source": "Source",
+    "back": "Back to companies",
+    "context": "Curated company context.",
+    "sourceProvided": "See the linked source.",
+    "sourceMissing": "Source not provided.",
+    "checked": "Last checked",
+    "unknown": "Unknown",
+    "eligibility": "Current internship availability and eligibility are unknown. Confirm with the company and your university.",
+    "experiences": "Senior experiences",
+    "experienceNotice": "Original student-reported accounts. Narratives can identify people even when names are withheld; these are synthetic demo examples.",
+    "emptyExperiences": "No approved experiences are available for this company.",
+    "experienceCount": "Showing {shown} of {count} experiences.",
+    "anonymous": "Anonymous student",
+    "reported": "Student reported",
+    "language": "Original language",
+    "periodMissing": "Period not provided",
+    "footer": "Controlled demo with fictional companies and synthetic experiences. Verify internship eligibility and academic requirements with official sources.",
+    "notFound": "Company not found",
+    "notPublished": "This company is unavailable or has not been published.",
+    "browse": "Browse companies"
+  },
+  "supportResources": {
+    "title": "Support resources and contacts",
+    "notice": "Source-attributed guidance and general organizational contacts. This platform does not guarantee official assistance, university action or legal outcomes.",
+    "unknowns": "A named university internship adviser, academic rules, contact service languages and response times have not been verified. Ask the responsible office to confirm. A published general office contact is not a verified internship adviser.",
+    "search": "Search support resources",
+    "type": "Resource type",
+    "kinds": {
+      "all": "All types",
+      "guideline": "Guidelines",
+      "contact": "General contacts",
+      "external": "External resources"
+    },
+    "invalid": "Use a single search of up to 100 characters and a listed resource type.",
+    "unavailable": "Support resources are temporarily unavailable.",
+    "count": "{count} support resources found",
+    "bounded": "Showing up to 50 published resources.",
+    "empty": "No matching support resources.",
+    "checked": "Source checked",
+    "unknown": "Unknown",
+    "original": "Attributed source text is shown in its original language. Checked dates are not publication dates or guarantees of current service.",
+    "source": "Open official source"
   }
 }
