@@ -15,6 +15,7 @@ const DESTINATIONS = new Set([
 ]);
 const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
 const DETAIL = new RegExp(`^/(?:opportunities/${UUID}|companies/${UUID}(?:/contribute)?|support/${UUID}|preparation/tips/${UUID})$`, "i");
+const OPPORTUNITY_DETAIL = new RegExp(`^/opportunities/${UUID}$`, "i");
 const SEARCH_KEYS: Record<string, readonly string[]> = {
   "/": ["type", "compose"],
   "/resources": ["q", "category"], "/companies": ["q"], "/opportunities": ["q"], "/support/resources": ["q", "kind"],
@@ -30,8 +31,10 @@ export function validateAuthDestination(value: unknown): string | null {
     if (path.includes("%")) return null;
     const url = new URL(value, "https://internal.invalid");
     if (url.origin !== "https://internal.invalid" || url.pathname !== path || (!DESTINATIONS.has(path) && !DETAIL.test(path))) return null;
+    // Canonical discovery detail links retain title search through authentication.
+    const searchKeys = SEARCH_KEYS[path] ?? (OPPORTUNITY_DETAIL.test(path) ? ["q"] : []);
     for (const key of url.searchParams.keys()) {
-      if (!SEARCH_KEYS[path]?.includes(key) || url.searchParams.getAll(key).length !== 1) return null;
+      if (!searchKeys.includes(key) || url.searchParams.getAll(key).length !== 1) return null;
       const term = url.searchParams.get(key)!;
       if (key === "type" && !["all", "experience", "question", "opportunity", "tip"].includes(term)) return null;
       if (key === "compose" && !["experience", "question", "opportunity", "tip"].includes(term)) return null;

@@ -41,3 +41,9 @@ Use http://localhost:3000/opportunities and /resources with existing synthetic a
 4. Loading/unavailable states have controlled regression evidence; visually check slow network and retry behavior. Confirm expired/unknown deadlines never read as verified vacancies or eligibility.
 
 Manual browser geometry, hydrated navigation/history, touch/keyboard and human wording review remain NOT_RUN. No UX-04 or deployment.
+
+## Independent-review correction — authentication continuity
+
+Review at `bfb7ba7` identified that canonical opportunity detail links carry `q`, but the authentication destination query allowlist covered only static list routes. This caused contextual login to fall back to Home. Corrected `lib/features/auth/confirmation.ts` with an exact UUID opportunity-detail pattern allowing only `q`; the existing 100-character decoded query bound, duplicate-key rejection, UUID/path checks, origin checks, encoded separator/dot-segment/control rejection and hash checks remain unchanged. No other detail route gains query permissions.
+
+Four new regressions in `tests/ux03-auth-continuity.test.mjs` were RED before correction, then PASS: contextual auth-link encoding and real password-login return, confirmation destination preservation, boundary lengths/Unicode and malicious/malformed/duplicate inputs. Invalid confirmation destinations are rejected before token verification. Final affected auth run: 21 tests PASS; TypeScript and focused ESLint PASS. Existing Node module-type warning unchanged. No unrelated suites, HTTP/browser rerun, design/service/database changes, UX-04 or deployment. Commit/push authorized by PO under standing repository permission.
