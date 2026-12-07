@@ -4,6 +4,10 @@ Status: READY_FOR_REVIEW — PO manual evaluation pending. PO authorized 2026-12
 
 **Subsequent PO authorization (2026-12-07):** Commit and push the completed UX-02 changes on the current review branch. Reuse the recorded passing focused checks; manual browser evaluation remains pending. No merge or deployment authorized. Local skill installation files and credentials remain excluded.
 
+## Bounded visual refinement — authorized 2026-12-07
+
+PO accepts functional/structural direction at `ecfd9a9`. Refine palette, typography, icons, spacing, buttons and shared navigation consistency; shorten public anonymous labels through dictionaries only. Preserve layout, services, auth/privacy and fixtures. Confirm the history-only composer opening path with a focused scrolled-viewport regression, then focus/reveal the editor only when its selected type changes. Keep shared shell alignment and reserve scrollbar space across routes. Use the proposed palette with accessible text/control contrast. No commit/push/merge, UX-03, dependencies, database changes, dark mode or browser automation. Existing accepted evidence remains historical; new evidence follows below.
+
 ## Bounded plan
 
 1. Refine the existing composer entry and post hierarchy with generic avatars, four meaningful category icons, readable spacing and compact supported actions. Retain three-column desktop layout, mobile navigation, branding and green tokens. Existing forms and services remain authoritative.
@@ -42,6 +46,18 @@ Recorded `.next/dev/logs/next-development.log` contains a browser hydration mism
 | Full backend/production build/Vitest troubleshooting | NOT_RUN / DEFERRED | Reused accepted service evidence. No new schema, permissions, migration, fixture deletion, dependencies, framework upgrade, commit, push, merge or deployment. |
 
 ## PO manual evaluation
+
+### Bounded visual refinement evidence — 2026-12-07
+
+Subsequent PO authorization: commit and push this bounded refinement to `main`. Manual visual acceptance remains pending; UX-03 and deployment remain outside scope. Earlier no-commit/push statements below record the implementation-stage constraint.
+
+- Stronger semantic palette: neutral `#E9ECEA` page, white surfaces, emerald `#076B58`, darker text, defined surface borders and higher-contrast input boundaries. Flat buttons, solid desktop navigation selection, consistent icon strokes, supported font weights and compact post spacing; accepted desktop/mobile structure retained.
+- Public anonymous attribution is now “Anonymous” / “အမည်မဖော်သူ” / “ไม่ระบุชื่อ” via dictionaries. DTOs, author mappings, moderation/privacy copy, fixtures and backend behavior are unchanged.
+- Shared shell keeps the same left edge and navigation width across routes at desktop/tablet breakpoints; stable scrollbar gutter prevents scrollbar-driven horizontal movement.
+- Source inspection confirmed composer history navigation had no reveal/focus step. Controlled offscreen-viewport regression reproduced the missing behavior at negative and below-viewport positions; selection now measures the sticky header, reveals an offscreen editor and focuses its heading without invoking the mobile keyboard. A visible editor does not scroll; filters/session refresh do not retrigger selection focus. Actual browser reproduction remains NOT_RUN.
+- PASS: 42 focused UX-02/UX-01/UI-05 tests (including four refinement tests); TypeScript; focused ESLint; diff whitespace; Hallmark static sweep (0 findings). Palette test checks seven text/surface combinations at 4.5:1 and input boundaries at 3:1. Existing Node module-type notices remain unchanged.
+- PASS: existing localhost HTTP checks against approved public data in EN/MY/TH, all four filters and contextual guest composer, plus trusted synthetic student composer/login continuity. No content writes or translation calls. HTTP/static checks do not prove hydrated geometry or visual quality.
+- NOT_RUN: manual browser visual/keyboard/touch acceptance. Leave localhost at http://localhost:3000 for PO evaluation, including scrolled-feed composer opening and route changes at desktop/mobile widths. No layout hydration suppression, dependencies, DB changes, fixture changes, local skill edits, commit/push/merge, deployment or UX-03.
 
 Leave the existing network-enabled dev server at http://localhost:3000. Use designated synthetic accounts only.
 

@@ -3,31 +3,32 @@
 
 :root {
   color-scheme: light;
-  --sidebar: #172D2B;
+  --sidebar: #182321;
   --sidebar-foreground: #DFEAE5;
   --sidebar-active: #285348;
   --header-height: 4rem;
   --sidebar-width: 15.5rem;
   --shell-spacing: 1.5rem;
-  --background: #F4F6F3;
-  --foreground: #172D2B;
+  --background: #E9ECEA;
+  --foreground: #182321;
   --card: #FFFFFF;
-  --card-foreground: #172D2B;
+  --card-foreground: #182321;
   --popover: #FFFFFF;
-  --popover-foreground: #172D2B;
-  --primary: #087F69;
+  --popover-foreground: #182321;
+  --primary: #076B58;
+  --primary-hover: #055746;
   --primary-foreground: #FFFFFF;
-  --secondary: #E1F2EB;
-  --secondary-foreground: #172D2B;
-  --muted: #F4F6F3;
-  --muted-foreground: #5E7470;
-  --accent: #E1F2EB;
-  --accent-foreground: #172D2B;
+  --secondary: #D6EAE1;
+  --secondary-foreground: #182321;
+  --muted: #E9ECEA;
+  --muted-foreground: #52605B;
+  --accent: #D6EAE1;
+  --accent-foreground: #182321;
   --destructive: hsl(0 84.2% 60.2%);
   --destructive-foreground: hsl(0 0% 98%);
-  --border: #DDE6E0;
-  --input: #DDE6E0;
-  --ring: #087F69;
+  --border: #D1D9D4;
+  --input: #74867C;
+  --ring: #076B58;
   --chart-1: hsl(12 76% 61%);
   --chart-2: hsl(173 58% 39%);
   --chart-3: hsl(197 37% 24%);
@@ -53,6 +54,7 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -76,6 +78,7 @@
 }
 
 @layer base {
+  html { scrollbar-gutter: stable; }
   * {
     @apply border-border;
   }

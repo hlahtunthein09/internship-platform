@@ -2,7 +2,7 @@ import { BookOpen, BriefcaseBusiness, CircleHelp, Lightbulb, UserRound } from "l
 import type { ContentType } from "@/lib/features/community/contracts";
 
 export function GenericAvatar() {
-  return <span className="post-avatar" aria-hidden="true"><UserRound size={22} strokeWidth={1.7} /></span>;
+  return <span className="post-avatar" aria-hidden="true"><UserRound size={22} strokeWidth={2} /></span>;
 }
 export function CategoryIcon({ type }: { type: ContentType }) {
   const Icon = { experience: BookOpen, question: CircleHelp, opportunity: BriefcaseBusiness, tip: Lightbulb }[type];
