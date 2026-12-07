@@ -1,0 +1,83 @@
+/* Hallmark v2 · scope: app · shape: app screen · theme: accepted InternConnect · signature: company context with peer experience feed */
+/* Critique: compact company rows and text-first experiences replace decorative directory cards and badges. */
+/* Existing shell/tokens/PostHeader and forms retained; all new presentation is company-route scoped. */
+.companyux-page { min-width: 0; display: grid; gap: 1rem; }
+.companyux-page :where(h1, h2, h3) { text-wrap: balance; }
+.companyux-page h1 { font-size: 1.5rem; line-height: 1.4; font-weight: 700; }
+.companyux-heading-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.companyux-heading-row > a { min-height: 44px; white-space: normal; }
+.companyux-intro, .companyux-meta { font-size: .875rem; line-height: 1.7; color: var(--muted-foreground); }
+.companyux-intro { margin-block: .5rem 1rem; }
+.companyux-search { display: flex; gap: .5rem; }
+.companyux-search label { position: relative; flex: 1; min-width: 0; }
+.companyux-search label > svg { position: absolute; top: .8125rem; left: .875rem; color: var(--muted-foreground); pointer-events: none; }
+.companyux-search input { min-height: 44px; padding-left: 2.5rem; background: var(--card); border-radius: .5rem; }
+.companyux-search button { min-height: 44px; border-radius: .5rem; }
+.companyux-count { font-size: .8125rem; line-height: 1.6; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.companyux-list { padding: 0; margin: 0; list-style: none; background: var(--card); border: 1px solid var(--border); border-radius: .5rem; }
+.companyux-list > li + li { border-top: 1px solid var(--border); }
+.companyux-row { display: flex; align-items: start; gap: .875rem; padding: 1.25rem; min-height: 44px; }
+.companyux-row > svg { flex-shrink: 0; color: var(--primary); margin-top: .15rem; }
+.companyux-row > div { min-width: 0; }
+.companyux-row h2 { font-size: 1rem; line-height: 1.5; font-weight: 600; color: var(--primary); }
+.companyux-row:hover { background: var(--secondary); }
+.companyux-row:focus-visible { outline-offset: -3px; }
+.companyux-row-facts { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-block: .25rem .5rem; font-size: .8125rem; line-height: 1.6; color: var(--muted-foreground); }
+.companyux-row-facts span { display: inline-flex; align-items: center; gap: .35rem; }
+.companyux-row-facts svg { flex-shrink: 0; }
+.companyux-excerpt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: .9375rem; line-height: 1.6; }
+.companyux-disclosure { color: var(--muted-foreground); font-size: .8125rem; line-height: 1.7; padding-block: .5rem; }
+.companyux-state { border: 1px solid var(--border); border-radius: .5rem; background: var(--card); padding: 1.25rem; font-size: .9375rem; line-height: 1.7; }
+.companyux-state a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 1rem; color: var(--primary); text-decoration: underline; }
+.companyux-back { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--primary); font-size: .875rem; justify-self: start; }
+.companyux-back:hover { text-decoration: underline; }
+.companyux-profile-header { border: 1px solid var(--border); background: var(--card); border-radius: .5rem; padding: 1.5rem; }
+.companyux-profile-facts { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin-block: .5rem 1rem; color: var(--muted-foreground); font-size: .9375rem; line-height: 1.6; }
+.companyux-profile-facts p { display: inline-flex; align-items: center; gap: .4rem; }
+.companyux-profile-facts svg { flex-shrink: 0; }
+.companyux-body { font-size: .9375rem; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 80ch; }
+.companyux-profile-actions { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: 1rem; }
+.companyux-profile-actions > a { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; height: auto; white-space: normal; font-size: .875rem; }
+.companyux-profile-actions > .companyux-external { color: var(--primary); text-decoration: underline; }
+/* >=1100px: peer experiences lead, source context occupies a narrow rail. Below: context then full-width posts. */
+.companyux-profile-content { display: grid; grid-template-columns: minmax(0, 1fr) 220px; align-items: start; gap: 1.5rem; }
+.companyux-experiences { order: 1; min-width: 0; display: grid; gap: .75rem; }
+.companyux-experiences > h2 { font-size: 1.125rem; font-weight: 600; line-height: 1.5; }
+.companyux-context { order: 2; font-size: .8125rem; color: var(--muted-foreground); line-height: 1.7; display: grid; gap: .75rem; padding: .25rem 0; }
+.companyux-context h2 { font-size: .9375rem; color: var(--foreground); font-weight: 600; }
+.companyux-posts { display: grid; gap: 1rem; }
+.companyux-period { margin-bottom: .5rem; }
+.companyux-form-header { max-width: 760px; }
+.companyux-form-header p { margin-top: .5rem; color: var(--muted-foreground); font-size: .9375rem; line-height: 1.7; }
+.companyux-form { min-width: 0; max-width: 760px; background: var(--card); border: 1px solid var(--border); border-radius: .5rem; padding: 1.5rem; }
+.companyux-form :where([data-slot="card"], .workflow-panel, .student-section) { border: 0; box-shadow: none; border-radius: 0; padding: 0; }
+.companyux-form .contribution-layout { display: flex; flex-direction: column; gap: 1.25rem; margin: 0; }
+.companyux-form .contribution-guidance { order: -1; }
+.companyux-form .contribution-privacy-panel { background: transparent; border-radius: 0; padding: 0 0 1rem; border-bottom: 1px solid var(--border); color: var(--muted-foreground); font-size: .8125rem; line-height: 1.7; }
+.companyux-form .contribution-privacy-panel img { display: none; }
+.companyux-form .contribution-section { gap: 1rem; }
+.companyux-form .contribution-field-heading { font-size: 1rem; font-weight: 600; }
+.companyux-form .contribution-privacy-choice { padding: .75rem; border-radius: .5rem; background: var(--secondary); }
+.companyux-form .contribution-actions { justify-content: start; }
+.companyux-form .contribution-feedback { padding-block: .5rem; }
+.companyux-form .remaining-screen { padding: 0; margin: 0; gap: 1rem; }
+.companyux-form .workflow-note { line-height: 1.7; }
+.companyux-form .workflow-form :where(input, textarea, select) { margin-top: .4rem; }
+.companyux-form button, .companyux-form input:not([type="checkbox"]), .companyux-form select { min-height: 44px; }
+.companyux-form input:not([type="checkbox"]), .companyux-form textarea, .companyux-form select { border-radius: .5rem; background: var(--card); }
+.companyux-page :where(a, button):active { opacity: .8; }
+.companyux-page :where(button, input, textarea, select):disabled { opacity: .55; cursor: not-allowed; }
+.companyux-loading { color: var(--muted-foreground); padding: 1rem; }
+.companyux-loading > div { display: grid; gap: 1rem; margin-top: 1rem; }
+.companyux-loading span { min-height: 6rem; background: var(--card); border: 1px solid var(--border); }
+@media (max-width: 1099px) {
+  .companyux-profile-content { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .companyux-context { order: 0; padding-bottom: 1rem; border-bottom: 1px solid var(--border); gap: .4rem; }
+}
+@media (max-width: 767px) {
+  .companyux-page h1 { font-size: 1.3rem; }
+  .companyux-heading-row { align-items: start; gap: .5rem; }
+  .companyux-heading-row > a { max-width: 55%; padding-inline: .65rem; font-size: .75rem; }
+  .companyux-row, .companyux-profile-header, .companyux-form { padding: 1rem; }
+  .companyux-form .contribution-fields-row { grid-template-columns: minmax(0, 1fr); }
+}

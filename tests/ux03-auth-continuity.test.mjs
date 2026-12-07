@@ -13,7 +13,7 @@ const invalid = [
   `${detail}?q=${encodeURIComponent('ก'.repeat(101))}`, `${detail}?q=%ZZ`, `${detail}?q=%0d%0a`, `${detail}?q=%5c`,
   `${detail}?next=//evil.invalid`, `${detail}?q=a&category=guide`, `${detail}?q=a&redirect=https://evil.invalid`,
   '/opportunities/not-a-uuid?q=Developer', `/opportunities/${id}/extra?q=Developer`,
-  `/opportunities/${id}/?q=Developer`, `/companies/${id}?q=Developer`,
+  `/opportunities/${id}/?q=Developer`, `/companies/${id}?q=Developer&category=guide`,
   `/opportunities/%2f${id}?q=Developer`, `/opportunities/../opportunities/${id}?q=Developer`,
   `//evil.invalid${detail}?q=Developer`, `https://evil.invalid${detail}?q=Developer`,
   `${detail}?q=a#%0a`, `${detail}?q=a\n`,

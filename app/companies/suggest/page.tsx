@@ -1,12 +1,8 @@
-import { ScreenHeader } from "@/components/remaining-screens/screen";
-import { getTranslations } from "next-intl/server";
-import { redirect } from "next/navigation";
-import { requireActor, ContributionError } from "@/lib/features/contributions/service.server";
-import { SuggestionForm } from "@/components/suggestions/suggestion-form";
-import { authHref } from "@/lib/features/auth/navigation";
-async function Content() {
-  const t = await getTranslations("suggestions");
-  try { await requireActor(); } catch (error) { if (error instanceof ContributionError && error.code === "UNAUTHENTICATED") redirect(authHref("/auth/login", "/companies/suggest")); return <p role="alert">{t("errors.UNAVAILABLE")}</p>; }
-  return <div className="remaining-screen"><ScreenHeader title={t("title")} /><SuggestionForm /></div>;
+import { Suspense } from "react";
+import { CompanySuggestion } from "@/components/companies/company-form-pages";
+import { CompanyLoading } from "@/components/companies/company-loading";
+import type { CompanyPageParams } from "@/lib/features/companies/navigation";
+export default async function SuggestCompanyPage({ searchParams }: { searchParams: Promise<CompanyPageParams> }) {
+  const filters = await searchParams;
+  return <Suspense key={JSON.stringify(filters)} fallback={<CompanyLoading />}><CompanySuggestion searchParams={Promise.resolve(filters)} /></Suspense>;
 }
-export default function SuggestCompanyPage() { return <Content />; }

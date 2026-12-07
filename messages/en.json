@@ -649,5 +649,17 @@
     "demoNotice": "This prototype uses synthetic practice content. Verify details with the original source.",
     "categories": "Resource categories",
     "loading": "Loading internship discovery…"
+  },
+  "companyUX": {
+    "title": "Companies",
+    "suggest": "Suggest a company",
+    "search": "Search",
+    "clearSearch": "Browse all companies",
+    "retry": "Try again",
+    "share": "Share an experience",
+    "sourceContext": "Company information",
+    "contributionIntro": "Share what you learned to help other students. Your experience will be reviewed before publication.",
+    "suggestionIntro": "Help students discover a company using public information. Suggestions are reviewed before publication.",
+    "loading": "Loading company information…"
   }
 }

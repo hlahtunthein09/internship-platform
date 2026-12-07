@@ -16,9 +16,11 @@ const DESTINATIONS = new Set([
 const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
 const DETAIL = new RegExp(`^/(?:opportunities/${UUID}|companies/${UUID}(?:/contribute)?|support/${UUID}|preparation/tips/${UUID})$`, "i");
 const OPPORTUNITY_DETAIL = new RegExp(`^/opportunities/${UUID}$`, "i");
+const COMPANY_CONTEXT = new RegExp(`^/companies/${UUID}(?:/contribute)?$`, "i");
 const SEARCH_KEYS: Record<string, readonly string[]> = {
   "/": ["type", "compose"],
   "/resources": ["q", "category"], "/companies": ["q"], "/opportunities": ["q"], "/support/resources": ["q", "kind"],
+  "/companies/suggest": ["q"],
 };
 const CONTROL_OR_BACKSLASH = /[\u0000-\u001f\u007f\\]/;
 
@@ -31,8 +33,8 @@ export function validateAuthDestination(value: unknown): string | null {
     if (path.includes("%")) return null;
     const url = new URL(value, "https://internal.invalid");
     if (url.origin !== "https://internal.invalid" || url.pathname !== path || (!DESTINATIONS.has(path) && !DETAIL.test(path))) return null;
-    // Canonical discovery detail links retain title search through authentication.
-    const searchKeys = SEARCH_KEYS[path] ?? (OPPORTUNITY_DETAIL.test(path) ? ["q"] : []);
+    // Canonical discovery/company links retain bounded search through authentication.
+    const searchKeys = SEARCH_KEYS[path] ?? (OPPORTUNITY_DETAIL.test(path) || COMPANY_CONTEXT.test(path) ? ["q"] : []);
     for (const key of url.searchParams.keys()) {
       if (!searchKeys.includes(key) || url.searchParams.getAll(key).length !== 1) return null;
       const term = url.searchParams.get(key)!;
