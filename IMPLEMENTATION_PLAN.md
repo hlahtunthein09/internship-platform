@@ -187,4 +187,6 @@ UI-04 accepted at `4289e7d`; acceptance `f8cf0d7` merged/pushed to main normally
 
 ## UX-01 — Community Home and Navigation — 2026-12-07
 
+**Subsequent active slice (2026-12-07): UX-03 Internship Discovery.** PO accepts UX-02 visual baseline `25d5ecd`; the bounded [UX-03 plan/evidence](docs/vertical-slices/UX-03-internship-discovery.md) governs the three discovery routes only. Reuse approved services, search/category bounds and shared identity. Standing AGENTS.md Git authorization applies; UX-04 and deployment remain outside scope. Earlier UI/UX authorization paragraphs below are historical checkpoints.
+
 PO accepted the UX recovery proposal with five primary destinations and authorized bounded implementation under PROJECT.md D11. [UX-01 task record](docs/vertical-slices/UX-01-community-home.md) owns the implementation plan/evidence. Preserve UI-05 checkpoint and accepted services; replace only the shared shell, home/feed/filter/composer and necessary authentication continuity. No full-site redesign, dependencies, database permission changes, automated browsers, commit/push or deployment. Return a running localhost application for PO manual evaluation.

@@ -297,6 +297,8 @@ Explicit PO authorization approves these decisions for the controlled practice p
 
 **Repository integration authorization (PO, 2026-12-07):** Subsequently authorized merging all agent-created branch work into `main` and permits future direct-main editing, commit and push for this personal training project. This supersedes earlier Git-only restrictions; feature scope, synthetic-data/security boundaries, pending manual checks and deployment/public-release restrictions remain in force. Standing permission is recorded in AGENTS.md.
 
+**UX-03 authorization (PO, 2026-12-07):** UX-02 visual direction accepted at main `25d5ecd162a3a5688fe3914860e18043be283a78`. Authorizes Internship Discovery only: compact /opportunities results with desktop list/detail and conventional mobile routes, canonical /opportunities/[id] links/history, /resources search and instant URL category filters, existing public source/company/deadline information, reporting and honest states/disclosures. Preserve shared identity, home, services/DTOs/permissions, EN/MY/TH and existing fixtures. Hallmark/Astryx/LinkedIn Jobs are interaction references only. No new dependencies, database architecture, fabricated metadata, unsupported applications/social features, automated browsers, UX-04 or deployment. [UX-03 task record](docs/vertical-slices/UX-03-internship-discovery.md) owns evidence; standing repository authorization applies.
+
 ## E. Decision log and approval
 
 | Decision | Approved choice | Status |
