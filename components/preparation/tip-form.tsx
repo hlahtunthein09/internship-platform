@@ -8,13 +8,14 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { sendPreparationTip } from "@/lib/features/preparation/client";
 import { SupportApiError } from "@/lib/features/support/client";
-export function TipForm({ onUnauthenticated }: { onUnauthenticated?: () => void } = {}) {
+export function TipForm({ onUnauthenticated, beforeSubmit }: { onUnauthenticated?: () => void; beforeSubmit?: () => Promise<boolean> } = {}) {
   const languages = useTranslations("contributions.languages");
   const t = useTranslations("preparation"), router = useRouter();
   const [anonymous, setAnonymous] = useState(true), [busy, setBusy] = useState(false), [done, setDone] = useState(false), [uncertain, setUncertain] = useState(false), [message, setMessage] = useState("");
   async function submit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault(); const form = new FormData(event.currentTarget); setBusy(true); setMessage("");
     try {
+      if (beforeSubmit && !await beforeSubmit()) return;
       const result = await sendPreparationTip({ body: String(form.get("body")), originalLanguage: String(form.get("language")) as "en" | "my" | "th" | "unknown", isAnonymous: anonymous,
         ...(!anonymous ? { displayName: String(form.get("displayName")) } : {}) });
       setDone(true); router.push(`/preparation/tips/${result.id}`); router.refresh();

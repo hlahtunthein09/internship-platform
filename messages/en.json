@@ -131,7 +131,8 @@
       "PROVIDER_FAILED": "Translation provider failed. Original text remains available.",
       "CACHE_FAILED": "Translation cache unavailable. Original text remains available.",
       "UNAVAILABLE": "Translation unavailable. Original text remains available."
-    }
+    },
+    "seeTranslation": "See translation"
   },
   "opportunities": {
     "title": "Community opportunities",
@@ -566,7 +567,6 @@
     "chooseCompany": "Choose a published company",
     "suggestCompany": "Suggest a company",
     "companiesUnavailable": "Company choices are unavailable. Refresh before sharing an experience.",
-    "ordering": "A bounded mix of public posts, alternating by type. Not a global timeline.",
     "unavailable": "Could not load: {types}. Other available posts are shown.",
     "retry": "Reload posts",
     "empty": "No public posts in this selection yet.",
@@ -590,6 +590,26 @@
     "mySuggestions": "My company suggestions",
     "myTips": "My preparation tips",
     "myReports": "My reports",
-    "continueReading": "Continue reading"
+    "continueReading": "Continue reading",
+    "composerPrompt": "Ask or share something…",
+    "composeTypes": {
+      "experience": "Experience",
+      "question": "Question",
+      "opportunity": "Opportunity",
+      "tip": "Tip"
+    },
+    "postActions": {
+      "details": "Details",
+      "company": "Company",
+      "source": "Source",
+      "shareExperience": "Share yours",
+      "reply": "Reply",
+      "readTip": "Read tip"
+    },
+    "accountChanged": "You signed in with a different account. Your previous draft was cleared. You can start a new post.",
+    "checkingSession": "Checking your session…",
+    "sessionUnavailable": "We could not verify your session. Your draft is kept here, and nothing was submitted.",
+    "retrySession": "Check again",
+    "aboutCommunity": "About this community"
   }
 }

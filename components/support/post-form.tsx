@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { askQuestion, addReply, SupportApiError } from "@/lib/features/support/client";
 
-export function PostForm({ discussionId, onUnauthenticated }: { discussionId?: string; onUnauthenticated?: () => void }) {
+export function PostForm({ discussionId, onUnauthenticated, beforeSubmit }: { discussionId?: string; onUnauthenticated?: () => void; beforeSubmit?: () => Promise<boolean> }) {
   const languages = useTranslations("contributions.languages");
   const t = useTranslations("support"), router = useRouter();
   const [anonymous, setAnonymous] = useState(true), [busy, setBusy] = useState(false), [done, setDone] = useState(false), [uncertain, setUncertain] = useState(false), [message, setMessage] = useState("");
@@ -16,6 +16,7 @@ export function PostForm({ discussionId, onUnauthenticated }: { discussionId?: s
     const value = { body: String(form.get("body")), originalLanguage: String(form.get("language")) as "en" | "my" | "th" | "unknown", isAnonymous: anonymous,
       ...(!anonymous ? { displayName: String(form.get("displayName")) } : {}) };
     try {
+      if (beforeSubmit && !await beforeSubmit()) return;
       const result = discussionId ? await addReply(discussionId, value) : await askQuestion({ ...value, title: String(form.get("title")) });
       setDone(true); setMessage(t("published"));
       if (!discussionId) router.push(`/support/${result.id}`);

@@ -12,7 +12,7 @@ import { submitContribution, ContributionApiError } from "@/lib/features/contrib
 import type { SubmissionInput } from "@/lib/features/contributions/schemas";
 import "@/components/student-screens/company-screens.css";
 
-export function ContributionForm({ companyId, onUnauthenticated }: { companyId: string; onUnauthenticated?: () => void }) {
+export function ContributionForm({ companyId, onUnauthenticated, beforeSubmit }: { companyId: string; onUnauthenticated?: () => void; beforeSubmit?: () => Promise<boolean> }) {
   const t = useTranslations("contributions");
   const [anonymous, setAnonymous] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -23,6 +23,7 @@ export function ContributionForm({ companyId, onUnauthenticated }: { companyId: 
     const values = new FormData(event.currentTarget);
     setBusy(true); setMessage("");
     try {
+      if (beforeSubmit && !await beforeSubmit()) return;
       await submitContribution(companyId, {
         body: String(values.get("body")), originalLanguage: values.get("language") as SubmissionInput["originalLanguage"],
         isAnonymous: anonymous, occurredPeriod: String(values.get("period") ?? ""),

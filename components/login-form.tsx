@@ -24,7 +24,7 @@ export function LoginForm({
   next,
   onAuthenticated,
   ...props
-}: React.ComponentPropsWithoutRef<"div"> & { next?: string; onAuthenticated?: () => void }) {
+}: React.ComponentPropsWithoutRef<"div"> & { next?: string; onAuthenticated?: (userId: string) => void }) {
   const t = useTranslations("auth");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -39,12 +39,15 @@ export function LoginForm({
     setError(null);
 
     try {
-      const { error } = await supabase.auth.signInWithPassword({
+      const { data, error } = await supabase.auth.signInWithPassword({
         email,
         password,
       });
       if (error) throw error;
-      if (onAuthenticated) onAuthenticated();
+      if (onAuthenticated) {
+        if (!data.user?.id) throw new Error("Missing authenticated identity");
+        onAuthenticated(data.user.id);
+      }
       else router.push(authDestination(next));
       router.refresh();
     } catch (error: unknown) {

@@ -8,13 +8,14 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { OpportunityApiError, submitOpportunity } from "@/lib/features/opportunities/client";
 
-export function OpportunityForm({ companies, onUnauthenticated }: { companies: { id: string; name: string }[]; onUnauthenticated?: () => void }) {
+export function OpportunityForm({ companies, onUnauthenticated, beforeSubmit }: { companies: { id: string; name: string }[]; onUnauthenticated?: () => void; beforeSubmit?: () => Promise<boolean> }) {
   const t = useTranslations("opportunities"), errors = useTranslations("contributions");
   const [busy, setBusy] = useState(false), [done, setDone] = useState(false), [uncertain, setUncertain] = useState(false), [message, setMessage] = useState("");
   async function submit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault(); const form = new FormData(event.currentTarget);
     setBusy(true); setMessage("");
     try {
+      if (beforeSubmit && !await beforeSubmit()) return;
       const optional = Object.fromEntries(["requirements", "sourceDate", "deadline", "lastCheckedAt", "companyId"].flatMap(key => {
         const value = String(form.get(key) ?? "").trim(); return value ? [[key, value]] : [];
       }));
