@@ -1,3 +1,4 @@
+import { RemainingLoading } from "@/components/remaining-screens/ux06-loading";
 import { ScreenHeader, ScreenPanel } from "@/components/remaining-screens/screen";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -17,5 +18,5 @@ async function Content() {
   return <><ScreenHeader title={t("myTitle")} /><Button asChild variant="outline"><Link href="/companies">{t("browse")}</Link></Button><SubmissionList initialItems={items} /></>;
 }
 export default function MyExperiencesPage() {
-  return <><main className="shell-page remaining-screen"><Suspense fallback={<p aria-busy="true">…</p>}><Content /></Suspense></main></>;
+  return <><main className="shell-page remaining-screen"><Suspense fallback={<RemainingLoading />}><Content /></Suspense></main></>;
 }

@@ -1,0 +1,89 @@
+/* Hallmark v2 · scope: app · shape: app screen · theme: accepted InternConnect · signature: compact personal activity and review lists */
+/* waive F6: status selectors contain localized prose, not numerical data; checklist progress uses tabular numerals. */
+/* waive F7: identical input treatments intentionally unify existing forms and moderation fields; surfaces and rows use distinct treatments. */
+/* Critique: task hierarchy, flat rows and readable forms replace decorative panels; all changes are route-scoped. */
+.ux06-screen { min-width: 0; }
+.ux06-screen :where(.student-page-header,.student-icon-tile) { animation: none; }
+.ux06-screen .moderation-workflow > button { justify-self: start; }
+.ux06-screen :where(.remaining-screen, .workflow-list) { gap: 1rem; }
+.ux06-screen :where(.workflow-header, .workflow-panel, [data-auth-card]) { border-radius: .5rem; box-shadow: none; padding: 1.25rem; }
+.ux06-screen .workflow-header { background: transparent; border: 0; padding: .25rem 0 .75rem; }
+.ux06-screen .workflow-header-row { align-items: flex-start; gap: .75rem; }
+.ux06-screen .workflow-header .student-icon-tile { width: auto; height: auto; padding: .25rem 0; background: transparent; color: var(--primary); border-radius: 0; }
+.ux06-screen :where(h1,h2,h3) { min-width: 0; overflow-wrap: break-word; text-wrap: balance; }
+.ux06-screen h1 { font-size: 1.5rem; line-height: 1.5; font-weight: 700; letter-spacing: normal; }
+.ux06-screen :where(h2,.workflow-card-title) { font-size: 1.0625rem; line-height: 1.6; font-weight: 650; }
+.ux06-screen h3 { font-size: 1rem; line-height: 1.6; }
+.ux06-screen p { line-height: 1.75; overflow-wrap: anywhere; }
+.ux06-screen :where(.workflow-header p,.workflow-meta,.workflow-note,.ux06-section-heading p,.ux06-resources > p) { font-size: .875rem; color: var(--muted-foreground); }
+.ux06-screen .workflow-panel { gap: .75rem; }
+.ux06-screen .workflow-note { padding: .75rem 1rem; border-radius: .375rem; box-shadow: none; }
+.ux06-screen .workflow-actions { gap: .5rem; }
+.ux06-screen :where(button, .workflow-actions a) { border-radius: .375rem; min-height: 44px; height: auto; white-space: normal; }
+.ux06-screen .workflow-form { gap: 1rem; }
+.ux06-screen :where(button,a):active { filter: brightness(.94); }
+.ux06-screen [role="status"] { font-variant-numeric: tabular-nums; }
+.ux06-screen .workflow-form :where(input:not([type="checkbox"]),textarea,select), .ux06-screen .moderation-workflow select { background: var(--card); border: 1px solid var(--input); border-radius: .375rem; font-size: .9375rem; min-width: 0; max-width: 100%; padding: .625rem .75rem; }
+.ux06-screen .workflow-form :where(input:not([type="checkbox"]),select), .ux06-screen .moderation-workflow select { min-height: 44px; }
+.ux06-screen .workflow-form :where(input,select,textarea)[aria-invalid="true"] { border-color: var(--destructive); }
+.ux06-screen .workflow-form fieldset { gap: 1rem; }
+.ux06-screen .workflow-form textarea { line-height: 1.75; }
+.ux06-screen .workflow-form > form { margin: 0; }
+.ux06-screen :where(a,button,input,select,textarea,summary):focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+.ux06-screen :where(a,button,input,select,textarea) { scroll-margin-block: calc(var(--header-height) + 1rem) 6rem; }
+.ux06-screen .moderation-workflow > article { padding: 1rem 1.25rem; border-radius: .5rem; box-shadow: none; }
+.ux06-screen .managed-opportunity .student-list-card { border: 0; padding: 0; box-shadow: none; border-radius: 0; gap: .75rem; }
+.ux06-screen .managed-opportunity .student-icon-tile { display: none; }
+.ux06-screen .managed-opportunity .student-card-description { display: block; -webkit-line-clamp: unset; }
+.ux06-screen .workflow-meta { gap: .375rem .75rem; }
+.ux06-screen [data-status] { display: inline-flex; align-items: center; width: fit-content; padding: .2rem .625rem; border: 1px solid var(--input); border-radius: .25rem; color: var(--foreground); background: var(--card); font-size: .8125rem; line-height: 1.5; font-weight: 600; }
+.ux06-screen :is([data-status="approved"],[data-status="published"]) { background: var(--secondary); border-color: var(--primary); color: var(--primary); }
+.ux06-screen :is([data-status="hidden"],[data-status="rejected"],[data-status="dismissed"]) { background: var(--muted); color: var(--muted-foreground); }
+.ux06-screen > .workflow-nav { width: 100%; margin-inline: auto; margin-top: 1.5rem; }
+.ux06-screen .workflow-nav { gap: .25rem; padding: .375rem; border-radius: .5rem; }
+.ux06-screen .workflow-nav a { min-height: 44px; border-radius: .375rem; font-size: .8125rem; }
+.ux06-account-list { display: grid; }
+.ux06-account-list a { display: flex; align-items: center; gap: .75rem; padding: .75rem .25rem; min-height: 48px; font-size: .9375rem; font-weight: 600; }
+.ux06-account-list a + a { border-top: 1px solid var(--border); }
+.ux06-account-list a:hover { color: var(--primary); background: var(--accent); }
+.ux06-account-list svg { color: var(--primary); flex-shrink: 0; }
+.ux06-screen .account-dashboard dl { margin-block: .25rem; }
+.ux06-screen .community-checklist { gap: 0; }
+.ux06-screen .community-checklist-item { border: 0; border-bottom: 1px solid var(--border); border-radius: 0; padding: .875rem .5rem; font-size: .9375rem; }
+.ux06-screen .community-checklist-item:has(:checked) { background: var(--accent); border-color: var(--border); }
+.ux06-progress { display: block; width: 100%; height: .5rem; border: 0; border-radius: .25rem; overflow: hidden; appearance: none; accent-color: var(--primary); background: var(--muted); }
+.ux06-progress::-webkit-progress-bar { background: var(--muted); }
+.ux06-progress::-webkit-progress-value { background: var(--primary); }
+.ux06-progress::-moz-progress-bar { background: var(--primary); }
+.ux06-tips, .ux06-section-heading { display: grid; gap: .75rem; min-width: 0; }
+.ux06-screen .ux06-tip { gap: .875rem; }
+.ux06-tip-actions { display: grid; gap: .5rem; border-top: 1px solid var(--border); padding-top: .75rem; }
+.ux06-tip-actions > a { display: flex; align-items: center; min-height: 44px; width: fit-content; font-size: .875rem; font-weight: 600; }
+.ux06-screen .report-control { padding: .5rem .75rem; border-radius: .375rem; }
+.ux06-screen .report-control summary { min-height: 44px; align-content: center; }
+.ux06-screen .ux06-resources .workflow-divider { gap: .5rem; }
+.ux06-screen .ux06-resources .workflow-divider > p { font-size: .875rem; }
+.ux06-screen.auth-screen { max-width: 480px; }
+.ux06-screen [data-auth-card] { padding: .25rem; }
+.ux06-screen [data-auth-card] > :where(div) { padding: 1.25rem; }
+.ux06-screen [data-auth-card] [data-auth-title] { font-size: 1.5rem; line-height: 1.5; }
+.ux06-screen [data-auth-card] .workflow-form .gap-6 { gap: 1rem; }
+.ux06-loading { display: grid; gap: 1rem; padding: 1.25rem; color: var(--muted-foreground); font-size: .875rem; }
+.ux06-loading > div { display: grid; gap: .75rem; }
+.ux06-loading span { display: block; height: 1rem; width: 75%; border-radius: .25rem; background: var(--border); }
+.ux06-loading span:last-child { width: 50%; }
+@media (max-width: 767px) {
+ .ux06-screen :where(.workflow-header,.workflow-panel) { padding: 1rem; }
+ .ux06-screen .workflow-header { padding: .25rem 0 .5rem; }
+ .ux06-screen > .workflow-nav { width: 100%; margin-top: .75rem; }
+ .ux06-screen .workflow-nav a { flex: 1 1 40%; justify-content: flex-start; }
+ .ux06-screen .moderation-workflow > article { padding: 1rem; }
+ .ux06-screen .workflow-actions > :where(a,button) { flex: 1 1 auto; }
+ .ux06-screen .workflow-form select { width: 100%; }
+ .ux06-screen [data-auth-card] > div { padding: 1rem; }
+}
+
+.ux06-admin .moderation-workflow :where(input:not([type="checkbox"]),textarea) { border: 1px solid var(--input); border-radius: .375rem; background: var(--card); color: var(--foreground); font-size: .9375rem; padding: .625rem .75rem; min-height: 44px; max-width: 100%; }
+.ux06-admin .moderation-workflow summary { min-height: 44px; align-content: center; color: var(--primary); font-weight: 600; cursor: pointer; }
+.ux06-admin .moderation-workflow button:not([class*="bg-primary"]) { border-color: var(--input); }
+.ux06-screen .remaining-screen > a { justify-self: start; }

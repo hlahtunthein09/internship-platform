@@ -1,6 +1,6 @@
 # Vertical Slice Task Registry
 
-**Status:** VS-01–09 COMPLETED — accepted controlled prototype scope; G0 PASS — focused core integration; feature implementation FROZEN; UI-02–04 accepted; UI-05 checkpoint preserved; UX-01 working design baseline; UX-02 visual direction accepted; UX-03/04 independent reviews passed, manual pending; UX-05 READY_FOR_REVIEW
+**Status:** VS-01–09 COMPLETED — accepted controlled prototype scope; G0 PASS — focused core integration; feature implementation FROZEN; UI-02–04 accepted; UI-05 checkpoint preserved; UX-01 working design baseline; UX-02 visual direction accepted; UX-03–05 independent reviews passed, manual pending; UX-06 READY_FOR_REVIEW
 **Updated:** 2026-12-07
 **Owner rule:** one active task at a time; an unresolved blocked or review-pending task still occupies the active slot unless the PO explicitly defers it.
 
@@ -28,7 +28,8 @@
 | G1 | Final Demo and Release Gate | Required | PLANNED | *(create record when task starts)* | — | — |
 | UX-03 | Internship Discovery | UX | READY_FOR_ACCEPTANCE | [UX-03-internship-discovery.md](UX-03-internship-discovery.md) | `79057d3` independent review PASS | Non-blocking notes; full manual browser acceptance pending; UX-04 explicitly authorized |
 | UX-04 | Company & Experience Pages | UX | READY_FOR_ACCEPTANCE | [UX-04-company-experiences.md](UX-04-company-experiences.md) | `a5d3a73` independent review PASS | Full manual acceptance and reading-order note retained for final accessibility verification; UX-05 explicitly authorized |
-| UX-05 | Community Discussions and Support | UX | READY_FOR_REVIEW | [UX-05-community-support.md](UX-05-community-support.md) | UX-04 `a5d3a73` reviewed baseline | Focused tests/typecheck/lint/HTTP PASS; bounded support routes; full manual browser acceptance pending; no UX-06/deployment |
+| UX-05 | Community Discussions and Support | UX | READY_FOR_ACCEPTANCE | [UX-05-community-support.md](UX-05-community-support.md) | `03f62c9` independent review PASS | Non-blocking notes; all manual acceptance requirements retained; UX-06 separately authorized |
+| UX-06 | Account, Preparation and Remaining Screens | UX | READY_FOR_REVIEW | [UX-06-account-preparation-remaining.md](UX-06-account-preparation-remaining.md) | `03f62c9` reviewed baseline | Final bounded redesign stage; preserve all manual acceptance; no demo data/G1/deployment |
 
 ## Frozen feature checkpoint — 2026-12-06
 
@@ -50,7 +51,7 @@ Subsequently, PO authorized committing and pushing the bounded UX-02 refinement 
 
 ## Supported statuses
 
-Latest PO decision: independent UX-04 review at `a5d3a73` passed; full manual browser acceptance and its reading-order note remain pending. UX-05 is the sole active slice. Historical feature/Git restrictions above are superseded only by current bounded authorization and standing AGENTS.md permission. UX-06/deployment remain unauthorized.
+Latest PO decision: independent UX-05 review at `03f62c9` passed with non-blocking notes. UX-06 is the final bounded redesign stage, now ready for review. All outstanding manual browser acceptance, UX-04 reading order and UX-05 disclosure/fragment-focus notes remain pending for the final integration gate. Standing main commit/push is authorized; no demo data changes, G1 or deployment.
 
 PLANNED · ACTIVE · BLOCKED · HUMAN_ACTION_REQUIRED · READY_FOR_REVIEW · CHANGES_REQUIRED · READY_FOR_ACCEPTANCE · COMPLETED · DEFERRED
 

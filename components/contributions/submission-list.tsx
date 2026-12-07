@@ -38,7 +38,7 @@ export function SubmissionList({ initialItems, admin = false }: { initialItems: 
     {message && <p className="workflow-note" role="status">{message}</p>}
     {items.length === 0 && <ScreenPanel className="workflow-empty">{t("empty")}</ScreenPanel>}
     {items.map(item => <ScreenPanel role="article" key={item.id}>
-      <p className="workflow-meta">{t("status")}: <strong>{t(`statuses.${item.status}`)}</strong> · {item.isAnonymous ? t("anonymousName") : item.publicAuthorName} · {t(`languages.${item.originalLanguage}`)}</p>
+      <p className="workflow-meta"><strong data-status={item.status}>{t("status")}: {t(`statuses.${item.status}`)}</strong><span>{item.isAnonymous ? t("anonymousName") : item.publicAuthorName}</span><span>{t(`languages.${item.originalLanguage}`)}</span></p>
       <p className="whitespace-pre-wrap">{item.body}</p>
       <Link href={`/companies/${item.companyId}`} className="underline">{t("company")}</Link>
       {admin && <div className="workflow-actions workflow-divider">{(item.status === "pending" ? ["approve", "reject"] as const : item.status === "approved" ? ["hide"] as const : []).map(action =>

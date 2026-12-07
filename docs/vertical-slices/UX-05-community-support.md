@@ -1,6 +1,6 @@
 # UX-05 — Community Discussions and Support
 
-Status: READY_FOR_REVIEW · 2026-12-07 · baseline `a5d3a737572097c35d080704a8a7225c2936c0a7`.
+Status: READY_FOR_ACCEPTANCE · 2026-12-07 · baseline `a5d3a737572097c35d080704a8a7225c2936c0a7`.
 
 PO records independent UX-04 review PASS with non-blocking notes. Retain its source-context/experience reading-order note for final accessibility verification. Full manual browser acceptance remains pending. UX-05 authorizes only /support, /support/[id], /support/ask and /support/resources; standing AGENTS.md direct-main commit/push applies. PROJECT.md is authority; no UX-06 or deployment.
 
@@ -41,3 +41,7 @@ Leave http://localhost:3000/support and /support/resources running; use existing
 5. Preserve UX-04's non-blocking source-context/experience reading-order note for final accessibility verification. All prior pending full manual acceptance remains pending.
 
 No new dependencies, migrations, fixture deletion, UX-06 or deployment.
+
+## Subsequent independent checkpoint
+
+PO records independent review PASS at `03f62c974beea9cd3a2fe98c4f246a51d64db540` with non-blocking notes and authorizes UX-06 separately. All manual acceptance requirements above remain pending, including report disclosure activation, same-page/hash return focus, expired-session drafts, keyboard/mobile and the retained UX-04 reading-order note. No full manual acceptance or release is implied.

@@ -1,3 +1,4 @@
+import { RemainingLoading } from "@/components/remaining-screens/ux06-loading";
 import { PenLine } from "lucide-react";
 import { ScreenHeader, ScreenPanel } from "@/components/remaining-screens/screen";
 import { getTranslations } from "next-intl/server";
@@ -12,5 +13,5 @@ async function Content() {
   return <div className="remaining-screen"><ScreenHeader title={t("share")} icon={<PenLine />} /><ScreenPanel><TipForm /></ScreenPanel></div>;
 }
 export default function ContributeTipPage() {
-  return <Suspense fallback={<p aria-busy="true">…</p>}><Content /></Suspense>;
+  return <Suspense fallback={<RemainingLoading />}><Content /></Suspense>;
 }

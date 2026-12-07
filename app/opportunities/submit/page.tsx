@@ -1,3 +1,5 @@
+import { RemainingLoading } from "@/components/remaining-screens/ux06-loading";
+import "@/components/remaining-screens/ux06.css";
 import { ScreenHeader } from "@/components/remaining-screens/screen";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
@@ -17,5 +19,5 @@ async function Content() {
   return <><ScreenHeader title={t("share")} /><OpportunityForm companies={companies} /></>;
 }
 export default function SubmitOpportunityPage() {
-  return <><main className="shell-page remaining-screen"><Suspense fallback={<p aria-busy="true">…</p>}><Content /></Suspense></main></>;
+  return <><main className="shell-page remaining-screen ux06-screen"><Suspense fallback={<RemainingLoading />}><Content /></Suspense></main></>;
 }

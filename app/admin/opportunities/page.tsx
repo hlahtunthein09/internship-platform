@@ -1,3 +1,4 @@
+import { RemainingLoading } from "@/components/remaining-screens/ux06-loading";
 import { ScreenHeader, ScreenPanel } from "@/components/remaining-screens/screen";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
@@ -15,5 +16,5 @@ async function Content() {
   return <><ScreenHeader title={t("adminTitle")} /><OpportunityManager initialItems={items} admin /></>;
 }
 export default function AdminOpportunitiesPage() {
-  return <><main className="shell-page remaining-screen"><Suspense fallback={<p aria-busy="true">…</p>}><Content /></Suspense></main></>;
+  return <><main className="shell-page remaining-screen"><Suspense fallback={<RemainingLoading />}><Content /></Suspense></main></>;
 }

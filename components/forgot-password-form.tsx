@@ -64,7 +64,7 @@ export function ForgotPasswordForm({
           </CardContent>
         </Card>
       ) : (
-        <Card>
+        <Card data-auth-card>
           <CardHeader>
             <CardTitle><h1 data-auth-title>{t("resetTitle")}</h1></CardTitle>
             <CardDescription>

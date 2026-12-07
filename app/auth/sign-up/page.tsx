@@ -1,3 +1,4 @@
+import { RemainingLoading } from "@/components/remaining-screens/ux06-loading";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { SignUpForm } from "@/components/sign-up-form";
@@ -11,5 +12,5 @@ async function Content({ searchParams }: { searchParams: Promise<{ next?: string
   return <SignUpForm next={next} />;
 }
 export default function Page(props: { searchParams: Promise<{ next?: string | string[] }> }) {
-  return <Suspense fallback={<p aria-busy="true">…</p>}><Content {...props} /></Suspense>;
+  return <Suspense fallback={<RemainingLoading />}><Content {...props} /></Suspense>;
 }

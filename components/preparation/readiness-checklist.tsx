@@ -20,6 +20,7 @@ export function ReadinessChecklist({ labels }: { labels: ChecklistLabels }) {
   return <ScreenPanel role="region" aria-labelledby="readiness-title"><h2 id="readiness-title" className="workflow-card-title">{labels.title}</h2>
     <p className="workflow-note">{labels.notice}</p><p className="text-sm text-muted-foreground">{labels.guidance}</p>
     <p role="status">{snapshot.status === "ready" ? labels.progress.replace("{count}", String(snapshot.completed.length)).replace("{total}", String(CHECKLIST_IDS.length)) : labels.storage[snapshot.status]}</p>
+    {snapshot.status === "ready" && <progress aria-labelledby="readiness-title" value={snapshot.completed.length} max={CHECKLIST_IDS.length} className="ux06-progress" />}
     <fieldset disabled={snapshot.status !== "ready"} className="community-checklist"><legend className="sr-only">{labels.title}</legend>
       {CHECKLIST_IDS.map(id => <label className="community-checklist-item" key={id}><input type="checkbox" checked={snapshot.completed.includes(id)} onChange={() => store.toggle(id)} /> {labels.items[id]}</label>)}
     </fieldset><Button variant="outline" disabled={snapshot.status === "loading"} className="justify-self-start" onClick={() => store.reset()}>{labels.reset}</Button>
