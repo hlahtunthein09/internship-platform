@@ -24,6 +24,8 @@ Within the active feature and designated practice project, independently impleme
 
 Ask PO only for material product decisions, destructive actions, security issues, external billing commitments or access blockers requiring human action. No per-command/test/UUID approvals. VS-01 through VS-03 are accepted for the controlled prototype; VS-04 is authorized and active. No commit, push, submission or deployment without authorization. Public release requires stronger reporting, moderation and operational safeguards.
 
+**Standing repository authorization (PO, 2026-12-07):** This is the PO's personal training project. The agent may merge its existing feature branches into `main`, work directly on `main`, commit and push routine authorized changes without renewed per-command approval. Preserve existing work and security/domain invariants. This does not authorize unrelated product scope, destructive data operations, credential disclosure or deployment/public release. Existing manual acceptance limits remain evidence-dependent.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

@@ -295,6 +295,8 @@ Explicit PO authorization approves these decisions for the controlled practice p
 
 **UX-02 authorization (PO, 2026-12-07):** Following authorized UX-01 commit/push, accepts `f3d5500` as the working design baseline and authorizes home-feed refinement only: familiar avatar/prompt and four contribution icons; consistent safe post hierarchy and compact supported actions; compact on-demand experience translation; user-facing copy/disclosure placement; EN/MY/TH; expired-session draft isolation across accounts. LinkedIn/Facebook are interaction references, Hallmark/Astryx supporting resources. Preserve three-column desktop/mobile navigation, branding, green accent, existing forms/services and all privacy/moderation/translation boundaries. The reported body `__processed_…__` hydration mismatch is likely external injection and is explicitly deprioritized; do not modify root layout or suppress warnings. No database architecture/dependency changes, fixture deletion, browser automation, broad page redesign, commit/push/merge/deploy. [UX-02 record](docs/vertical-slices/UX-02-feed-post-experience.md) owns current evidence.
 
+**Repository integration authorization (PO, 2026-12-07):** Subsequently authorized merging all agent-created branch work into `main` and permits future direct-main editing, commit and push for this personal training project. This supersedes earlier Git-only restrictions; feature scope, synthetic-data/security boundaries, pending manual checks and deployment/public-release restrictions remain in force. Standing permission is recorded in AGENTS.md.
+
 ## E. Decision log and approval
 
 | Decision | Approved choice | Status |

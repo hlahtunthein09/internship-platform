@@ -37,6 +37,10 @@ PO subsequently accepted the UX recovery proposal and authorized UX-01 Community
 
 PO subsequently authorized the UX-01 review commit/push (`f3d5500`), accepted its general direction as the working design baseline, and authorized UX-02 home-feed refinement. UX-02 now owns the active task; earlier pending manual evidence is preserved. No further commit/push/merge/deployment authorization.
 
+**Subsequent repository authorization (PO, 2026-12-07):** Authorized merging all agent-created branch work into `main`, and standing direct-main editing/commit/push for this personal training project. GitHub CLI access verified with existing login; no open PRs. All earlier feature branch tips are ancestors of UX-02 `ecfd9a9`; fast-forward integration therefore includes UI-05 `f4509f9`, UX-01 `f3d5500`, UX-02 `ecfd9a9` and all prior branch work. Manual browser evaluation remains pending; this Git integration is not a G1/public-release or deployment approval. Branch references are retained.
+
+Integration verification: all 38 focused UX-02/UX-01/UI-05 regressions PASS on the integrated `main` tree; `git diff --check` PASS; no local or fetched remote feature branch has additional unmerged commits. No production build, deployment, database writes or additional browser checks performed for this Git-only task.
+
 ## Supported statuses
 
 PLANNED · ACTIVE · BLOCKED · HUMAN_ACTION_REQUIRED · READY_FOR_REVIEW · CHANGES_REQUIRED · READY_FOR_ACCEPTANCE · COMPLETED · DEFERRED
