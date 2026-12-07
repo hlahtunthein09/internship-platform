@@ -9,7 +9,10 @@ const other = '00000000-0000-4000-8000-000000000002';
 const item = { id, companyId: null, title: '<script>Intern</script>', summary: 'Practice summary', requirements: null, sourceUrl: 'https://example.invalid/intern', sourceDate: null, deadline: null, lastCheckedAt: null, deadlineState: 'unknown', freshness: 'unknown', sourceType: 'community-shared' };
 const translate = namespace => (key, values) => `${namespace}.${key}${values ? JSON.stringify(values) : ''}`;
 const stubs = {
-  './discovery.css': {},
+  './discovery.css': {}, './opportunity-feed.css': {},
+  '@/lib/features/contributions/service.server': { requireActor: async () => { throw Error('Guest'); } },
+  './opportunity-summary': { OpportunitySummary: ({ text }) => React.createElement('p', {}, text) },
+  './opportunity-report': { OpportunityReport: ({ targetId, destination }) => React.createElement('details', { 'data-report': targetId, 'data-destination': destination }) },
   './results-pane': { ResultsPane: ({ children, label }) => React.createElement('section', { className: 'discovery-results', 'aria-label': label }, children) },
   'next/link': ({ children, scroll, prefetch, ...props }) => { void scroll; void prefetch; return React.createElement('a', props, children); },
   'next-intl/server': { getTranslations: async namespace => translate(namespace) },
@@ -34,21 +37,22 @@ test('discovery URLs preserve validated query/category state and reject duplicat
   assert.equal(resourcesHref({ q: 'A&B', category: 'guide' }), '/resources?q=A%26B&category=guide');
 });
 
-test('opportunity browser uses canonical URLs, safe text, independent details and supported source/report actions', async () => {
+test('opportunity browser uses canonical URLs, safe text, standalone details and supported source/report actions', async () => {
   const received = [];
   const { OpportunityBrowser } = loadTsx('components/discovery/opportunity-browser.tsx', { ...stubs,
     '@/lib/features/opportunities/service.server': { listOpportunities: async filters => { received.push(filters); return [item]; }, getOpportunity: async selected => ({ ...item, id: selected }) },
     '@/lib/features/companies/service.server': { listCompanies: async () => ({ items: [] }) },
   });
   const result = await html(await OpportunityBrowser({ id: other, searchParams: Promise.resolve({ q: 'Intern', unrelated: 'ignored' }) }));
-  assert.deepEqual(received, [{ q: 'Intern' }]);
-  assert.ok(result.includes(`/opportunities/${id}?q=Intern`));
+  assert.deepEqual(received, []); // A canonical detail no longer fetches unrelated result rows.
+  assert.ok(!result.includes(`/opportunities/${id}?q=Intern`));
   assert.ok(result.includes('href="/opportunities?q=Intern"'));
   assert.ok(result.includes('&lt;script&gt;Intern&lt;/script&gt;'));
   assert.ok(result.includes('data-detail-route="true"'));
   assert.ok(result.includes(`data-report="${other}"`));
-  assert.ok(result.includes('rel="noopener noreferrer"'));
-  assert.ok(result.includes('discoveryUX.outsideResults'));
+  assert.ok(!result.includes('href="https://example.invalid/intern"'));
+  assert.ok(!result.includes('discoveryUX.outsideResults'));
+  assert.ok(!/discovery-split|discovery-results|discovery-detail-pane/.test(result));
   assert.ok(!/bookmark|salary|Apply now/.test(result));
 });
 
@@ -110,14 +114,14 @@ test('resource empty/unavailable and localized loading states expose recovery wi
   assert.match(await html(await DiscoveryLoading()), /role="status" aria-busy="true"/);
 });
 
-test('a direct public detail survives list failure; failed detail never looks empty or leaks provider errors', async () => {
+test('a direct public detail does not depend on result-list availability; failed detail never looks empty or leaks provider errors', async () => {
   for (const failDetail of [false, true]) {
     const { OpportunityBrowser } = loadTsx('components/discovery/opportunity-browser.tsx', { ...stubs,
       '@/lib/features/opportunities/service.server': { listOpportunities: async () => { throw new Error('PRIVATE'); }, getOpportunity: async () => { if (failDetail) throw new Error('PRIVATE'); return { ...item, companyId: other }; } },
       '@/lib/features/companies/service.server': { listCompanies: async () => ({ items: [{ id: other, name: 'Published practice company' }] }) },
     });
     const result = await html(await OpportunityBrowser({ id, searchParams: Promise.resolve({}) }));
-    assert.ok(result.includes('opportunities.unavailable'));
+    assert.equal(result.includes('opportunities.unavailable'), failDetail);
     assert.ok(!result.includes('PRIVATE') && !result.includes('discoveryUX.emptyOpportunities'));
     if (!failDetail) { assert.ok(result.includes('Published practice company')); assert.ok(result.includes(`data-report="${id}"`)); }
   }

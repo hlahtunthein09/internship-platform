@@ -1,0 +1,35 @@
+/* Hallmark v2 · scope: app · shape: app screen · theme: accepted InternConnect · signature: single-column opportunity posts */
+/* Critique: reuse Home post hierarchy; remove result selection, nested scroll and repeated detail content. */
+/* Scoped to opportunity routes; Home and Job Resources styling remains unchanged. */
+.opportunity-feed-page :where(a,button):active { opacity: .8; }
+.opportunity-feed-page h2 { text-wrap: balance; }
+.opportunity-feed-page { max-width: 680px; min-width: 0; }
+.opportunity-feed-page .opportunity-post-feed { padding-top: 0; }
+.opportunity-feed-page .opportunity-post-feed > .post-meta { margin-top: 0; font-variant-numeric: tabular-nums; }
+.opportunity-feed-page .feed-post { padding-bottom: .5rem; }
+.opportunity-feed-page .opportunity-summary button { display: inline-flex; align-items: center; min-height: 44px; color: var(--primary); font-size: .875rem; font-weight: 600; text-align: left; }
+.opportunity-feed-page .opportunity-summary button:hover { text-decoration: underline; }
+.opportunity-feed-page :where(a, button, summary, input, select, textarea):focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+.opportunity-feed-page .opportunity-synthetic-note { font-size: .8125rem; line-height: 1.65; background: var(--muted); color: var(--muted-foreground); padding: .5rem .75rem; margin-bottom: .75rem; border-left: 2px solid var(--primary); }
+.opportunity-feed-page .opportunity-example-source { display: inline-flex; align-items: center; gap: .45rem; padding: .4rem .6rem; min-height: 44px; color: var(--muted-foreground); font-size: .8125rem; }
+.opportunity-feed-page .opportunity-example-source svg { flex-shrink: 0; }
+.opportunity-feed-page .opportunity-back { display: inline-flex; align-items: center; gap: .5rem; color: var(--primary); min-height: 44px; margin-bottom: .75rem; font-size: .875rem; }
+.opportunity-feed-page .discovery-detail { padding: 1.25rem; }
+.opportunity-feed-page .discovery-detail h2 { font-size: 1.25rem; }
+.opportunity-feed-page .report-control { margin-top: .25rem; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+.opportunity-feed-page .report-control summary { min-height: 44px; padding-block: .65rem; font-size: .8125rem; color: var(--muted-foreground); font-weight: 600; cursor: pointer; }
+.opportunity-feed-page .opportunity-report-fields { min-width: 0; padding: 0; margin: 0; border: 0; }
+.opportunity-feed-page .report-control form { margin-block: .75rem; }
+.opportunity-feed-page .report-control :where(select,textarea) { background: var(--card); border-color: var(--input); border-radius: .375rem; max-width: 100%; }
+.opportunity-feed-page .report-control :where(button,select) { min-height: 44px; }
+.opportunity-feed-page .supportux-auth { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; font-size: .875rem; padding-bottom: .75rem; }
+.opportunity-feed-page .supportux-auth p { flex-basis: 100%; line-height: 1.7; color: var(--muted-foreground); }
+.opportunity-feed-page .supportux-auth a { display: inline-flex; align-items: center; min-height: 44px; color: var(--primary); text-decoration: underline; }
+.opportunity-feed-page .supportux-auth > div { flex-basis: 100%; min-width: 0; }
+.opportunity-feed-page .supportux-notice { font-size: .875rem; line-height: 1.7; padding: .75rem; background: var(--muted); }
+.opportunity-feed-page .supportux-notice button { min-height: 44px; color: var(--primary); text-decoration: underline; }
+.opportunity-feed-page .supportux-action { scroll-margin-top: calc(var(--header-height) + 1rem); }
+@media (max-width: 767px) {
+ .opportunity-feed-page .discovery-detail { padding: 1rem; }
+ .opportunity-feed-page .post-actions a { padding-inline: .5rem; }
+}

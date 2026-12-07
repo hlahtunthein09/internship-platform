@@ -1,19 +1,21 @@
 import Link from "next/link";
-import { ExternalLink } from "lucide-react";
+
 import { getTranslations } from "next-intl/server";
 import type { PublicOpportunity } from "@/lib/features/opportunities/dto";
-import { Button } from "@/components/ui/button";
-import { ReportControl } from "@/components/reports/report-control";
+import { OpportunitySource, isExampleSource } from "./opportunity-source";
+import { OpportunityReport } from "./opportunity-report";
+import { opportunityHref } from "@/lib/features/discovery/navigation";
 
-export async function OpportunityDetail({ item, companyName }: { item: PublicOpportunity; companyName?: string }) {
-  const t = await getTranslations("discoveryUX"), source = await getTranslations("opportunities");
-  return <article className="discovery-detail" aria-labelledby="opportunity-title">
+export async function OpportunityDetail({ item, companyName, q, signedIn = false }: { item: PublicOpportunity; companyName?: string; q?: string; signedIn?: boolean }) {
+  const t = await getTranslations("discoveryUX"), source = await getTranslations("opportunities"), ux = await getTranslations("opportunityFeed");
+  return <article className="feed-post discovery-detail" aria-labelledby="opportunity-title">
     <header>
       <p className="discovery-meta">{t("communityShared")}</p>
       <h2 id="opportunity-title">{item.title}</h2>
       {item.companyId && <Link className="discovery-company" href={`/companies/${item.companyId}`}>{companyName || t("companyProfile")}</Link>}
       <p className="discovery-deadline">{source(`deadlineStates.${item.deadlineState}`)}</p>
-      <div className="discovery-detail-actions">{item.sourceUrl && <Button asChild><a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">{source("originalSource")}<ExternalLink aria-hidden="true" /></a></Button>}</div>
+      {isExampleSource(item.sourceUrl) && <p className="opportunity-synthetic-note">{ux("syntheticNotice")}</p>}
+      <div className="post-actions"><OpportunitySource url={item.sourceUrl} /></div>
     </header>
     <section><h3>{t("about")}</h3><p className="discovery-body">{item.summary}</p></section>
     <section><h3>{t("requirements")}</h3><p className="discovery-body">{item.requirements || t("requirementsUnknown")}</p></section>
@@ -24,9 +26,9 @@ export async function OpportunityDetail({ item, companyName }: { item: PublicOpp
         <div><dt>{t("checkedDate")}</dt><dd>{item.lastCheckedAt || source("unknown")}</dd></div>
       </dl>
       <p className="discovery-meta">{source(`freshnessStates.${item.freshness}`)}</p>
-      {item.sourceUrl && <a className="discovery-source-url" href={item.sourceUrl} target="_blank" rel="noopener noreferrer">{item.sourceUrl}<ExternalLink size={14} aria-hidden="true" /></a>}
+      {item.sourceUrl && <p className="discovery-meta">{item.sourceUrl}</p>}
       <p className="discovery-meta">{source("sourceNotice")}</p>
     </section>
-    <section className="discovery-report"><ReportControl key={item.id} targetType="opportunity" targetId={item.id} /></section>
+    <section className="discovery-report"><OpportunityReport key={item.id} targetId={item.id} signedIn={signedIn} destination={`${opportunityHref(item.id, q)}#report-opportunity-${item.id}`} /></section>
   </article>;
 }

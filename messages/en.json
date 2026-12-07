@@ -685,5 +685,11 @@
     "signUp": "Create an account",
     "reportPrivacy": "Reporter identity is private. Authorized administrators can review report details; avoid unnecessary personal information.",
     "loading": "Loading community support…"
+  },
+  "opportunityFeed": {
+    "seeMore": "See more",
+    "seeLess": "See less",
+    "exampleSource": "Example source (not available)",
+    "syntheticNotice": "Fictional example, not an open vacancy. The demonstration source cannot accept applications."
   }
 }
