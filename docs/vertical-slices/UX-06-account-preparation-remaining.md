@@ -1,6 +1,6 @@
 # UX-06 — Account, Preparation and Remaining Screens
 
-Status: READY_FOR_REVIEW · 2026-12-07 · baseline 03f62c974beea9cd3a2fe98c4f246a51d64db540.
+Status: READY_FOR_ACCEPTANCE · 2026-12-07 · baseline 03f62c974beea9cd3a2fe98c4f246a51d64db540.
 
 Independent UX-05 review passed with non-blocking notes at the baseline. Full manual acceptance remains pending for UX-01–05, including UX-04 reading order and UX-05 report disclosure/fragment focus. PROJECT.md D11 remains authority. This final bounded stage covers /protected, /my/*, /preparation/*, /auth/*, /opportunities/submit and /admin/*. Standing main commit/push is explicitly authorized; no demo data, G1 or deployment.
 
@@ -36,3 +36,7 @@ Leave http://localhost:3000 running. HTTP/render checks cannot establish hydrate
 6. Preserve all earlier manual acceptance: UX-03 list/detail scroll/history/mobile; UX-02 expired-session draft identity; UX-04 DOM versus visual source-context/experience reading order; UX-05 disabled report disclosure activation, hash return/same-page Reply focus and scroll. UI-05 browser/email checks remain pending.
 
 No additional redesign stage, demo data changes, G1 or deployment.
+
+## Reviewed implementation checkpoint
+
+PO records independent UX-06 review PASS at `f7d97d054dcbb7bfeda24e64c5d272f61cdaac0a` with non-blocking notes. UX-01–06 redesign implementation scope is closed. All manual acceptance above and in earlier records remains pending for the final integration gate; no full browser acceptance, G1 or deployment is implied. Demo Data Preparation is separately authorized and does not reopen UI implementation.
