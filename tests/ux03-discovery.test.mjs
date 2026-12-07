@@ -9,6 +9,8 @@ const other = '00000000-0000-4000-8000-000000000002';
 const item = { id, companyId: null, title: '<script>Intern</script>', summary: 'Practice summary', requirements: null, sourceUrl: 'https://example.invalid/intern', sourceDate: null, deadline: null, lastCheckedAt: null, deadlineState: 'unknown', freshness: 'unknown', sourceType: 'community-shared' };
 const translate = namespace => (key, values) => `${namespace}.${key}${values ? JSON.stringify(values) : ''}`;
 const stubs = {
+  '@/components/translation/public-translation': { PublicTranslation: ({children}) => children, TranslatedText: ({original}) => original, TranslationControls: () => null, useTranslatedValue: (_field, original) => ({text:original}) },
+
   './discovery.css': {}, './opportunity-feed.css': {},
   '@/lib/features/contributions/service.server': { requireActor: async () => { throw Error('Guest'); } },
   './opportunity-summary': { OpportunitySummary: ({ text }) => React.createElement('p', {}, text) },

@@ -8,6 +8,8 @@ const translated = () => key => key;
 
 test('feed renders four consistent safe headers and supported compact actions without ordering jargon', () => {
   const { CommunityFeed } = loadTsx('components/community/feed.tsx', {
+  '@/components/translation/public-translation': { PublicTranslation: ({children}) => children, TranslatedText: ({original}) => original, TranslationControls: () => null, useTranslatedValue: (_field, original) => ({text:original}) },
+
     'next/link': Link,
     'next-intl': { useTranslations: translated, useLocale: () => 'en' },
     'next/navigation': { useSearchParams: () => new URLSearchParams() },
@@ -30,7 +32,8 @@ test('feed renders four consistent safe headers and supported compact actions wi
   assert.ok(!html.includes('PRIVATE_NAME'));
   assert.ok(!html.includes('feed-order') && !html.includes('ordering'));
   assert.ok(html.includes('href="/support/synthetic"'));
-  assert.ok(html.includes('href="https://example.invalid/source"'));
+  assert.ok(!html.includes('href="https://example.invalid/source"'));
+  assert.ok(html.includes('syntheticNotice'));
   assert.ok(!/likes|followers|messaging/.test(html));
 });
 

@@ -124,7 +124,7 @@
     "errors": {
       "INVALID_INPUT": "Invalid translation request.",
       "FORBIDDEN": "Translation request not allowed.",
-      "NOT_FOUND": "This experience is no longer public. Reload the page.",
+      "NOT_FOUND": "This content is no longer public. Reload the page.",
       "CONFLICT": "The source changed. Reload before translating.",
       "QUOTA_EXCEEDED": "Translation quota reached. Original text remains available.",
       "PROVIDER_UNAVAILABLE": "Translation is not configured or enabled yet. Original text remains available.",
@@ -190,7 +190,6 @@
     "published": "Published. Your contribution is visible and may be moderated after publication.",
     "notice": "Peer discussion only. No guarantee of university intervention or official academic, legal or emergency assistance.",
     "contributionNotice": "Posts publish immediately and may be hidden after review. Do not share harassment, identifying or confidential third-party information. Public anonymity does not hide your identity from authorized administrators; your story may identify you.",
-    "translationUnavailable": "Translation is unavailable for support discussions and replies.",
     "feedBound": "Showing up to 50 latest discussions.",
     "replyBound": "Showing up to 100 latest visible replies, newest first.",
     "empty": "No discussions yet.",
@@ -450,7 +449,7 @@
     "empty": "No matching support resources.",
     "checked": "Source checked",
     "unknown": "Unknown",
-    "original": "Attributed source text is shown in its original language. Checked dates are not publication dates or guarantees of current service.",
+    "original": "Original source text remains available. Checked dates are not publication dates or guarantees of current service.",
     "source": "Open official source"
   },
   "shell": {
@@ -477,7 +476,7 @@
     "communityTitle": "Student Community",
     "communityDescription": "Ask internship questions and share practical guidance in the support center.",
     "translationTitle": "AI Translation",
-    "translationDescription": "Translate supported public experiences while keeping the original text available.",
+    "translationDescription": "Translate supported public content while keeping the original text available.",
     "companyTitle": "Discover Companies",
     "communityShared": "Community-shared opportunity",
     "noOpportunities": "No public opportunities available. Explore curated resources to get started.",

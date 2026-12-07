@@ -1,3 +1,4 @@
+import { PublicTranslation, TranslatedText, TranslationControls } from "@/components/translation/public-translation";
 import Link from "next/link";
 import { ArrowLeft, ExternalLink, MapPin, NotebookPen } from "lucide-react";
 import { getTranslations } from "next-intl/server";
@@ -21,12 +22,12 @@ export async function CompanyProfile({ id, searchParams }: { id: string; searchP
   const links = [[t("website"), company.websiteUrl], [t("careers"), company.careersUrl], [t("source"), company.sourceUrl]];
   return <main className="shell-page companyux-page">
     <Link href={back} className="companyux-back"><ArrowLeft size={16} aria-hidden="true" />{t("back")}</Link>
-    <header className="companyux-profile-header">
+    <PublicTranslation contentType="company" contentId={company.id} fields={{ summary: company.summary, industry: company.industry }}><header className="companyux-profile-header">
       <h1>{company.name}</h1>
-      <div className="companyux-profile-facts">{company.industry && <p>{company.industry}</p>}{company.location && <p><MapPin size={16} aria-hidden="true" />{company.location}</p>}</div>
-      <p className="companyux-body">{company.summary}</p>
+      <div className="companyux-profile-facts">{company.industry && <p><TranslatedText field="industry" original={company.industry} /></p>}{company.location && <p><MapPin size={16} aria-hidden="true" />{company.location}</p>}</div>
+      <p className="companyux-body"><TranslatedText field="summary" original={company.summary} /></p><TranslationControls />
       <div className="companyux-profile-actions"><Button asChild><Link href={contribution}><NotebookPen size={18} aria-hidden="true" />{ux("share")}</Link></Button>{links.map(([label, url]) => url && <a key={label} className="companyux-external" href={url} target="_blank" rel="noopener noreferrer">{label}<ExternalLink size={16} aria-hidden="true" /></a>)}</div>
-    </header>
+    </header></PublicTranslation>
     <div className="companyux-profile-content">
       <aside className="companyux-context"><h2>{ux("sourceContext")}</h2><p>{t("checked")}: {company.lastCheckedDate || t("unknown")}</p><p>{company.sourceUrl ? t("sourceProvided") : t("sourceMissing")}</p><p>{t("eligibility")}</p></aside>
       <section className="companyux-experiences" aria-labelledby="experiences-heading">

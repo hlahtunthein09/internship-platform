@@ -1,3 +1,4 @@
+import { PublicTranslation, TranslatedText, TranslationControls } from "@/components/translation/public-translation";
 import Link from "next/link";
 import { Search, ExternalLink } from "lucide-react";
 import { getTranslations } from "next-intl/server";
@@ -18,7 +19,7 @@ export async function SupportResources({ searchParams }: { searchParams: Promise
     <nav className="supportux-filters" aria-label={t("type")}>{(["all", ...supportKinds] as const).map(kind => <Link key={kind} href={supportResourcesHref({ q: filters.q, kind })} scroll={false} aria-current={(filters.kind ?? "all") === kind ? "page" : undefined}>{t(`kinds.${kind}`)}</Link>)}</nav>
     {!parsed.success ? <div className="supportux-state" role="alert"><p>{t("invalid")}</p><Link href="/support/resources">{ux("clearFilters")}</Link></div> : !result ? <div className="supportux-state" role="alert"><p>{t("unavailable")}</p><a href={supportResourcesHref(filters)}>{ux("retry")}</a></div> : !result.items.length ? <div className="supportux-state"><p>{t("empty")}</p><Link href="/support/resources">{ux("clearFilters")}</Link></div> : <>
       <p className="supportux-meta" role="status">{ux("resourceCount", { shown: result.items.length, total: result.total })}</p>
-      <ul className="supportux-resources">{result.items.map(item => <li key={item.id}><article><p className="supportux-meta">{t(`kinds.${item.kind}`)}</p><h2>{item.title}</h2><p className="supportux-resource-body">{item.description}</p><p className="supportux-meta">{t("checked")}: {item.checkedDate ?? t("unknown")}</p><a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">{t("source")}<ExternalLink size={16} aria-hidden="true" /></a></article></li>)}</ul>
+      <ul className="supportux-resources">{result.items.map(item => <PublicTranslation key={item.id} contentType="resource" contentId={item.id} fields={{ title: item.title, description: item.description }}><li><article><p className="supportux-meta">{t(`kinds.${item.kind}`)}</p><h2><TranslatedText field="title" original={item.title} /></h2><p className="supportux-resource-body"><TranslatedText field="description" original={item.description} /></p><TranslationControls /><p className="supportux-meta">{t("checked")}: {item.checkedDate ?? t("unknown")}</p><a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">{t("source")}<ExternalLink size={16} aria-hidden="true" /></a></article></li></PublicTranslation>)}</ul>
     </>}
     <details className="supportux-about"><summary>{ux("sourceLimits")}</summary><p>{t("notice")}</p><p>{t("unknowns")}</p><p>{t("original")}</p><p>{community("demoNotice")}</p></details>
   </>;

@@ -1,3 +1,4 @@
+import { PublicTranslation, TranslatedText, TranslationControls } from "@/components/translation/public-translation";
 import { RemainingLoading } from "@/components/remaining-screens/ux06-loading";
 import { BookOpen } from "lucide-react";
 import { ScreenHeader, ScreenPanel } from "@/components/remaining-screens/screen";
@@ -12,7 +13,7 @@ async function Resources() {
   const t = await getTranslations("preparation"); let items;
   try { items = await preparationResources(); } catch { return <p role="alert">{t("errors.UNAVAILABLE")}</p>; }
   return <ScreenPanel className="ux06-resources"><h2 className="workflow-card-title">{t("resources")}</h2><p>{t("sourceNotice")}</p><p>{t("boundedResources")}</p>
-    {!items.length && <p>{t("emptyResources")}</p>}{items.map(item => <div key={item.id} className="workflow-divider grid gap-3"><h3 className="font-semibold text-base">{item.title}</h3><p>{item.description}</p><p>{t("checked")}: {item.checkedDate ?? t("unknown")}</p><a href={item.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-primary font-semibold underline-offset-4 hover:underline">{t("source")}</a></div>)}
+    {!items.length && <p>{t("emptyResources")}</p>}{items.map(item => <PublicTranslation key={item.id} contentType="resource" contentId={item.id} fields={{ title: item.title, description: item.description }}><div className="workflow-divider grid gap-3"><h3 className="font-semibold text-base"><TranslatedText field="title" original={item.title} /></h3><p><TranslatedText field="description" original={item.description} /></p><TranslationControls /><p>{t("checked")}: {item.checkedDate ?? t("unknown")}</p><a href={item.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-primary font-semibold underline-offset-4 hover:underline">{t("source")}</a></div></PublicTranslation>)}
   </ScreenPanel>;
 }
 async function Tips() {

@@ -1,6 +1,6 @@
 # Vertical Slice Task Registry
 
-**Status:** VS-01–09 COMPLETED — accepted controlled prototype scope; G0 PASS — focused core integration; feature implementation FROZEN; UI-02–04 accepted; UI-05 checkpoint preserved; UX-01 working design baseline; UX-02 visual direction accepted; UX-03–06 independent reviews passed; redesign implementation CLOSED, manual acceptance pending; DEMO-01 READY_FOR_REVIEW; Opportunity Feed Refinement READY_FOR_REVIEW
+**Status:** VS-01–09 COMPLETED — accepted controlled prototype scope; G0 PASS — focused core integration; feature implementation FROZEN; UI-02–04 accepted; UI-05 checkpoint preserved; UX-01 working design baseline; UX-02 visual direction accepted; UX-03–06 independent reviews passed; redesign implementation CLOSED, manual acceptance pending; DEMO-01 READY_FOR_REVIEW; Opportunity Feed Refinement independent review PASS; Universal Public Content Translation READY_FOR_REVIEW
 **Updated:** 2026-12-07
 **Owner rule:** one active task at a time; an unresolved blocked or review-pending task still occupies the active slot unless the PO explicitly defers it.
 
@@ -8,6 +8,7 @@
 
 | ID | Task | Priority | Status | Record | Relevant commit | Outstanding blockers |
 |---|---|---|---|---|---|---|
+| TRANS-01 | Universal Public Content Translation | P0 | READY_FOR_REVIEW | [universal-public-translation.md](universal-public-translation.md) | baseline `d4adc94` reviewed PASS | Hydrated/manual/native-language acceptance pending; all prior notes preserved |
 | VS-01 | Internship Discovery Hub | P0 | COMPLETED — conditional practice scope only | [VS-01-discovery-hub.md](VS-01-discovery-hub.md#13-final-po-acceptance-and-checkpoint--2026-12-05) | `7bf99a0` (F-04 correction on `a11dd85`) | Accepted practice limitations in §13; no production-release approval; technical approval resolved in PROJECT.md by latest PO decision |
 | VS-02 | Company Knowledge Base | P0 | COMPLETED — controlled prototype | [VS-02-company-knowledge-base.md](VS-02-company-knowledge-base.md#17-vs-02-completion-summary--2026-12-05) | `9ab6da0` | PO accepted; practice limitations retained |
 | VS-03 | Safe Contribution and Moderation | P0 | COMPLETED — controlled prototype | [VS-03-safe-contribution.md](VS-03-safe-contribution.md) | `d7b2e6b` | PO accepted; practice limitations retained |
@@ -31,7 +32,7 @@
 | UX-05 | Community Discussions and Support | UX | READY_FOR_ACCEPTANCE | [UX-05-community-support.md](UX-05-community-support.md) | `03f62c9` independent review PASS | Non-blocking notes; all manual acceptance requirements retained; UX-06 separately authorized |
 | UX-06 | Account, Preparation and Remaining Screens | UX | READY_FOR_ACCEPTANCE | [UX-06-account-preparation-remaining.md](UX-06-account-preparation-remaining.md) | `f7d97d0` independent review PASS | UX implementation closed; all manual acceptance notes retained |
 | DEMO-01 | Community Demo Data | Demo | READY_FOR_REVIEW | [DEMO-01-community-data.md](DEMO-01-community-data.md) | `f7d97d0` reviewed baseline | 119 seeded examples; no-op rerun and public/private EN/MY/TH checks PASS; technical fixtures remain visible; manual pending; no G1/deployment |
-| OPP-FEED | Opportunity Feed Refinement | UX refinement | READY_FOR_REVIEW | [opportunity-feed-refinement.md](opportunity-feed-refinement.md) | `4654242` baseline | 21 focused regressions/typecheck/lint/EN-MY-TH HTTP PASS; Home/Job Resources/data preserved; manual evaluation pending |
+| OPP-FEED | Opportunity Feed Refinement | UX refinement | INDEPENDENT_REVIEW_PASS — manual pending | [opportunity-feed-refinement.md](opportunity-feed-refinement.md) | `d4adc94` reviewed checkpoint | 21 focused regressions/typecheck/lint/EN-MY-TH HTTP PASS; Home/Job Resources/data preserved; manual evaluation pending |
 
 ## Frozen feature checkpoint — 2026-12-06
 
@@ -53,7 +54,7 @@ Subsequently, PO authorized committing and pushing the bounded UX-02 refinement 
 
 ## Supported statuses
 
-Latest PO decision: PO rejects UX-03 opportunity split-pane composition after populated demo evaluation and authorizes Opportunity Feed Refinement as the sole active bounded task. DEMO-01 data/evidence and closed UX implementation checkpoints remain preserved, with all manual acceptance pending. No G1/deployment.
+Latest PO decision: Opportunity Feed Refinement at d4adc94 independently reviewed PASS with non-blocking notes. Universal Public Content Translation is the sole active bounded task, explicitly superseding prior experience-only limits. Its implementation is ready for review; prior UX/UI manual acceptance and DEMO-01 fixture-isolation notes remain preserved. No G1/deployment.
 
 PLANNED · ACTIVE · BLOCKED · HUMAN_ACTION_REQUIRED · READY_FOR_REVIEW · CHANGES_REQUIRED · READY_FOR_ACCEPTANCE · COMPLETED · DEFERRED
 

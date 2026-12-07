@@ -1,3 +1,4 @@
+import { protectTranslation } from "./protection.ts";
 import { z } from "zod";
 import { TranslationError } from "./contracts.ts";
 import type { TargetLanguage, TranslationSource } from "./contracts.ts";
@@ -11,10 +12,11 @@ export async function googleTranslate(source: TranslationSource, target: TargetL
   fetcher: typeof fetch = fetch): Promise<string> {
   if (!key || /^(your-|placeholder|replace|example)/i.test(key)) throw new TranslationError("PROVIDER_UNAVAILABLE");
   try {
+    const protectedSource = protectTranslation(source);
     const response = await fetcher("https://translation.googleapis.com/language/translate/v2", {
       method: "POST", redirect: "error", cache: "no-store", signal: AbortSignal.timeout(8000),
       headers: { "Content-Type": "application/json", "X-Goog-Api-Key": key },
-      body: JSON.stringify({ q: source.body, target, format: "text", model: "nmt",
+      body: JSON.stringify({ q: protectedSource.text, target, format: "text", model: "nmt",
         ...(["en", "my", "th"].includes(source.language) ? { source: source.language } : {}) }),
     });
     if (response.status === 429) throw new TranslationError("QUOTA_EXCEEDED");
@@ -36,7 +38,7 @@ export async function googleTranslate(source: TranslationSource, target: TargetL
     for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
     const parsed = responseSchema.safeParse(JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes)));
     if (!parsed.success) throw new TranslationError("PROVIDER_FAILED");
-    return parsed.data.data.translations[0].translatedText;
+    return protectedSource.restore(parsed.data.data.translations[0].translatedText);
   } catch (error) {
     if (error instanceof TranslationError) throw error;
     throw new TranslationError("PROVIDER_FAILED");

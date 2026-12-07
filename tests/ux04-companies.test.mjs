@@ -9,6 +9,8 @@ const company = { id, name: 'Synthetic <company>', industry: 'Software', locatio
 const experience = { id, companyId: id, body: '<script>Practice story</script>', originalLanguage: 'th', occurredPeriod: '2026', publicAuthorName: 'PRIVATE_MAPPING', isAnonymous: true, contentVersion: 3, sourceType: 'student-reported' };
 const t = namespace => (key, values) => `${namespace}.${key}${values ? JSON.stringify(values) : ''}`;
 const stubs = {
+  '@/components/translation/public-translation': { PublicTranslation: ({children}) => children, TranslatedText: ({original}) => original, TranslationControls: () => null, useTranslatedValue: (_field, original) => ({text:original}) },
+
   './company-ux.css': {},
   'next/link': ({ children, prefetch, ...props }) => { void prefetch; return React.createElement('a', props, children); },
   'next-intl/server': { getTranslations: async namespace => t(namespace), getLocale: async () => 'my' },

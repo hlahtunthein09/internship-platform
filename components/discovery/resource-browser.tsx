@@ -1,3 +1,4 @@
+import { PublicTranslation, TranslatedText, TranslationControls } from "@/components/translation/public-translation";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { getTranslations } from "next-intl/server";
@@ -21,12 +22,12 @@ export async function ResourceBrowser({ searchParams }: { searchParams: Promise<
     </nav>
     {!result ? <div className="discovery-state" role="alert"><p>{resource("error")}</p><a href={resourcesHref(filters)}>{t("retry")}</a></div> : !result.items.length ? <div className="discovery-state"><p>{resource("empty")}</p><Link href="/resources">{t("clearFilters")}</Link></div> : <>
       <p className="discovery-meta discovery-resource-count" role="status">{t("resourceCount", { shown: result.items.length, total: result.total })}</p>
-      <ul className="discovery-resource-list">{result.items.map(item => <li key={item.id}><article className="discovery-resource">
-        <div><p className="discovery-meta">{resource(`categories.${item.category}`)}</p><h2><a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">{item.title}<ExternalLink size={16} aria-hidden="true" /></a></h2><p className="discovery-body">{item.description}</p>
+      <ul className="discovery-resource-list">{result.items.map(item => <PublicTranslation key={item.id} contentType="resource" contentId={item.id} fields={{ title: item.title, description: item.description }}><li><article className="discovery-resource">
+        <div><p className="discovery-meta">{resource(`categories.${item.category}`)}</p><h2><a href={item.sourceUrl} target="_blank" rel="noopener noreferrer"><TranslatedText field="title" original={item.title} /><ExternalLink size={16} aria-hidden="true" /></a></h2><p className="discovery-body"><TranslatedText field="description" original={item.description} /></p><TranslationControls />
           <p className="discovery-meta">{resource("checkedDate")}: {item.sourceCheckedAt ? item.sourceCheckedAt.slice(0, 10) : resource("unknown")}</p>
         </div>
         <a className="discovery-resource-action" href={item.sourceUrl} target="_blank" rel="noopener noreferrer">{resource("sourceLink")}<ExternalLink size={16} aria-hidden="true" /></a>
-      </article></li>)}</ul>
+      </article></li></PublicTranslation>)}</ul>
     </>}
     <footer className="discovery-disclosure"><p>{resource("disclaimer")}</p><p>{t("demoNotice")}</p></footer>
   </main>;

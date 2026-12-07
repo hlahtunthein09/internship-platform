@@ -7,6 +7,8 @@ const id='00000000-0000-4000-8000-000000000001',companyId='00000000-0000-4000-80
 const item={id,companyId,title:'<Intern>',summary:'A readable summary',requirements:'Practice',sourceUrl:'https://example.invalid/role',sourceDate:null,deadline:null,lastCheckedAt:null,deadlineState:'unknown',freshness:'unknown'};
 const tr=namespace=>(key)=>namespace+'.'+key;
 const stubs={
+  '@/components/translation/public-translation': { PublicTranslation: ({children}) => children, TranslatedText: ({original}) => original, TranslationControls: () => null, useTranslatedValue: (_field, original) => ({text:original}) },
+
  './discovery.css':{},'./opportunity-feed.css':{},'./results-pane':{ResultsPane:({children})=>h('section',{},children)},
  'next/link':({children,prefetch,...props})=>{void prefetch;return h('a',props,children);},
  'next-intl/server':{getTranslations:async ns=>tr(ns)},'next-intl':{useTranslations:ns=>tr(ns)},
@@ -40,7 +42,8 @@ test('canonical detail loads and presents only the requested item with a query-p
 test('long summary expands and collapses one text node using an accessible button',()=>{
  let expanded=false;const text='Detailed text. '.repeat(50);
  const {OpportunitySummary}=loadTsx('components/discovery/opportunity-summary.tsx',{
- 'next-intl':{useTranslations:()=>tr('opportunityFeed')},react:{...React,useId:()=> 'summary-id',useState:()=>[expanded,value=>{expanded=typeof value==='function'?value(expanded):value;}]},
+   '@/components/translation/public-translation': { PublicTranslation: ({children}) => children, TranslatedText: ({original}) => original, TranslationControls: () => null, useTranslatedValue: (_field, original) => ({text:original}) },
+'next-intl':{useTranslations:()=>tr('opportunityFeed')},react:{...React,useId:()=> 'summary-id',useState:()=>[expanded,value=>{expanded=typeof value==='function'?value(expanded):value;}]},
  });
  let tree=OpportunitySummary({text});let html=renderToStaticMarkup(tree);assert.match(html,/aria-expanded="false"/);assert.ok(!html.includes(text));
  function find(n){if(n?.type==='button')return n;return React.Children.toArray(n?.props?.children).map(find).find(Boolean);}

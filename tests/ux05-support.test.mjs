@@ -7,6 +7,8 @@ const id = '992e41a7-6466-440d-90cd-528981e0f799', replyId = '992e41a7-6466-440d
 const post = { id, title: 'Synthetic question', body: '<script>Practice text</script>', originalLanguage: 'en', isAnonymous: true, authorName: 'PRIVATE_NAME' };
 const translate = namespace => Object.assign((key, values) => `${namespace}.${key}${values ? JSON.stringify(values) : ''}`, { has: () => true });
 const stubs = {
+  '@/components/translation/public-translation': { PublicTranslation: ({children}) => children, TranslatedText: ({original}) => original, TranslationControls: () => null, useTranslatedValue: (_field, original) => ({text:original}) },
+
   '@/lib/features/support/service.server': {},
   '@/lib/features/contributions/service.server': {},
   'next/link': ({ children, scroll, ...props }) => { void scroll; return React.createElement('a', props, children); },

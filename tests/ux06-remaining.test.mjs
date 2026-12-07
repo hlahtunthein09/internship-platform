@@ -5,6 +5,8 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {loadTsx} from './helpers/render-tsx.mjs';
 const tr = Object.assign(k => k, {has:()=>true});
 const stubs = {
+  '@/components/translation/public-translation': { PublicTranslation: ({children}) => children, TranslatedText: ({original}) => original, TranslationControls: () => null, useTranslatedValue: (_field, original) => ({text:original}) },
+
  'next/link': ({children,...props})=>h('a',props,children),
  'next/image': props=>h('img',props),
  'next-intl': {useTranslations:()=>tr},

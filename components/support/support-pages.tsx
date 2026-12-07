@@ -19,7 +19,7 @@ export async function SupportNav({ resources = false }: { resources?: boolean })
 }
 export async function SupportAbout() {
   const t = await getTranslations("support"), ux = await getTranslations("supportUX"), community = await getTranslations("communityHome");
-  return <details className="supportux-about"><summary>{ux("about")}</summary><p>{t("notice")}</p><p>{t("contributionNotice")}</p><p>{community("demoNotice")}</p><p>{t("translationUnavailable")}</p></details>;
+  return <details className="supportux-about"><summary>{ux("about")}</summary><p>{t("notice")}</p><p>{t("contributionNotice")}</p><p>{community("demoNotice")}</p></details>;
 }
 export async function SupportFeed() {
   const t = await getTranslations("support"), ux = await getTranslations("supportUX"), member = await signedIn();

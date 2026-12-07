@@ -1,5 +1,5 @@
 import { isSameOrigin } from "@/lib/features/contributions/request";
-import { translateExperience } from "@/lib/features/translation/service.server";
+import { translatePublicContent } from "@/lib/features/translation/service.server";
 import { TranslationError } from "@/lib/features/translation/contracts";
 
 function json(value: unknown, status = 200) {
@@ -28,12 +28,12 @@ export async function POST(request: Request) {
     finally { reader.releaseLock(); }
     let input: unknown;
     try { input = JSON.parse(text); } catch { throw new TranslationError("INVALID_INPUT"); }
-    return json({ data: await translateExperience(input) });
+    return json({ data: await translatePublicContent(input) });
   } catch (error) {
     const code = error instanceof TranslationError ? error.code : "UNAVAILABLE";
     const statuses = { INVALID_INPUT: 400, FORBIDDEN: 403, NOT_FOUND: 404, CONFLICT: 409, QUOTA_EXCEEDED: 429,
       PROVIDER_UNAVAILABLE: 503, PROVIDER_FAILED: 502, CACHE_FAILED: 503, UNAVAILABLE: 503 };
-    const messages = { INVALID_INPUT: "Invalid translation request.", FORBIDDEN: "Access denied.", NOT_FOUND: "Public experience unavailable.",
+    const messages = { INVALID_INPUT: "Invalid translation request.", FORBIDDEN: "Access denied.", NOT_FOUND: "Public content unavailable.",
       CONFLICT: "The source changed. Reload before translating.", QUOTA_EXCEEDED: "Translation quota reached. Original text remains available.",
       PROVIDER_UNAVAILABLE: "Translation provider is not configured or enabled. Original text remains available.",
       PROVIDER_FAILED: "Translation provider failed. Original text remains available.", CACHE_FAILED: "Translation cache unavailable. Original text remains available.",

@@ -32,3 +32,7 @@ Leave http://localhost:3000/opportunities running. Verify desktop/mobile use the
 Guest Report → login → canonical detail with q and report fragment; verify reveal/focus/scroll without submission. Confirm same-account draft retention and different-account clearing on session expiry; existing shared guard regression evidence passes. Retain disabled-fieldset/summary activation and hash-return keyboard notes for manual evaluation. Real source action must open only an actual validated source; reserved example sources show an explanation without an actionable link.
 
 All earlier UX/UI manual acceptance and DEMO-01 fixture-isolation limits remain preserved. Earlier split-pane-only opportunity geometry/scroll checks are superseded by the newly authorized window-scrolling feed checks; no acceptance is inferred. No automated browser, UI redesign outside scope, dependencies, database changes, translation expansion, image uploads, G1 or deployment.
+
+## Independent review checkpoint — 2026-12-07
+
+PO records independent review of d4adc945fe494085e50f3ba4eed40fc7784b9035 as PASS with non-blocking notes. All manual acceptance above remains pending. Subsequent Universal Public Content Translation is explicitly authorized separately; it supersedes the earlier translation-expansion exclusion only within that task.
