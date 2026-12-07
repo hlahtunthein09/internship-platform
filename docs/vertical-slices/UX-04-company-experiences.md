@@ -2,6 +2,8 @@
 
 Status: READY_FOR_REVIEW · 2026-12-07 · baseline main `79057d332727e63e1c106167d6da29c441caf7d1`.
 
+Subsequent PO checkpoint: independent review of UX-04 `a5d3a737572097c35d080704a8a7225c2936c0a7` passed with non-blocking notes. Retain the source-context/experience reading-order note below for final accessibility verification. Full manual browser acceptance remains pending; UX-05 is subsequently authorized.
+
 PO records independent UX-03 correction review PASS with non-blocking notes. Full manual browser acceptance remains pending. UX-04 alone is active: /companies, /companies/[id], /companies/[id]/contribute and /companies/suggest. PROJECT.md governs; standing AGENTS.md direct-main commit/push applies. No UX-05 or deployment.
 
 ## Bounded design and implementation plan

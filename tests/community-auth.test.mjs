@@ -75,6 +75,7 @@ test('PKCE callback rejects unsafe/ambiguous redirects before exchanging a code'
 test('existing question entry carries its destination through authentication', async () => {
   class ContributionError extends Error { code = 'UNAUTHENTICATED'; }
   const { default: Page } = loadTsx('app/support/ask/page.tsx', {
+    '@/lib/features/support/service.server': {},
     '@/lib/features/contributions/service.server': { requireActor: async () => { throw new ContributionError(); }, ContributionError },
     'next-intl/server': { getTranslations: async () => key => key },
     'next/navigation': { redirect: destination => { throw Object.assign(Error('redirect'), { destination }); } },

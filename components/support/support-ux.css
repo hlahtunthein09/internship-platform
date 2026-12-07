@@ -1,0 +1,79 @@
+/* Hallmark v2 · scope: app · shape: app screen · theme: accepted InternConnect · signature: peer question and reply threads */
+/* Critique: text-first posts, contextual contribution and compact source rows replace oversized support panels. */
+/* Shared shell/tokens/PostHeader and existing forms/services retained; no social metrics or discussion translation. */
+.supportux-page { max-width: 820px; min-width: 0; display: grid; gap: 1rem; }
+.supportux-page :where(h1, h2, h3) { text-wrap: balance; }
+.supportux-page h1 { font-size: 1.5rem; font-weight: 700; line-height: 1.4; }
+.supportux-header > div { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.supportux-header > div > a { min-height: 44px; white-space: normal; }
+.supportux-nav { display: flex; gap: 1rem; border-bottom: 1px solid var(--border); margin-top: .5rem; }
+.supportux-nav a { display: flex; align-items: center; min-height: 44px; padding: .5rem .25rem; border-bottom: 3px solid transparent; color: var(--muted-foreground); font-size: .9375rem; }
+.supportux-nav a[aria-current="page"] { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
+.supportux-nav a:hover { color: var(--primary); }
+.supportux-entry { display: flex; align-items: center; gap: .75rem; padding: 1rem; background: var(--card); border: 1px solid var(--border); border-radius: .5rem; }
+.supportux-entry > a { display: flex; align-items: center; min-height: 48px; flex: 1; padding: .65rem 1rem; border: 1px solid var(--input); border-radius: 1.5rem; background: var(--muted); color: var(--muted-foreground); font-size: .9375rem; }
+.supportux-entry > a:hover { border-color: var(--primary); color: var(--foreground); }
+.supportux-feed, .supportux-replies { display: grid; gap: 1rem; min-width: 0; }
+.supportux-replies > h2, .supportux-editor > h2 { font-size: 1.125rem; font-weight: 600; line-height: 1.5; }
+.supportux-post h1 { font-size: 1.25rem; margin-block: .5rem .75rem; }
+.supportux-post > .supportux-action { border-top: 1px solid var(--border); padding-block: .25rem; }
+.supportux-meta { color: var(--muted-foreground); font-size: .8125rem; line-height: 1.7; font-variant-numeric: tabular-nums; }
+.supportux-back { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--primary); font-size: .875rem; justify-self: start; }
+.supportux-back:hover { text-decoration: underline; }
+.supportux-editor { border: 1px solid var(--border); border-radius: .5rem; padding: 1.25rem; background: var(--card); min-width: 0; }
+.supportux-editor > h2 { margin-bottom: 1rem; }
+.supportux-fields { border: 0; padding: 0; margin: 0; min-width: 0; }
+.supportux-page .workflow-form { gap: .875rem; }
+.supportux-page .workflow-form :where(input:not([type="checkbox"]), textarea, select) { margin-top: .4rem; border-radius: .5rem; background: var(--card); min-height: 44px; }
+.supportux-page .workflow-form textarea { min-height: 6rem; }
+.supportux-page input[type="checkbox"] { accent-color: var(--primary); width: 1.125rem; height: 1.125rem; }
+.supportux-page .workflow-note, .supportux-page .workflow-meta { font-size: .8125rem; color: var(--muted-foreground); line-height: 1.7; }
+.supportux-page button { min-height: 44px; white-space: normal; height: auto; }
+.supportux-page .report-control { font-size: .8125rem; line-height: 1.7; }
+.supportux-page .report-control summary { display: list-item; cursor: pointer; min-height: 44px; padding: .65rem .5rem; font-weight: 600; color: var(--muted-foreground); }
+.supportux-page .report-control summary:hover { color: var(--primary); }
+.supportux-page .report-control summary:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.supportux-page .report-control > form { padding-block: .75rem; }
+.supportux-page .report-control > a { display: inline-flex; align-items: center; min-height: 44px; color: var(--primary); }
+.supportux-auth { display: grid; gap: .5rem; font-size: .875rem; line-height: 1.7; padding-block: .5rem; }
+.supportux-auth > a { display: inline-flex; align-items: center; min-height: 44px; color: var(--primary); text-decoration: underline; justify-self: start; }
+.supportux-auth p { color: var(--muted-foreground); }
+.supportux-notice { padding-block: .5rem; font-size: .875rem; line-height: 1.7; }
+.supportux-notice button { color: var(--primary); text-decoration: underline; }
+.supportux-about { font-size: .8125rem; line-height: 1.7; color: var(--muted-foreground); }
+.supportux-about summary { min-height: 44px; padding-block: .65rem; cursor: pointer; }
+.supportux-about summary:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.supportux-about p { margin-bottom: .75rem; }
+.supportux-state { padding: 1.25rem; background: var(--card); border: 1px solid var(--border); border-radius: .5rem; font-size: .9375rem; line-height: 1.7; }
+.supportux-state a, .supportux-retry { display: inline-flex; align-items: center; color: var(--primary); min-height: 44px; text-decoration: underline; }
+.supportux-action { scroll-margin-top: calc(var(--header-height) + 1rem); min-width: 0; }
+.supportux-search { display: flex; gap: .5rem; }
+.supportux-search label { position: relative; min-width: 0; flex: 1; }
+.supportux-search label > svg { position: absolute; left: .875rem; top: .8125rem; color: var(--muted-foreground); pointer-events: none; }
+.supportux-search input { min-height: 44px; border-radius: .5rem; background: var(--card); padding-left: 2.5rem; }
+.supportux-search button { border-radius: .5rem; }
+.supportux-filters { display: flex; flex-wrap: wrap; gap: .5rem; }
+.supportux-filters a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .5rem .875rem; background: var(--card); border: 1px solid var(--border); border-radius: .5rem; font-size: .875rem; }
+.supportux-filters a:hover { background: var(--secondary); }
+.supportux-filters a[aria-current="page"] { color: var(--primary-foreground); background: var(--primary); border-color: var(--primary); font-weight: 600; }
+.supportux-resources { list-style: none; padding: 0; margin: 0; background: var(--card); border: 1px solid var(--border); border-radius: .5rem; }
+.supportux-resources > li + li { border-top: 1px solid var(--border); }
+.supportux-resources article { padding: 1.25rem; }
+.supportux-resources h2 { font-size: 1rem; line-height: 1.5; font-weight: 600; margin-block: .25rem .5rem; }
+.supportux-resource-body { font-size: .9375rem; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; margin-bottom: .5rem; }
+.supportux-resources a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--primary); font-size: .875rem; font-weight: 600; }
+.supportux-resources a:hover { text-decoration: underline; }
+.supportux-page :where(a, button):active { opacity: .8; }
+.supportux-page :where(button, input, textarea, select):disabled { opacity: .55; cursor: not-allowed; }
+.supportux-loading { color: var(--muted-foreground); padding: 1rem; }
+.supportux-loading > div { display: grid; gap: 1rem; margin-top: 1rem; }
+.supportux-loading span { min-height: 6rem; background: var(--card); border: 1px solid var(--border); }
+/* Single-column posts at all widths; compact header/actions wrap below the existing mobile shell breakpoint. */
+@media (max-width: 767px) {
+  .supportux-page h1 { font-size: 1.3rem; }
+  .supportux-header > div { align-items: start; gap: .5rem; }
+  .supportux-header > div > a { max-width: 50%; font-size: .75rem; padding-inline: .65rem; }
+  .supportux-editor, .supportux-resources article { padding: 1rem; }
+  .supportux-entry { padding: .875rem; }
+  .supportux-filters { gap: .4rem; }
+}

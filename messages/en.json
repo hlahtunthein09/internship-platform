@@ -661,5 +661,29 @@
     "contributionIntro": "Share what you learned to help other students. Your experience will be reviewed before publication.",
     "suggestionIntro": "Help students discover a company using public information. Suggestions are reviewed before publication.",
     "loading": "Loading company information…"
+  },
+  "supportUX": {
+    "title": "Community questions",
+    "navigation": "Community support",
+    "discussions": "Discussions",
+    "resources": "Guidelines & contacts",
+    "composerPrompt": "What would you like to ask the community?",
+    "questionCategory": "Question",
+    "replyCategory": "Reply",
+    "replyAction": "Reply",
+    "discussionCount": "{count} discussions shown",
+    "replyCount": "{count} replies shown, most recent first",
+    "back": "Back to discussions",
+    "about": "About community support",
+    "retry": "Try again",
+    "search": "Search",
+    "clearFilters": "Clear search and filters",
+    "resourceCount": "Showing {shown} of {total} matching resources",
+    "sourceLimits": "About these sources and contacts",
+    "signInNotice": "Browse freely. Sign in when you are ready to contribute or report.",
+    "signIn": "Sign in to continue",
+    "signUp": "Create an account",
+    "reportPrivacy": "Reporter identity is private. Authorized administrators can review report details; avoid unnecessary personal information.",
+    "loading": "Loading community support…"
   }
 }
