@@ -17,11 +17,13 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { authErrorKey } from "@/lib/features/localization/contracts";
+import { authDestination, authHref } from "@/lib/features/auth/navigation";
 
 export function SignUpForm({
   className,
+  next,
   ...props
-}: React.ComponentPropsWithoutRef<"div">) {
+}: React.ComponentPropsWithoutRef<"div"> & { next?: string }) {
   const t = useTranslations("auth");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -43,15 +45,16 @@ export function SignUpForm({
     }
 
     try {
-      const { error } = await supabase.auth.signUp({
+      const { data, error } = await supabase.auth.signUp({
         email,
         password,
         options: {
-          emailRedirectTo: `${window.location.origin}/protected`,
+          emailRedirectTo: `${window.location.origin}/auth/callback?${new URLSearchParams({ next: authDestination(next) })}`,
         },
       });
       if (error) throw error;
-      router.push("/auth/sign-up-success");
+      router.push(data.session ? authDestination(next) : authHref("/auth/sign-up-success", next));
+      router.refresh();
     } catch (error: unknown) {
       setError(t(authErrorKey(error)));
     } finally {
@@ -111,7 +114,7 @@ export function SignUpForm({
             </div>
             <div className="mt-4 text-center text-sm">
               {t("haveAccount")}{" "}
-              <Link href="/auth/login" className="underline underline-offset-4">{t("login")}</Link>
+              <Link href={authHref("/auth/login", next)} className="underline underline-offset-4">{t("login")}</Link>
             </div>
           </form>
         </CardContent>

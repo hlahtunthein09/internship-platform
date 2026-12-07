@@ -8,7 +8,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { OpportunityApiError, submitOpportunity } from "@/lib/features/opportunities/client";
 
-export function OpportunityForm({ companies }: { companies: { id: string; name: string }[] }) {
+export function OpportunityForm({ companies, onUnauthenticated }: { companies: { id: string; name: string }[]; onUnauthenticated?: () => void }) {
   const t = useTranslations("opportunities"), errors = useTranslations("contributions");
   const [busy, setBusy] = useState(false), [done, setDone] = useState(false), [uncertain, setUncertain] = useState(false), [message, setMessage] = useState("");
   async function submit(event: React.SubmitEvent<HTMLFormElement>) {
@@ -22,6 +22,7 @@ export function OpportunityForm({ companies }: { companies: { id: string; name: 
       setDone(true); setMessage(t("submitted"));
     } catch (error) {
       const code = error instanceof OpportunityApiError ? error.code : "UNAVAILABLE";
+      if (code === "UNAUTHENTICATED") onUnauthenticated?.();
       setUncertain(code === "UNAVAILABLE");
       setMessage(errors.has(`errors.${code}`) ? errors(`errors.${code}`) : errors("uncertain"));
     } finally { setBusy(false); }

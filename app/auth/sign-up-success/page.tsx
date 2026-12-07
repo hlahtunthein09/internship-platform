@@ -1,5 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
+import Link from "next/link";
+import { authDestination, authHref } from "@/lib/features/auth/navigation";
 import {
   Card,
   CardContent,
@@ -8,8 +10,10 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 
-async function Content() {
+async function Content({ searchParams }: { searchParams: Promise<{ next?: string | string[] }> }) {
   const t = await getTranslations("auth");
+  const community = await getTranslations("communityHome");
+  const next = authDestination((await searchParams).next);
   return (
     <div className="w-full">
       <div className="w-full">
@@ -23,6 +27,8 @@ async function Content() {
               <p className="text-sm text-muted-foreground">
                 {t("confirmNotice")}
               </p>
+              <p className="mt-4"><Link className="text-primary underline" href={authHref("/auth/login", next)}>{community("loginContinue")}</Link></p>
+              <p className="mt-4"><Link className="text-primary underline" href={next}>{community("continueReading")}</Link></p>
             </CardContent>
           </Card>
         </div>
@@ -31,6 +37,6 @@ async function Content() {
   );
 }
 
-export default function Page() {
-  return <Suspense fallback={<p aria-busy="true">…</p>}><Content /></Suspense>;
+export default function Page(props: { searchParams: Promise<{ next?: string | string[] }> }) {
+  return <Suspense fallback={<p aria-busy="true">…</p>}><Content {...props} /></Suspense>;
 }

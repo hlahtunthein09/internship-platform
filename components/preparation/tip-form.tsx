@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { sendPreparationTip } from "@/lib/features/preparation/client";
 import { SupportApiError } from "@/lib/features/support/client";
-export function TipForm() {
+export function TipForm({ onUnauthenticated }: { onUnauthenticated?: () => void } = {}) {
   const languages = useTranslations("contributions.languages");
   const t = useTranslations("preparation"), router = useRouter();
   const [anonymous, setAnonymous] = useState(true), [busy, setBusy] = useState(false), [done, setDone] = useState(false), [uncertain, setUncertain] = useState(false), [message, setMessage] = useState("");
@@ -20,6 +20,7 @@ export function TipForm() {
       setDone(true); router.push(`/preparation/tips/${result.id}`); router.refresh();
     } catch (error) {
       const code = error instanceof SupportApiError ? error.code : "UNAVAILABLE";
+      if (code === "UNAUTHENTICATED") onUnauthenticated?.();
       setMessage(t(`errors.${code}`)); setUncertain(code === "UNAVAILABLE");
     } finally { setBusy(false); }
   }

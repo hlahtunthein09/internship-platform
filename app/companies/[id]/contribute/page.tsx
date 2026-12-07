@@ -5,16 +5,17 @@ import { getTranslations } from "next-intl/server";
 import { requireActor, ContributionError } from "@/lib/features/contributions/service.server";
 import { getCompany } from "@/lib/features/companies/service.server";
 import { ContributionForm } from "@/components/contributions/contribution-form";
+import { authHref } from "@/lib/features/auth/navigation";
 import { Card } from "@/components/ui/card";
 import "@/components/student-screens/company-screens.css";
 
 export default async function ContributePage({ params }: { params: Promise<{ id: string }> }) {
   const t = await getTranslations("contributions");
+  const { id } = await params;
   try { await requireActor(); } catch (error) {
-    if (error instanceof ContributionError && error.code === "UNAUTHENTICATED") redirect("/auth/login");
+    if (error instanceof ContributionError && error.code === "UNAUTHENTICATED") redirect(authHref("/auth/login", `/companies/${id}/contribute`));
     return <p>{t("unavailable")}</p>;
   }
-  const { id } = await params;
   let result;
   try { result = await getCompany(id); } catch { return <p>{t("unavailable")}</p>; }
   if (!result) notFound();

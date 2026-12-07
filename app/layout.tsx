@@ -8,6 +8,7 @@ import "./globals.css";
 import "@/components/student-screens/student-screens.css";
 import "@/components/remaining-screens/remaining-screens.css";
 import "@/components/remaining-screens/moderation.css";
+import "@/components/community/community.css";
 
 const defaultUrl = process.env.VERCEL_URL
   ? `https://${process.env.VERCEL_URL}`

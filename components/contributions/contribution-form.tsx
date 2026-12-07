@@ -12,7 +12,7 @@ import { submitContribution, ContributionApiError } from "@/lib/features/contrib
 import type { SubmissionInput } from "@/lib/features/contributions/schemas";
 import "@/components/student-screens/company-screens.css";
 
-export function ContributionForm({ companyId }: { companyId: string }) {
+export function ContributionForm({ companyId, onUnauthenticated }: { companyId: string; onUnauthenticated?: () => void }) {
   const t = useTranslations("contributions");
   const [anonymous, setAnonymous] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -30,6 +30,7 @@ export function ContributionForm({ companyId }: { companyId: string }) {
       });
       setSubmitted(true); setMessage(t("submitted"));
     } catch (error) {
+      if (error instanceof ContributionApiError && error.code === "UNAUTHENTICATED") onUnauthenticated?.();
       setMessage(error instanceof ContributionApiError && t.has(`errors.${error.code}`) ? t(`errors.${error.code}`) : t("uncertain"));
     } finally { setBusy(false); }
   }

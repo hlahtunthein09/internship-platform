@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { hasEnvVars } from "../utils";
+import { authHref } from "@/lib/features/auth/navigation";
 
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({
@@ -70,7 +71,9 @@ export async function updateSession(request: NextRequest) {
   // Redirect unauthenticated users away from protected routes only.
   if (!user && !isPublic) {
     const url = request.nextUrl.clone();
-    url.pathname = "/auth/login";
+    const destination = new URL(authHref("/auth/login", request.nextUrl.pathname + request.nextUrl.search), request.url);
+    url.pathname = destination.pathname;
+    url.search = destination.search;
     return NextResponse.redirect(url);
   }
 

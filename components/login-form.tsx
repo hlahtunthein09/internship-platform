@@ -17,11 +17,14 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { authErrorKey } from "@/lib/features/localization/contracts";
+import { authDestination, authHref } from "@/lib/features/auth/navigation";
 
 export function LoginForm({
   className,
+  next,
+  onAuthenticated,
   ...props
-}: React.ComponentPropsWithoutRef<"div">) {
+}: React.ComponentPropsWithoutRef<"div"> & { next?: string; onAuthenticated?: () => void }) {
   const t = useTranslations("auth");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -41,8 +44,9 @@ export function LoginForm({
         password,
       });
       if (error) throw error;
-      // Update this route to redirect to an authenticated route. The user already has an active session.
-      router.push("/protected");
+      if (onAuthenticated) onAuthenticated();
+      else router.push(authDestination(next));
+      router.refresh();
     } catch (error: unknown) {
       setError(t(authErrorKey(error)));
     } finally {
@@ -99,7 +103,7 @@ export function LoginForm({
             <div className="mt-4 text-center text-sm">
               {t("noAccount")}{" "}
               <Link
-                href="/auth/sign-up"
+                href={authHref("/auth/sign-up", next)}
                 className="underline underline-offset-4"
               >{t("signUp")}</Link>
             </div>

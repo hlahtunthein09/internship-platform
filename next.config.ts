@@ -5,6 +5,8 @@ const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  // Email exchange URLs contain one-time credentials. Keep them out of dev logs.
+  logging: { incomingRequests: { ignore: [/^\/auth\/(?:callback|confirm)(?:\?|$)/] } },
   turbopack: {
     rules: {
       "*.css": {

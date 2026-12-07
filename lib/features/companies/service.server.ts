@@ -2,11 +2,23 @@ import "server-only";
 import { connection } from "next/server";
 import { createPrivilegedClient } from "@/lib/supabase/privileged";
 import { companyIdSchema, companySearchSchema } from "./schemas";
-import { toCompanyDto, toExperienceDto } from "./dto";
+import { toCompanyDto, toExperienceDto, type ExperienceRow } from "./dto";
 
 const COMPANY_COLUMNS = "id,name,industry,location,summary,website_url,careers_url,source_url,last_checked_at";
 const EXPERIENCE_COLUMNS = "id,company_id,body,original_language,occurred_period,is_anonymous,public_author_name,content_version";
 const MAX_RESULTS = 50;
+
+// Published parent and approved child are evaluated in the same statement.
+export async function listFeedExperiences() {
+  await connection();
+  const { data, error } = await createPrivilegedClient().from("experiences")
+    .select(`${EXPERIENCE_COLUMNS},companies!inner(id,name)`)
+    .eq("status", "approved").eq("companies.is_published", true)
+    .order("created_at", { ascending: false }).order("id").limit(12)
+    .returns<(ExperienceRow & { companies: { id: string; name: string } })[]>();
+  if (error) throw new CompanyReadError("UNAVAILABLE");
+  return (data ?? []).map(row => ({ ...toExperienceDto(row), companyName: row.companies.name }));
+}
 
 export class CompanyReadError extends Error {
   constructor(public readonly code: "INVALID_INPUT" | "UNAVAILABLE") {

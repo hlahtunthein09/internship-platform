@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { askQuestion, addReply, SupportApiError } from "@/lib/features/support/client";
 
-export function PostForm({ discussionId }: { discussionId?: string }) {
+export function PostForm({ discussionId, onUnauthenticated }: { discussionId?: string; onUnauthenticated?: () => void }) {
   const languages = useTranslations("contributions.languages");
   const t = useTranslations("support"), router = useRouter();
   const [anonymous, setAnonymous] = useState(true), [busy, setBusy] = useState(false), [done, setDone] = useState(false), [uncertain, setUncertain] = useState(false), [message, setMessage] = useState("");
@@ -22,6 +22,7 @@ export function PostForm({ discussionId }: { discussionId?: string }) {
       router.refresh();
     } catch (error) {
       const code = error instanceof SupportApiError ? error.code : "UNAVAILABLE";
+      if (code === "UNAUTHENTICATED") onUnauthenticated?.();
       setUncertain(code === "UNAVAILABLE"); setMessage(t(`errors.${code}`));
     } finally { setBusy(false); }
   }

@@ -16,6 +16,7 @@ const DESTINATIONS = new Set([
 const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
 const DETAIL = new RegExp(`^/(?:opportunities/${UUID}|companies/${UUID}(?:/contribute)?|support/${UUID}|preparation/tips/${UUID})$`, "i");
 const SEARCH_KEYS: Record<string, readonly string[]> = {
+  "/": ["type", "compose"],
   "/resources": ["q", "category"], "/companies": ["q"], "/opportunities": ["q"], "/support/resources": ["q", "kind"],
 };
 const CONTROL_OR_BACKSLASH = /[\u0000-\u001f\u007f\\]/;
@@ -32,6 +33,8 @@ export function validateAuthDestination(value: unknown): string | null {
     for (const key of url.searchParams.keys()) {
       if (!SEARCH_KEYS[path]?.includes(key) || url.searchParams.getAll(key).length !== 1) return null;
       const term = url.searchParams.get(key)!;
+      if (key === "type" && !["all", "experience", "question", "opportunity", "tip"].includes(term)) return null;
+      if (key === "compose" && !["experience", "question", "opportunity", "tip"].includes(term)) return null;
       if (key === "q" && term.length > 100) return null;
       if (key === "category" && !["", "job-board", "preparation", "guide", "networking"].includes(term)) return null;
       if (key === "kind" && !["all", "guideline", "contact", "external"].includes(term)) return null;

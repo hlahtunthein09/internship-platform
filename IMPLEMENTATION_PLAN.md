@@ -184,3 +184,7 @@ PO accepted UI-03 at `5a570a0`; acceptance `555c2bd` was merged/pushed to main n
 ## UI-05 authorized corrections and manual gate — 2026-12-06
 
 UI-04 accepted at `4289e7d`; acceptance `f8cf0d7` merged/pushed to main normally. UI-05 agent-owned auth redirect/type/error and managed opportunity corrections are ready for focused review. New regressions, dictionary parity, TypeScript/lint, HTTP rendering and in-memory existing-account recovery/session verification pass; completed backend suites were not repeated. [Execution evidence and one manual browser checklist](docs/vertical-slices/UI-05-integration-verification.md) retain all browser items as NOT_RUN. Application running locally. PO subsequently authorized UI-05 commit/push for independent review on the current feature branch, reusing completed test evidence and keeping the application running. Manual acceptance is pending; no UI-05 merge, G1 or deployment authorization.
+
+## UX-01 — Community Home and Navigation — 2026-12-07
+
+PO accepted the UX recovery proposal with five primary destinations and authorized bounded implementation under PROJECT.md D11. [UX-01 task record](docs/vertical-slices/UX-01-community-home.md) owns the implementation plan/evidence. Preserve UI-05 checkpoint and accepted services; replace only the shared shell, home/feed/filter/composer and necessary authentication continuity. No full-site redesign, dependencies, database permission changes, automated browsers, commit/push or deployment. Return a running localhost application for PO manual evaluation.

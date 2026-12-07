@@ -1,7 +1,7 @@
 # Vertical Slice Task Registry
 
-**Status:** VS-01–09 COMPLETED — accepted controlled prototype scope; G0 PASS — focused core integration; feature implementation FROZEN; UI-02 COMPLETED — PO accepted; UI-03 COMPLETED — PO accepted; UI-04 COMPLETED — PO accepted; UI-05 READY_FOR_REVIEW
-**Updated:** 2026-12-06
+**Status:** VS-01–09 COMPLETED — accepted controlled prototype scope; G0 PASS — focused core integration; feature implementation FROZEN; UI-02 COMPLETED — PO accepted; UI-03 COMPLETED — PO accepted; UI-04 COMPLETED — PO accepted; UI-05 checkpoint preserved; UX-01 READY_FOR_REVIEW
+**Updated:** 2026-12-07
 **Owner rule:** one active task at a time; an unresolved blocked or review-pending task still occupies the active slot unless the PO explicitly defers it.
 
 ## Task registry
@@ -23,6 +23,7 @@
 | UI-03 | Main Student Screens | UI | COMPLETED — PO accepted | [UI-03-main-student-screens.md](UI-03-main-student-screens.md) | `5a570a0` | Accepted with recorded manual visual limits |
 | UI-04 | Remaining Screens | UI | COMPLETED — PO accepted | [UI-04-remaining-screens.md](UI-04-remaining-screens.md) | `4289e7d` | Accepted with manual browser checks deferred to UI-05 |
 | UI-05 | Integration Verification and Final Corrections | UI | READY_FOR_REVIEW | [UI-05-integration-verification.md](UI-05-integration-verification.md) | UI-04 accepted baseline | Agent corrections/regressions/rendering PASS; PO browser checklist NOT_RUN; no G1/deployment |
+| UX-01 | Community Home and Navigation | UX | READY_FOR_REVIEW | [UX-01-community-home.md](UX-01-community-home.md) | UI-05 `f4509f9` preserved | Focused checks PASS; localhost running; PO browser/email evaluation NOT_RUN; no commit/push/deploy |
 | G1 | Final Demo and Release Gate | Required | PLANNED | *(create record when task starts)* | — | — |
 
 ## Frozen feature checkpoint — 2026-12-06
@@ -30,6 +31,8 @@
 PO accepted VS-09 at `cd4d13e`; VS-01 through VS-09 are completed within the accepted controlled prototype scope. Prior limitations and historical evidence remain in their task records. No public-release approval is implied.
 
 UI-04 removed the raw authentication claims display and is accepted. UI-05 implements authentication redirect/OTP/error hardening and managed opportunity corrections with focused passing evidence; PO manual browser acceptance remains pending in the UI-05 checklist. G1, deployment and additional feature development require separate authorization. Historical acceptance evidence remains in each task record.
+
+PO subsequently accepted the UX recovery proposal and authorized UX-01 Community Home and Navigation on 2026-12-07. This is the active bounded task; UI-05's checkpoint and pending manual evidence are preserved. Remaining pages and backend/database architecture are outside the recovery scope.
 
 ## Supported statuses
 
